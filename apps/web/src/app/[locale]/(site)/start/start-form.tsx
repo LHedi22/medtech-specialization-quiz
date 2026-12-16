@@ -1,16 +1,19 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { ArrowRight } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
+import { Toggle } from "@/components/ui/toggle";
 import type { StartState } from "@/lib/start-input";
 import { startTest } from "./actions";
 
 export function StartForm({ locale }: { locale: "en" | "fr" }) {
   const t = useTranslations("start");
   const [state, action, pending] = useActionState<StartState, FormData>(startTest, {});
+  const [research, setResearch] = useState(false);
+  const [contact, setContact] = useState(false);
 
   return (
     <form action={action} className="flex animate-rise flex-col gap-6 [animation-delay:80ms]">
@@ -52,6 +55,23 @@ export function StartForm({ locale }: { locale: "en" | "fr" }) {
             {t("errors.consent")}
           </p>
         )}
+      </div>
+
+      <div className="flex flex-col divide-y divide-line border-y border-line">
+        <input type="hidden" name="research" value={research ? "on" : "off"} />
+        <input type="hidden" name="contact" value={contact ? "on" : "off"} />
+        <Toggle
+          label={t("research.label")}
+          description={t("research.description")}
+          checked={research}
+          onChange={setResearch}
+        />
+        <Toggle
+          label={t("contact.label")}
+          description={t("contact.description")}
+          checked={contact}
+          onChange={setContact}
+        />
       </div>
 
       {state.error === "generic" && (

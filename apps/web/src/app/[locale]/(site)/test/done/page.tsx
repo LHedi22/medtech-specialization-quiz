@@ -7,6 +7,8 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { redirect } from "@/i18n/navigation";
 import { authorize } from "@/lib/authz";
 import { getAnswers, getParticipant, participantActor } from "@/lib/participant";
+import { roundShares } from "@/lib/round-shares";
+import { retake } from "./actions";
 
 /**
  * Shown after submitting. Until the phase 4 report exists, it shows the program shares from
@@ -34,6 +36,7 @@ async function Done() {
     CURRENT_MODEL,
   );
   const t = await getTranslations();
+  const rounded = roundShares(result.shares);
 
   return (
     <>
@@ -45,7 +48,7 @@ async function Done() {
         <p className="eyebrow text-muted">{t("done.previewTitle")}</p>
         <ul className="mt-6 flex flex-col gap-5">
           {result.ranking.map((program, i) => {
-            const share = Math.round(result.shares[program]);
+            const share = rounded[program];
             return (
               <li key={program} className="flex flex-col gap-2">
                 <div className="flex items-center justify-between gap-3">
@@ -72,6 +75,16 @@ async function Done() {
         )}
         <p className="mt-6 border-t border-line pt-4 text-sm text-muted">{t("done.previewNote")}</p>
       </div>
+      <form
+        action={retake}
+        className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5"
+      >
+        <input type="hidden" name="locale" value={locale} />
+        <button type="submit" className="btn btn-ghost">
+          {t("done.retake")}
+        </button>
+        <p className="text-sm text-muted">{t("done.retakeNote")}</p>
+      </form>
     </>
   );
 }

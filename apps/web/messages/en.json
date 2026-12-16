@@ -107,7 +107,15 @@
     "lead": "No account and no password. Type the email address you want your report sent to.",
     "emailLabel": "Your email address",
     "emailHint": "University or personal, any address you check.",
-    "consent": "I agree that my answers are used to build my report, and that anonymous answers help improve the questionnaire. Nobody else sees my results without my permission.",
+    "consent": "I agree that my answers are used to build my report. Nobody else sees my results without my permission.",
+    "research": {
+      "label": "Help improve the questionnaire",
+      "description": "Optional. Your answers, without your email, help check and improve the questions."
+    },
+    "contact": {
+      "label": "Ask me how it went, in a year",
+      "description": "Optional. One email next year about the program you chose. Nothing else."
+    },
     "submit": "Start the questionnaire",
     "facts": {
       "time": "About 16 minutes, no maths or physics.",
@@ -146,7 +154,9 @@
     "body": "Your full report will also be sent to {email}.",
     "previewTitle": "Your fit with each program",
     "closeCall": "Your top two programs are very close. Both are worth exploring.",
-    "previewNote": "Early version of the scoring. Your full report, with your personality profile and careers to explore, is on its way."
+    "previewNote": "Early version of the scoring. Your full report, with your personality profile and careers to explore, is on its way.",
+    "retake": "Take it again",
+    "retakeNote": "Answers change as you learn more. A new sitting starts from scratch and keeps this one."
   },
   "staff": {
     "eyebrow": "Staff space",

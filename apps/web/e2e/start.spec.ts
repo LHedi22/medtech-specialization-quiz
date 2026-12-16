@@ -30,6 +30,11 @@ test("any email starts the questionnaire without signing in", async ({ page, con
   await page.goto("/fr/start");
   await page.getByLabel("Votre adresse e-mail").fill("Amira.Test@Gmail.com");
   await page.getByRole("checkbox").check();
+  await page.getByRole("switch", { name: /améliorer/ }).click();
+  await expect(page.getByRole("switch", { name: /améliorer/ })).toHaveAttribute(
+    "aria-checked",
+    "true",
+  );
   await page.getByRole("button", { name: "Commencer le questionnaire" }).click();
   await expect(page).toHaveURL(/\/fr\/test$/);
 
