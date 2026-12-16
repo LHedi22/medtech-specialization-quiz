@@ -1,0 +1,40 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# builds
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# tests
+coverage/
+playwright-report/
+test-results/
+blob-report/
+
+# env and secrets
+.env
+.env.*
+!.env.example
+
+# vercel
+.vercel
+
+# python
+ml/.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# os / editors
+.DS_Store
+*.pem
+.idea/
+
+# claude code (personal settings stay local)
+.claude/settings.local.json

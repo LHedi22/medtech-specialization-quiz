@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+/*
+ * MedTech / SMU design tokens
+ * ---------------------------
+ * Values are taken from smu.tn/medtech (theme CSS, December 2026). See docs/brand.md
+ * for where each one is used on the official site and the contrast rules we follow.
+ * Do not add colours outside this file; extend the scale here if a new shade is needed.
+ */
+@theme {
+  /* Typeface: Montserrat is the only family used across smu.tn */
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+
+  /* Brand */
+  --color-teal: #057999; /* primary: buttons, links, banners */
+  --color-teal-logo: #0083a9; /* the logo's own teal; logo only */
+  --color-teal-700: #04627c;
+  --color-teal-50: #e9f4f7;
+  --color-navy: #203549; /* headings, top bar, dark surfaces */
+  --color-navy-900: #162536;
+  --color-sky: #0090c0; /* secondary accent, focus ring */
+  --color-orange: #f39313; /* "Apply now" CTA and the hero blob; fill only, never text on white */
+  --color-yellow: #ffd200; /* SMU secondary; highlights on navy */
+  --color-green: #006450; /* admissions band, active states */
+  --color-green-50: #e6f0ed;
+
+  /* Neutrals */
+  --color-ink: #212529; /* body text */
+  --color-muted: #5b6b7a; /* navy at ~70%, flattened for AA on white */
+  --color-line: #dfe5ea;
+  --color-mist: #f6f6f6; /* section background */
+  --color-paper: #ffffff;
+
+  /* Programs: one colour each, used consistently in every chart and badge */
+  --color-se: var(--color-teal);
+  --color-cse: var(--color-orange);
+  --color-re: var(--color-green);
+
+  /* Shape: smu.tn uses 3px corners on buttons; we keep corners crisp */
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-pill: 999px;
+
+  /* Type scale (fluid). Titles follow the site: 600 weight, uppercase eyebrows */
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--letter-spacing: 0.14em;
+  --text-display: clamp(2rem, 1.4rem + 3vw, 3.5rem);
+  --text-display--line-height: 1.08;
+  --text-display--letter-spacing: -0.02em;
+
+  /* Motion */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --animate-rise: rise 420ms var(--ease-out-quart) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold text-navy;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-sky);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 1ms !important;
+      transition-duration: 1ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Signature element from smu.tn banners: a short vertical rule before an uppercase title */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-eyebrow font-semibold uppercase;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-4 w-[3px] bg-current;
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xs px-6 text-[0.95rem] font-semibold transition-[background-color,transform] duration-150 select-none active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-teal text-white hover:bg-teal-700;
+  }
+  .btn-cta {
+    @apply bg-orange text-navy-900 hover:brightness-95;
+  }
+  .btn-ghost {
+    @apply text-navy ring-1 ring-line ring-inset hover:bg-mist;
+  }
+}

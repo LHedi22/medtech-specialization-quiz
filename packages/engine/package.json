@@ -1,0 +1,19 @@
+{
+  "name": "@quiz/engine",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Scoring and ML inference. Pure TypeScript: no I/O, no clock, no unseeded randomness.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "fast-check": "^4.11.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,112 @@
+# Build phases
+
+About nine weeks for one developer with Claude Code. Each phase ends with something deployable
+and a merged pull request. Tick items as they land (in the same PR that ships them).
+
+Week counts are estimates. Set real dates once the dean confirms the choice deadline. If time is
+short, cut phase 5 down to the advising list and the overview page.
+
+**How to run a phase with Claude Code**
+
+1. `git switch main && git pull`, then in Claude Code run `/start-phase N`.
+2. Review the plan it proposes (plan mode), adjust, approve.
+3. Let it implement in small commits. For engine work it writes tests first.
+4. Run `/ship` to check, push and open the PR. Review the Vercel preview on your phone too.
+5. For phases 1, 3 and 6, run `/code-review` and `/security-review` before merging.
+
+---
+
+## Phase 0: Environment (done in the first PR)
+
+- [x] pnpm monorepo, TypeScript strict, Prettier, ESLint, Vitest (+ fast-check), Playwright + axe
+- [x] Next.js 16 app with Tailwind 4 and the SMU/MedTech design tokens (`docs/brand.md`)
+- [x] CLAUDE.md files, `.claude/` settings, hooks, subagents and skills
+- [x] GitHub Actions CI, PR template, Dependabot
+- [x] This phases doc, design/product summaries, ADR 0001
+
+**Exit:** `pnpm check` and CI are green; the brand preview page renders at 360px and 1280px.
+
+## Phase 1: Foundation (weeks 1-2)
+
+Goal: a signed-in student can land, switch language and reach an empty dashboard, on a real
+deployment with a real database.
+
+- [ ] next-intl routing `/en` and `/fr`, locale detection, language switch that keeps the page
+- [ ] App shell: header with logo and language switch, footer, skip link, 404 and error pages
+- [ ] UI primitives in `src/components/ui/`: Button, Link, Card, Field, Toggle, ProgressBar, Badge
+- [ ] Landing page: purpose, three principles (no maths, 16 minutes, your data stays yours), start CTA
+- [ ] `packages/db`: Drizzle schema for identity and consent (`user`, `cohort`, `consent`,
+      `audit_log`) and attempts (`attempt`, `answer`), first migration, seed script
+- [ ] Local Postgres via `docker compose`; Neon (Frankfurt) through the Vercel Marketplace
+- [ ] Better Auth: Google or Microsoft SSO plus 6-digit email code fallback, SMU domain restriction,
+      roles (student, advisor, dean, admin, researcher) and one `authorize()` helper
+- [ ] Vercel project pinned to `fra1`, preview per PR with a Neon branch
+- [ ] Playwright: landing, language switch, sign-in page, axe checks at 360/768/1280px
+
+**Needs from Hedi:** create the Vercel project and Neon integration; tell us whether SMU student
+email is Microsoft 365 or Google; the allowed email domain.
+**Exit:** preview deployment works on a phone; sign-in restricted to the SMU domain.
+
+## Phase 2: Content and engine (weeks 2-4)
+
+Goal: every item, sentence and score exists as versioned data, and the engine turns answers
+into a correct, explainable result.
+
+- [ ] `packages/content`: item bank JSON + Zod schema, en and fr, tags hidden from students
+- [ ] Report sentence bank with conditions and research/advice markers
+- [ ] O*NET occupation seed with RIASEC profiles, program and minor tags
+- [ ] Engine steps 1-7 with model M0 (quality rules, scale scoring, features, prototype softmax,
+      bootstrap intervals, minors and careers, explanations)
+- [ ] 50 golden personas + property tests (shares sum to 1, monotonic, order-invariant)
+- [ ] `ml/` skeleton (uv, Python 3.12): synthetic data generator, Python reference scorer,
+      parity fixtures (TypeScript vs Python within 1e-9)
+
+**Needs from Hedi:** final item wording in both languages; program heads' input for prototypes.
+**Exit:** 100% branch coverage on `packages/engine`; parity tests green in CI.
+
+## Phase 3: Test runner (weeks 4-5)
+
+Goal: the 16-minute test is pleasant on a phone, survives bad connections and resumes anywhere.
+
+- [ ] Consent screen with three toggles (test, contact, research), versioned text
+- [ ] Profile questions, then one question per screen for every format (tri, Likert, pick-one,
+      pick-two, rate-set), seeded randomization, per-part progress, back to change an answer
+- [ ] Keyboard (1-5, arrows) and swipe, 48px targets, no visible timer
+- [ ] Answer queue in IndexedDB, batched saves (20 per request), resume on any device
+- [ ] Submit, quality flags, retake flow; anonymous mode behind a flag
+- [ ] Installable web app (Serwist) with offline page
+
+**Exit:** a full test on a mid-range phone over throttled 4G with no lost answers; INP under 100ms.
+
+## Phase 4: Report and PDF (week 6)
+
+- [ ] Report builder: levels, sentence selection, slot filling, Zod-validated snapshot
+- [ ] Report page with the nine blocks, program colours, accessible SVG charts
+- [ ] PDF route with `@react-pdf/renderer`, embedded Montserrat, version footer
+- [ ] Share grants for advisors, helpfulness rating
+
+**Exit:** the plan's sample report renders identically on web and PDF in both languages.
+
+## Phase 5: Staff side (week 7)
+
+- [ ] Advisor list (contact consent only) and shared report view
+- [ ] Dean overview, flows and demand pages from nightly views; groups under 5 hidden
+- [ ] Registrar choice CSV import, exports with 1-hour signed links, audit log viewer
+
+## Phase 6: Hardening and pilot (weeks 8-9)
+
+- [ ] CSP with nonces, security headers, Upstash rate limits, role x route tests
+- [ ] k6 load test (150 students for 20 minutes), accessibility pass, Sentry EU and alerts
+- [ ] Retention and follow-up cron jobs
+- [ ] Think-aloud with 5 students, fixes, pilot banner on
+
+**Needs from Hedi / the university:** INPDP declaration and transfer authorization (or the Docker
+fallback on a Tunisian host); psychologist sign-off.
+**Exit:** pilot opens only when INPDP, think-aloud and psychologist sign-off are all done.
+
+## Phase 7: ML lab (from the pilot onward)
+
+- [ ] Reliability and item response theory reports after the first 100 tests
+- [ ] Sanity-check prototype update (M0.1) with its model card
+- [ ] Isolation Forest quality model and student archetypes after the pilot
+- [ ] Outcome model M1 after the one-year follow-up
