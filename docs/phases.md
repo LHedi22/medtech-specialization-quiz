@@ -31,20 +31,20 @@ short, cut phase 5 down to the advising list and the overview page.
 Goal: a signed-in student can land, switch language and reach an empty dashboard, on a real
 deployment with a real database.
 
-- [ ] next-intl routing `/en` and `/fr`, locale detection, language switch that keeps the page
-- [ ] App shell: header with logo and language switch, footer, skip link, 404 and error pages
-- [ ] UI primitives in `src/components/ui/`: Button, Link, Card, Field, Toggle, ProgressBar, Badge
-- [ ] Landing page: purpose, three principles (no maths, 16 minutes, your data stays yours), start CTA
-- [ ] `packages/db`: Drizzle schema for identity and consent (`user`, `cohort`, `consent`,
+- [x] next-intl routing `/en` and `/fr`, locale detection, language switch that keeps the page
+- [x] App shell: header with logo and language switch, footer, skip link, 404 and error pages
+- [x] UI primitives in `src/components/ui/`: Button, Link, Card, Field, Toggle, ProgressBar, Badge
+- [x] Landing page: purpose, three principles (no maths, 16 minutes, your data stays yours), start CTA
+- [x] `packages/db`: Drizzle schema for identity and consent (`user`, `cohort`, `consent`,
       `audit_log`) and attempts (`attempt`, `answer`), first migration, seed script
-- [ ] Local Postgres via `docker compose`; Neon (Frankfurt) through the Vercel Marketplace
-- [ ] Better Auth: Google or Microsoft SSO plus 6-digit email code fallback, SMU domain restriction,
+- [x] Local Postgres via `docker compose`; Neon (Frankfurt) through the Vercel Marketplace
+- [x] Better Auth: Google or Microsoft SSO plus 6-digit email code fallback, SMU domain restriction,
       roles (student, advisor, dean, admin, researcher) and one `authorize()` helper
-- [ ] Vercel project pinned to `fra1`, preview per PR with a Neon branch
-- [ ] Playwright: landing, language switch, sign-in page, axe checks at 360/768/1280px
+- [x] Vercel project pinned to `fra1`, preview per PR with a Neon branch, migrations on deploy
+- [x] Playwright: landing, language switch, sign-in page, axe checks at 360/768/1280px
 
-**Needs from Hedi:** create the Vercel project and Neon integration; tell us whether SMU student
-email is Microsoft 365 or Google; the allowed email domain.
+**Needs from Hedi:** `BETTER_AUTH_SECRET` in Vercel, and a Microsoft Entra app registration for
+`@medtech.tn` sign-in (steps in `docs/setup.md`).
 **Exit:** preview deployment works on a phone; sign-in restricted to the SMU domain.
 
 ## Phase 2: Content and engine (weeks 2-4)

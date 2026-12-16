@@ -12,6 +12,8 @@ export default defineConfig({
   use: {
     baseURL,
     trace: "retain-on-failure",
+    // Axe must not sample colours mid-animation; this also exercises the reduced-motion path.
+    reducedMotion: "reduce",
     launchOptions: process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {},
   },
   projects: [

@@ -1,0 +1,121 @@
+{
+  "meta": {
+    "title": "Find your engineering path · MedTech",
+    "description": "A 16-minute questionnaire that helps MedTech pre-engineering students explore Software, Computer Systems and Renewable Energy Engineering."
+  },
+  "common": {
+    "skipToContent": "Skip to content",
+    "logoAlt": "MedTech, Mediterranean Institute of Technology, South Mediterranean University",
+    "language": "Language",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "programs": {
+      "SE": "Software Engineering",
+      "CSE": "Computer Systems Engineering",
+      "RE": "Renewable Energy Engineering"
+    }
+  },
+  "landing": {
+    "eyebrow": "Pre-engineering · Specialization guide",
+    "title": "Which kind of engineer are you becoming?",
+    "lead": "Answer questions about what you enjoy, how you work and what matters to you. Get a clear picture of how you fit Software, Computer Systems and Renewable Energy Engineering.",
+    "start": "Start the questionnaire",
+    "howLink": "How it works",
+    "facts": {
+      "time": "about 16 minutes",
+      "maths": "no maths, no grades",
+      "lang": "English or French"
+    },
+    "preview": {
+      "label": "Example result",
+      "caption": "You get a share for each program, not a single verdict.",
+      "note": "Illustration only"
+    },
+    "how": {
+      "eyebrow": "How it works",
+      "title": "Three steps, one honest picture",
+      "steps": {
+        "answer": {
+          "title": "Answer",
+          "body": "Short questions about activities, real-life scenarios and your values. One per screen, saved as you go."
+        },
+        "discover": {
+          "title": "Discover",
+          "body": "See how your interests line up with each program, why, and what your personality says about how you work."
+        },
+        "explore": {
+          "title": "Explore",
+          "body": "Browse careers and minors that match you, download your report and talk it through with an advisor."
+        }
+      }
+    },
+    "programs": {
+      "eyebrow": "The three programs",
+      "title": "Where each path leads",
+      "SE": {
+        "body": "Design and build software people rely on: apps, platforms, data and intelligent systems.",
+        "minors": "Minors: Artificial Intelligence, Cybersecurity"
+      },
+      "CSE": {
+        "body": "Work where hardware meets software: embedded systems, networks, robots and the cloud.",
+        "minors": "Minors: Robotics, Cloud"
+      },
+      "RE": {
+        "body": "Engineer the energy transition: solar, wind, storage and smarter, cleaner power systems.",
+        "minors": "Areas to explore with the program team"
+      }
+    },
+    "principles": {
+      "eyebrow": "Our principles",
+      "title": "Built to help you choose, not to choose for you",
+      "items": {
+        "noTest": "No maths, physics or aptitude questions. This is about you, not your grades.",
+        "research": "Grounded in career-psychology research (Holland's RIASEC model and the Big Five).",
+        "privacy": "Your answers stay private. Advisors see your report only if you share it."
+      }
+    },
+    "finalCta": "Ready when you are"
+  },
+  "footer": {
+    "school": "MedTech · Mediterranean Institute of Technology",
+    "university": "A South Mediterranean University school"
+  },
+  "signIn": {
+    "eyebrow": "Welcome",
+    "title": "Sign in with your SMU account",
+    "lead": "Use your university email so you can pause and continue on any device.",
+    "microsoft": "Continue with Microsoft",
+    "google": "Continue with Google",
+    "or": "or get a code by email",
+    "emailLabel": "University email",
+    "emailHint": "Only {domain} addresses can sign in.",
+    "emailHintAny": "Use your university email address.",
+    "sendCode": "Send me a code",
+    "codeLabel": "6-digit code",
+    "codeSent": "We sent a code to {email}. It expires in 10 minutes.",
+    "verify": "Sign in",
+    "changeEmail": "Use another email",
+    "errors": {
+      "domain": "Please use your SMU university email.",
+      "invalidCode": "That code is not valid or has expired.",
+      "generic": "Something went wrong. Please try again."
+    }
+  },
+  "home": {
+    "eyebrow": "Your space",
+    "greeting": "Hello, {name}",
+    "lead": "The questionnaire opens soon. You will be able to start, pause and come back here at any time.",
+    "status": "Not started",
+    "comingSoon": "Opening soon"
+  },
+  "notFound": {
+    "title": "This page does not exist",
+    "body": "The link may be old or mistyped.",
+    "back": "Back to the start"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "body": "Your answers are safe. Please try again.",
+    "retry": "Try again"
+  }
+}

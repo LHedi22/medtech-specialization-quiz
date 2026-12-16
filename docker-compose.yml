@@ -1,0 +1,20 @@
+# Local Postgres matching production's major version (Neon Postgres 17).
+services:
+  db:
+    image: public.ecr.aws/docker/library/postgres:17-alpine # Docker Hub mirror, avoids pull rate limits
+    environment:
+      POSTGRES_USER: quiz
+      POSTGRES_PASSWORD: quiz
+      POSTGRES_DB: quiz
+    ports:
+      - "5432:5432"
+    volumes:
+      - quiz-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U quiz"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  quiz-db:

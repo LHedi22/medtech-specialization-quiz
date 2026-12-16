@@ -23,6 +23,7 @@
   --color-yellow: #ffd200; /* SMU secondary; highlights on navy */
   --color-green: #006450; /* admissions band, active states */
   --color-green-50: #e6f0ed;
+  --color-danger: #b42318; /* form errors only */
 
   /* Neutrals */
   --color-ink: #212529; /* body text */
@@ -52,6 +53,7 @@
   /* Motion */
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
   --animate-rise: rise 420ms var(--ease-out-quart) both;
+  --animate-grow: grow 700ms var(--ease-out-quart) both;
 
   @keyframes rise {
     from {
@@ -61,6 +63,15 @@
     to {
       opacity: 1;
       transform: none;
+    }
+  }
+
+  @keyframes grow {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
     }
   }
 }

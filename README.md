@@ -11,6 +11,8 @@ Works on phones, tablets and computers. English and French.
 ```bash
 corepack enable          # gives you the pnpm version pinned in package.json
 pnpm install
+cp .env.example apps/web/.env.local   # see docs/setup.md
+pnpm db:up && pnpm db:migrate
 pnpm dev                 # http://localhost:3000
 pnpm check               # types, lint, formatting, translations, unit tests
 pnpm test:e2e            # Playwright + axe at phone, tablet and desktop sizes (after pnpm build)
@@ -32,6 +34,7 @@ Open the repo in Claude Code. It reads `CLAUDE.md` automatically.
 ## Docs
 
 - [Build phases](docs/phases.md)
+- [Setup guide](docs/setup.md): local database, Vercel, Neon, sign-in providers
 - [Technical design](docs/design.md) and [product plan](docs/product.md) (summaries)
 - [Brand and UI guide](docs/brand.md)
 - [Architecture decisions](docs/adr/)

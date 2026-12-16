@@ -1,0 +1,121 @@
+{
+  "meta": {
+    "title": "Trouvez votre voie d’ingénieur · MedTech",
+    "description": "Un questionnaire de 16 minutes pour aider les étudiants du cycle préparatoire de MedTech à explorer le génie logiciel, le génie des systèmes informatiques et le génie des énergies renouvelables."
+  },
+  "common": {
+    "skipToContent": "Aller au contenu",
+    "logoAlt": "MedTech, Mediterranean Institute of Technology, South Mediterranean University",
+    "language": "Langue",
+    "signIn": "Se connecter",
+    "signOut": "Se déconnecter",
+    "programs": {
+      "SE": "Génie logiciel",
+      "CSE": "Génie des systèmes informatiques",
+      "RE": "Génie des énergies renouvelables"
+    }
+  },
+  "landing": {
+    "eyebrow": "Cycle préparatoire · Guide de spécialisation",
+    "title": "Quel ingénieur êtes-vous en train de devenir ?",
+    "lead": "Répondez à des questions sur ce que vous aimez, votre façon de travailler et ce qui compte pour vous. Obtenez une image claire de votre affinité avec le génie logiciel, les systèmes informatiques et les énergies renouvelables.",
+    "start": "Commencer le questionnaire",
+    "howLink": "Comment ça marche",
+    "facts": {
+      "time": "environ 16 minutes",
+      "maths": "ni maths, ni notes",
+      "lang": "en français ou en anglais"
+    },
+    "preview": {
+      "label": "Exemple de résultat",
+      "caption": "Vous obtenez une part pour chaque filière, pas un verdict unique.",
+      "note": "Illustration"
+    },
+    "how": {
+      "eyebrow": "Comment ça marche",
+      "title": "Trois étapes, une image honnête",
+      "steps": {
+        "answer": {
+          "title": "Répondre",
+          "body": "De courtes questions sur des activités, des situations concrètes et vos valeurs. Une par écran, enregistrée au fur et à mesure."
+        },
+        "discover": {
+          "title": "Découvrir",
+          "body": "Voyez comment vos intérêts correspondent à chaque filière, pourquoi, et ce que votre personnalité dit de votre façon de travailler."
+        },
+        "explore": {
+          "title": "Explorer",
+          "body": "Parcourez les métiers et les mineures qui vous correspondent, téléchargez votre rapport et parlez-en avec un conseiller."
+        }
+      }
+    },
+    "programs": {
+      "eyebrow": "Les trois filières",
+      "title": "Où mène chaque voie",
+      "SE": {
+        "body": "Concevoir et construire les logiciels sur lesquels on compte : applications, plateformes, données et systèmes intelligents.",
+        "minors": "Mineures : intelligence artificielle, cybersécurité"
+      },
+      "CSE": {
+        "body": "Travailler là où le matériel rencontre le logiciel : systèmes embarqués, réseaux, robots et cloud.",
+        "minors": "Mineures : robotique, cloud"
+      },
+      "RE": {
+        "body": "Construire la transition énergétique : solaire, éolien, stockage et réseaux électriques plus propres et plus intelligents.",
+        "minors": "Domaines à explorer avec l’équipe de la filière"
+      }
+    },
+    "principles": {
+      "eyebrow": "Nos principes",
+      "title": "Conçu pour vous aider à choisir, pas pour choisir à votre place",
+      "items": {
+        "noTest": "Aucune question de maths, de physique ou d’aptitude. Il s’agit de vous, pas de vos notes.",
+        "research": "Fondé sur la recherche en psychologie de l’orientation (modèle RIASEC de Holland et Big Five).",
+        "privacy": "Vos réponses restent privées. Un conseiller ne voit votre rapport que si vous le partagez."
+      }
+    },
+    "finalCta": "Prêt quand vous l’êtes"
+  },
+  "footer": {
+    "school": "MedTech · Mediterranean Institute of Technology",
+    "university": "Une école de la South Mediterranean University"
+  },
+  "signIn": {
+    "eyebrow": "Bienvenue",
+    "title": "Connectez-vous avec votre compte SMU",
+    "lead": "Utilisez votre e-mail universitaire pour pouvoir faire une pause et reprendre sur n’importe quel appareil.",
+    "microsoft": "Continuer avec Microsoft",
+    "google": "Continuer avec Google",
+    "or": "ou recevez un code par e-mail",
+    "emailLabel": "E-mail universitaire",
+    "emailHint": "Seules les adresses {domain} peuvent se connecter.",
+    "emailHintAny": "Utilisez votre adresse e-mail universitaire.",
+    "sendCode": "Recevoir un code",
+    "codeLabel": "Code à 6 chiffres",
+    "codeSent": "Nous avons envoyé un code à {email}. Il expire dans 10 minutes.",
+    "verify": "Se connecter",
+    "changeEmail": "Utiliser une autre adresse",
+    "errors": {
+      "domain": "Veuillez utiliser votre e-mail universitaire SMU.",
+      "invalidCode": "Ce code n’est pas valide ou a expiré.",
+      "generic": "Une erreur est survenue. Veuillez réessayer."
+    }
+  },
+  "home": {
+    "eyebrow": "Votre espace",
+    "greeting": "Bonjour, {name}",
+    "lead": "Le questionnaire ouvre bientôt. Vous pourrez le commencer, faire une pause et revenir ici à tout moment.",
+    "status": "Pas commencé",
+    "comingSoon": "Ouverture prochaine"
+  },
+  "notFound": {
+    "title": "Cette page n’existe pas",
+    "body": "Le lien est peut-être ancien ou mal saisi.",
+    "back": "Retour à l’accueil"
+  },
+  "error": {
+    "title": "Une erreur est survenue",
+    "body": "Vos réponses sont en sécurité. Veuillez réessayer.",
+    "retry": "Réessayer"
+  }
+}
