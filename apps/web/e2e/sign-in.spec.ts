@@ -1,0 +1,17 @@
+import { expect, test } from "@playwright/test";
+import { expectAccessible, expectNoHorizontalScroll } from "./a11y";
+
+test("sign-in page is accessible", async ({ page }) => {
+  await page.goto("/en/sign-in");
+  await expect(page.getByLabel("University email")).toBeVisible();
+  await expectNoHorizontalScroll(page);
+  await expectAccessible(page);
+});
+
+test("non-university email is refused before sending a code", async ({ page }) => {
+  test.skip(!process.env.ALLOWED_EMAIL_DOMAIN, "needs ALLOWED_EMAIL_DOMAIN");
+  await page.goto("/en/sign-in");
+  await page.getByLabel("University email").fill("someone@gmail.com");
+  await page.getByRole("button", { name: "Send me a code" }).click();
+  await expect(page.getByText("Please use your SMU university email.")).toBeVisible();
+});
