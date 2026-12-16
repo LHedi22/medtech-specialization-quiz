@@ -1,0 +1,126 @@
+/**
+ * Cohorts, consent, versioned instruments, attempts, answers and the audit log.
+ * Content tables (items, sentences, occupations) and results arrive in phases 2 and 4.
+ */
+import { sql } from "drizzle-orm";
+import {
+  boolean,
+  date,
+  index,
+  integer,
+  jsonb,
+  pgEnum,
+  pgTable,
+  primaryKey,
+  text,
+  timestamp,
+  uuid,
+} from "drizzle-orm/pg-core";
+import { user } from "./auth";
+
+const createdAt = timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
+
+export const cohortStatusEnum = pgEnum("cohort_status", ["pilot", "live", "closed"]);
+
+export const cohort = pgTable("cohort", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  year: integer("year").notNull(),
+  label: text("label").notNull().unique(),
+  choiceDeadline: date("choice_deadline"),
+  status: cohortStatusEnum("status").notNull().default("pilot"),
+  createdAt,
+});
+
+export const consentKindEnum = pgEnum("consent_kind", ["test", "contact", "research"]);
+
+/** Append-only. The current state for a kind is the latest row for (user, kind). */
+export const consent = pgTable(
+  "consent",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    kind: consentKindEnum("kind").notNull(),
+    granted: boolean("granted").notNull(),
+    textVersion: text("text_version").notNull(),
+    at: timestamp("at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("consent_user_kind_idx").on(t.userId, t.kind, t.at)],
+);
+
+export const instrumentStatusEnum = pgEnum("instrument_status", [
+  "draft",
+  "validated",
+  "live",
+  "retired",
+]);
+
+export const instrumentVersion = pgTable("instrument_version", {
+  id: text("id").primaryKey(), // e.g. "1.0.0-pilot"
+  status: instrumentStatusEnum("status").notNull().default("draft"),
+  checksum: text("checksum").notNull(),
+  publishedAt: timestamp("published_at", { withTimezone: true }),
+  createdAt,
+});
+
+export const attemptStatusEnum = pgEnum("attempt_status", [
+  "in_progress",
+  "submitted",
+  "scored",
+  "flagged",
+  "abandoned",
+]);
+
+export const attempt = pgTable(
+  "attempt",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    cohortId: uuid("cohort_id").references(() => cohort.id, { onDelete: "set null" }),
+    instrumentVersionId: text("instrument_version_id")
+      .notNull()
+      .references(() => instrumentVersion.id),
+    locale: text("locale").notNull(),
+    seed: integer("seed").notNull(),
+    status: attemptStatusEnum("status").notNull().default("in_progress"),
+    isFirst: boolean("is_first").notNull().default(true),
+    startedAt: timestamp("started_at", { withTimezone: true }).notNull().defaultNow(),
+    submittedAt: timestamp("submitted_at", { withTimezone: true }),
+    activeMs: integer("active_ms").notNull().default(0),
+  },
+  (t) => [index("attempt_user_idx").on(t.userId, t.startedAt)],
+);
+
+export const answer = pgTable(
+  "answer",
+  {
+    attemptId: uuid("attempt_id")
+      .notNull()
+      .references(() => attempt.id, { onDelete: "cascade" }),
+    itemId: text("item_id").notNull(),
+    value: jsonb("value").notNull(),
+    responseMs: integer("response_ms"),
+    revision: integer("revision").notNull().default(0),
+    answeredAt: timestamp("answered_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.attemptId, t.itemId] })],
+);
+
+/** Append-only log of staff reads of personal data and sensitive actions. No content. */
+export const auditLog = pgTable(
+  "audit_log",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    actorId: text("actor_id").references(() => user.id, { onDelete: "set null" }),
+    action: text("action").notNull(),
+    target: text("target"),
+    ipHash: text("ip_hash"),
+    at: timestamp("at", { withTimezone: true })
+      .notNull()
+      .default(sql`now()`),
+  },
+  (t) => [index("audit_log_at_idx").on(t.at)],
+);
