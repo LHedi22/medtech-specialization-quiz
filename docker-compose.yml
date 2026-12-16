@@ -1,7 +1,7 @@
 # Local Postgres matching production's major version (Neon Postgres 17).
 services:
   db:
-    image: postgres:17-alpine
+    image: public.ecr.aws/docker/library/postgres:17-alpine # Docker Hub mirror, avoids pull rate limits
     environment:
       POSTGRES_USER: quiz
       POSTGRES_PASSWORD: quiz

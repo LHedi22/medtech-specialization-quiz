@@ -36,7 +36,7 @@ jobs:
     timeout-minutes: 10
     services:
       postgres:
-        image: postgres:17-alpine
+        image: public.ecr.aws/docker/library/postgres:17-alpine # Docker Hub mirror, avoids pull rate limits
         env:
           POSTGRES_USER: quiz
           POSTGRES_PASSWORD: quiz
