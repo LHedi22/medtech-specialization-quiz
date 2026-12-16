@@ -14,7 +14,8 @@
     "generate": "drizzle-kit generate",
     "migrate": "tsx src/migrate.ts",
     "studio": "drizzle-kit studio",
-    "seed": "tsx src/seed.ts"
+    "seed": "tsx src/seed.ts",
+    "add-staff": "tsx src/add-staff.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",

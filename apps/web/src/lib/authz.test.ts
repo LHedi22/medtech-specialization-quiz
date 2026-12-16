@@ -2,8 +2,9 @@ import { describe, expect, it } from "vitest";
 import { authorize, type Actor } from "./authz";
 import { isAllowedEmail } from "./email-domain";
 
-const student: Actor = { id: "s1", role: "student" };
-const other: Actor = { id: "s2", role: "student" };
+const student: Actor = { id: "s1", role: "participant" };
+const other: Actor = { id: "s2", role: "participant" };
+const legacyStudent: Actor = { id: "s1", role: "student" };
 const advisor: Actor = { id: "a1", role: "advisor" };
 const dean: Actor = { id: "d1", role: "dean" };
 const admin: Actor = { id: "x1", role: "admin" };
@@ -14,7 +15,12 @@ describe("authorize", () => {
     expect(authorize(null, "test:take")).toBe(false);
   });
 
-  it("lets a student read only their own result", () => {
+  it("gives legacy student accounts no access", () => {
+    expect(authorize(legacyStudent, "test:take")).toBe(false);
+    expect(authorize(legacyStudent, "result:read", { ownerId: "s1" })).toBe(false);
+  });
+
+  it("lets a participant read only their own attempt's result", () => {
     expect(authorize(student, "result:read", { ownerId: "s1" })).toBe(true);
     expect(authorize(other, "result:read", { ownerId: "s1" })).toBe(false);
   });

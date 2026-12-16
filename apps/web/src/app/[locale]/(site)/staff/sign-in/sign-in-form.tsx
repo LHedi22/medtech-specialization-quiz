@@ -38,7 +38,7 @@ export function SignInForm({
   const social = (provider: "microsoft" | "google") =>
     startTransition(async () => {
       setError(null);
-      const res = await authClient.signIn.social({ provider, callbackURL: `/${locale}/home` });
+      const res = await authClient.signIn.social({ provider, callbackURL: `/${locale}/staff` });
       if (res.error) setError(errorFor(res.error.code));
     });
 
@@ -60,7 +60,7 @@ export function SignInForm({
       setError(null);
       const res = await authClient.signIn.emailOtp({ email, otp: code });
       if (res.error) return setError(errorFor(res.error.code));
-      router.replace("/home");
+      router.replace("/staff");
       router.refresh();
     });
   };

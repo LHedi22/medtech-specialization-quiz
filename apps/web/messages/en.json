@@ -7,7 +7,7 @@
     "skipToContent": "Skip to content",
     "logoAlt": "MedTech, Mediterranean Institute of Technology, South Mediterranean University",
     "language": "Language",
-    "signIn": "Sign in",
+    "start": "Start",
     "signOut": "Sign out",
     "programs": {
       "SE": "Software Engineering",
@@ -81,9 +81,9 @@
     "university": "A South Mediterranean University school"
   },
   "signIn": {
-    "eyebrow": "Welcome",
-    "title": "Sign in with your SMU account",
-    "lead": "Use your university email so you can pause and continue on any device.",
+    "eyebrow": "Staff",
+    "title": "Staff sign-in",
+    "lead": "For advisors and administrators. Students do not need an account: they start the questionnaire from the home page.",
     "microsoft": "Continue with Microsoft",
     "google": "Continue with Google",
     "or": "or get a code by email",
@@ -101,11 +101,38 @@
       "generic": "Something went wrong. Please try again."
     }
   },
-  "home": {
-    "eyebrow": "Your space",
+  "start": {
+    "eyebrow": "Before you start",
+    "title": "Where should we send your results?",
+    "lead": "No account and no password. Type the email address you want your report sent to.",
+    "emailLabel": "Your email address",
+    "emailHint": "University or personal, any address you check.",
+    "consent": "I agree that my answers are used to build my report, and that anonymous answers help improve the questionnaire. Nobody else sees my results without my permission.",
+    "submit": "Start the questionnaire",
+    "facts": {
+      "time": "About 16 minutes, no maths or physics.",
+      "pause": "You can stop and come back on this device.",
+      "screen": "You see your results on screen too, right at the end."
+    },
+    "errors": {
+      "email": "Please enter a valid email address.",
+      "consent": "Please tick the box to continue.",
+      "generic": "Something went wrong. Please try again."
+    }
+  },
+  "test": {
+    "eyebrow": "Your questionnaire",
+    "title": "You are all set",
+    "sendTo": "Your report will be sent to {email}.",
+    "status": "Questions",
+    "comingSoon": "Opening soon",
+    "changeEmail": "Use another email"
+  },
+  "staff": {
+    "eyebrow": "Staff space",
     "greeting": "Hello, {name}",
-    "lead": "The questionnaire opens soon. You will be able to start, pause and come back here at any time.",
-    "status": "Not started",
+    "lead": "The advisor and administrator dashboard opens in a later update.",
+    "status": "Dashboard",
     "comingSoon": "Opening soon"
   },
   "notFound": {

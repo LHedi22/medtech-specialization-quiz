@@ -28,8 +28,8 @@ short, cut phase 5 down to the advising list and the overview page.
 
 ## Phase 1: Foundation (weeks 1-2)
 
-Goal: a signed-in student can land, switch language and reach an empty dashboard, on a real
-deployment with a real database.
+Goal: a student can land, switch language, type the email their report goes to and reach an
+empty test page, on a real deployment with a real database. Students never sign in.
 
 - [x] next-intl routing `/en` and `/fr`, locale detection, language switch that keeps the page
 - [x] App shell: header with logo and language switch, footer, skip link, 404 and error pages
@@ -38,14 +38,15 @@ deployment with a real database.
 - [x] `packages/db`: Drizzle schema for identity and consent (`user`, `cohort`, `consent`,
       `audit_log`) and attempts (`attempt`, `answer`), first migration, seed script
 - [x] Local Postgres via `docker compose`; Neon (Frankfurt) through the Vercel Marketplace
-- [x] Better Auth: Google or Microsoft SSO plus 6-digit email code fallback, SMU domain restriction,
-      roles (student, advisor, dean, admin, researcher) and one `authorize()` helper
+- [x] Better Auth for staff only: 6-digit email code (Microsoft SSO optional), SMU domain
+      restriction, no self sign-up (`add-staff` script), roles and one `authorize()` helper
+- [x] No student accounts: start page with email + consent, attempt created server-side, private
+      httpOnly cookie holding a random token (SHA-256 in the database), `participant` actor
 - [x] Vercel project pinned to `fra1`, preview per PR with a Neon branch, migrations on deploy
-- [x] Playwright: landing, language switch, sign-in page, axe checks at 360/768/1280px
+- [x] Playwright: landing, language switch, start flow, staff sign-in page, axe at 360/768/1280px
 
-**Needs from Hedi:** `BETTER_AUTH_SECRET` in Vercel, and a Microsoft Entra app registration for
-`@medtech.tn` sign-in (steps in `docs/setup.md`).
-**Exit:** preview deployment works on a phone; sign-in restricted to the SMU domain.
+**Needs from Hedi:** `BETTER_AUTH_SECRET` in Vercel. Microsoft Entra is optional (staff only).
+**Exit:** preview deployment works on a phone; a student starts with only an email.
 
 ## Phase 2: Content and engine (weeks 2-4)
 

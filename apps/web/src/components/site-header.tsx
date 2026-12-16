@@ -12,8 +12,8 @@ export async function SiteHeader() {
         <Logo />
         <div className="flex items-center gap-2 sm:gap-3">
           <LocaleSwitch />
-          <ButtonLink href="/sign-in" variant="ghost" className="hidden px-4 sm:inline-flex">
-            {t("signIn")}
+          <ButtonLink href="/start" variant="ghost" className="hidden px-4 sm:inline-flex">
+            {t("start")}
           </ButtonLink>
         </div>
       </div>

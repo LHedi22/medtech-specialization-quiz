@@ -6,7 +6,8 @@ const schema = z.object({
   DATABASE_URL: z.string().url().optional(),
   BETTER_AUTH_SECRET: z.string().min(32).optional(),
   BETTER_AUTH_URL: z.string().url().optional(),
-  // MedTech student accounts are Microsoft 365 on medtech.tn. Set "*" locally to allow any email.
+  // Staff sign-in only (students never sign in). MedTech is Microsoft 365 on medtech.tn.
+  // Set "*" locally to allow any email.
   ALLOWED_EMAIL_DOMAIN: z.string().min(1).default("medtech.tn"),
   AUTH_MICROSOFT_CLIENT_ID: z.string().optional(),
   AUTH_MICROSOFT_CLIENT_SECRET: z.string().optional(),
@@ -19,7 +20,7 @@ const schema = z.object({
 
 export const env = schema.parse(process.env);
 
-/** Domains allowed to sign in, or undefined when every domain is allowed ("*", local dev only). */
+/** Domains allowed for staff sign-in, or undefined when every domain is allowed ("*", local dev only). */
 export const allowedDomains =
   env.ALLOWED_EMAIL_DOMAIN === "*" ? undefined : env.ALLOWED_EMAIL_DOMAIN;
 

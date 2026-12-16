@@ -8,24 +8,24 @@ Claude Code needs while coding. If they disagree, the full document wins; update
 - Fast: first screen under 1.5s on a mid-range phone over 4G; answer taps under 100ms; report
   within 2s of the last answer.
 - Easy: one question per screen, autosave, resume on any device, English and French, one-handed.
-- Secure: university sign-in, roles, encryption, audit log, no answers visible to staff without consent.
+- Secure: no student accounts (an email for the report plus a private cookie), staff sign-in and roles, encryption, audit log, no answers visible to staff without consent.
 - Evidence-based: every score is a reproducible calculation from versioned models with tests.
 - Non-goals: no aptitude/maths testing, no grades, no LLM-written report text, no capacity
   adjustment, no native apps.
 
 ## Stack
 
-| Area        | Choice                                                                      |
-| ----------- | --------------------------------------------------------------------------- |
-| App         | Next.js 16 (App Router), React 19, TypeScript strict, Tailwind 4            |
-| Hosting     | Vercel, functions pinned to `fra1`; Docker fallback on a Tunisian host      |
-| Database    | Neon Postgres (aws-eu-central-1) via Vercel Marketplace, Drizzle ORM        |
-| Validation  | Zod (API input, content files, report snapshots)                            |
-| Auth        | Better Auth: Microsoft Entra ID or Google SSO, 6-digit email code fallback  |
-| i18n        | next-intl, en + fr at launch, Arabic-ready (RTL)                            |
-| Other       | Upstash Redis (rate limits), Resend (email), Sentry EU, @react-pdf/renderer |
-| ML training | Python 3.12, scikit-learn, statsmodels, pandas, uv, in `ml/`, offline       |
-| Inference   | Pure TypeScript in `packages/engine`, parameters from `models/*.json`       |
+| Area        | Choice                                                                                         |
+| ----------- | ---------------------------------------------------------------------------------------------- |
+| App         | Next.js 16 (App Router), React 19, TypeScript strict, Tailwind 4                               |
+| Hosting     | Vercel, functions pinned to `fra1`; Docker fallback on a Tunisian host                         |
+| Database    | Neon Postgres (aws-eu-central-1) via Vercel Marketplace, Drizzle ORM                           |
+| Validation  | Zod (API input, content files, report snapshots)                                               |
+| Auth        | Students: none, an httpOnly attempt cookie. Staff: Better Auth email code (Entra SSO optional) |
+| i18n        | next-intl, en + fr at launch, Arabic-ready (RTL)                                               |
+| Other       | Upstash Redis (rate limits), Resend (email), Sentry EU, @react-pdf/renderer                    |
+| ML training | Python 3.12, scikit-learn, statsmodels, pandas, uv, in `ml/`, offline                          |
+| Inference   | Pure TypeScript in `packages/engine`, parameters from `models/*.json`                          |
 
 ## Data model (tables)
 
@@ -56,7 +56,8 @@ equalized-odds gap under 0.10, human sign-off. TypeScript/Python parity within 1
 ## API
 
 Versioned REST under `/api/v1`, Zod schemas, RFC 9457 problem details, idempotency keys. Order in
-every handler: rate limit, authenticate, authorize role and consent, validate, act, audit.
+every handler: rate limit, identify (staff session or participant cookie), authorize role and
+consent, validate, act, audit.
 Key routes: `GET instrument/current`, `POST consents`, `POST attempts`, `PUT attempts/{id}/answers`,
 `POST attempts/{id}/submit`, `GET results/{id}` and `/pdf`, shares, advisor and admin stats.
 

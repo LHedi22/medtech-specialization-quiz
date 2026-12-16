@@ -9,8 +9,8 @@ import { getLocale } from "next-intl/server";
 async function Welcome() {
   const session = await getSession();
   const locale = await getLocale();
-  if (!session) return redirect({ href: "/sign-in", locale });
-  const t = await getTranslations("home");
+  if (!session) return redirect({ href: "/staff/sign-in", locale });
+  const t = await getTranslations("staff");
   const firstName = session.user.name.split(" ")[0] || (session.user.email.split("@")[0] ?? "");
   return (
     <>
@@ -26,8 +26,8 @@ async function Welcome() {
   );
 }
 
-export default async function HomePage() {
-  const t = await getTranslations("home");
+export default async function StaffPage() {
+  const t = await getTranslations("staff");
   return (
     <section className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-5 py-12 sm:px-8 sm:py-20">
       <Eyebrow>{t("eyebrow")}</Eyebrow>
