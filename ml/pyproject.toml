@@ -1,0 +1,16 @@
+[project]
+name = "quizml"
+version = "0.1.0"
+description = "Offline lab for the MedTech specialization quiz: reference scorer, training, evaluation, model export."
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.uv]
+package = false

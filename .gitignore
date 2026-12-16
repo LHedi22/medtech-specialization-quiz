@@ -38,3 +38,4 @@ __pycache__/
 
 # claude code (personal settings stay local)
 .claude/settings.local.json
+.pytest_cache/

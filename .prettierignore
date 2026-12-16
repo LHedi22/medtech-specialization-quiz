@@ -7,3 +7,4 @@ test-results
 packages/db/drizzle
 ml/.venv
 *.png
+ml/fixtures/*.json
