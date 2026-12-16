@@ -24,6 +24,7 @@ If SMU's communication office provides an official brand book, it wins over this
 | `muted`          | `#5B6B7A` | Navy at 60-70% opacity                         | Secondary text (AA on white)                 |
 | `mist`           | `#F6F6F6` | Section backgrounds                            | Section and card backgrounds                 |
 | `line`           | `#DFE5EA` | Hairlines                                      | Borders, dividers                            |
+| `danger`         | `#B42318` | Not on smu.tn                                  | Form errors only                             |
 
 Contrast rules: orange and yellow are fills, never text on white (they fail AA). Text on orange is
 `navy-900`. Teal, navy, green and ink pass AA on white. Program colours never carry meaning alone:
