@@ -12,8 +12,10 @@ pnpm --filter @quiz/db seed             # synthetic cohort + dev instrument vers
 pnpm dev                                # http://localhost:3000
 ```
 
-Sign in with any email (leave `ALLOWED_EMAIL_DOMAIN` empty locally, or set your university
-domain). Without `RESEND_API_KEY` the 6-digit code is printed in the `pnpm dev` terminal.
+Students never sign in: open http://localhost:3000/en/start, type any email and start.
+Staff sign in at `/en/staff/sign-in`, but only once an account exists:
+`pnpm --filter @quiz/db add-staff you@medtech.tn admin`. Without `RESEND_API_KEY` the 6-digit
+code is printed in the `pnpm dev` terminal.
 
 ## Vercel and Neon
 
@@ -24,7 +26,11 @@ The Vercel project and the Neon database exist. What the code already handles:
   its own Neon branch from the integration, so previews migrate their own copy.
 - Better Auth trusts the deployment's own URLs (`VERCEL_URL`, `VERCEL_BRANCH_URL`, production URL),
   so previews work without setting `BETTER_AUTH_URL`.
-- Sign-in is limited to `@medtech.tn` by default.
+- Students have no accounts. The start page stores the email their report goes to and puts a
+  random token in an httpOnly cookie (only its SHA-256 is in the database).
+- Staff sign-in is limited to `@medtech.tn` by default, and staff cannot sign up themselves: add
+  them with `pnpm --filter @quiz/db add-staff <email> <advisor|dean|admin|researcher>` against
+  the right `DATABASE_URL`.
 
 Project settings to check once (Vercel dashboard):
 
@@ -42,10 +48,10 @@ Project settings to check once (Vercel dashboard):
 Only synthetic data on Vercel until the INPDP transfer authorization is granted (see
 `docs/design.md`).
 
-## Single sign-on (Microsoft 365)
+## Single sign-on for staff (optional, Microsoft 365)
 
-MedTech student email (`@medtech.tn`) is hosted on Microsoft 365, so students sign in with
-Microsoft. Register an app in Microsoft Entra (https://entra.microsoft.com → App registrations →
+Students never sign in. Staff can use the email code; Microsoft sign-in is a convenience for
+them (MedTech email is Microsoft 365). Register an app in Microsoft Entra (https://entra.microsoft.com → App registrations →
 New registration):
 
 - Supported account types: "Accounts in any organizational directory" (multitenant), unless SMU IT
@@ -59,8 +65,8 @@ New registration):
 If the medtech.tn tenant blocks user consent, SMU IT must grant admin consent for the app's
 `openid`, `profile` and `email` permissions. Every account must still match `@medtech.tn`.
 
-## Email codes (fallback)
+## Email (staff codes and reports)
 
-Codes are sent with Resend (`RESEND_API_KEY`, `EMAIL_FROM`). Resend only delivers to any address
-once a sending domain is verified (for example a subdomain of medtech.tn, set up with IT). Until
-then, use Microsoft sign-in on Vercel; locally the code prints in the terminal.
+Staff codes, and from phase 4 the students' reports, are sent with Resend (`RESEND_API_KEY`,
+`EMAIL_FROM`). Resend only delivers to any address once a sending domain is verified (for
+example a subdomain of medtech.tn, set up with IT). Locally the code prints in the terminal.

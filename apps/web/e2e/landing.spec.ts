@@ -18,17 +18,17 @@ for (const locale of ["en", "fr"] as const) {
 }
 
 test("language switch keeps the current page", async ({ page }) => {
-  await page.goto("/en/sign-in");
+  await page.goto("/en/start");
   await page
     .getByRole("navigation", { name: "Language" })
     .getByRole("link", { name: "fr" })
     .click();
-  await expect(page).toHaveURL(/\/fr\/sign-in$/);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Connectez-vous");
+  await expect(page).toHaveURL(/\/fr\/start$/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Où devons-nous");
 });
 
-test("start button leads to sign-in", async ({ page }) => {
+test("start button leads to the email step, with no sign-in", async ({ page }) => {
   await page.goto("/en");
   await page.getByRole("link", { name: "Start the questionnaire" }).first().click();
-  await expect(page).toHaveURL(/\/en\/sign-in$/);
+  await expect(page).toHaveURL(/\/en\/start$/);
 });

@@ -24,7 +24,7 @@ export default async function LandingPage() {
             <h1 className="text-display">{t("title")}</h1>
             <p className="max-w-xl text-lg leading-relaxed text-muted">{t("lead")}</p>
             <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:gap-5">
-              <ButtonLink href="/sign-in" className="w-full sm:w-auto">
+              <ButtonLink href="/start" className="w-full sm:w-auto">
                 {t("start")}
                 <ArrowRight />
               </ButtonLink>
@@ -113,7 +113,7 @@ export default async function LandingPage() {
       {/* Final call to action */}
       <section className="mx-auto flex w-full max-w-6xl flex-col items-start gap-6 px-5 py-16 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:py-20">
         <h2 className="text-3xl sm:text-4xl">{t("finalCta")}</h2>
-        <ButtonLink href="/sign-in" className="w-full sm:w-auto">
+        <ButtonLink href="/start" className="w-full sm:w-auto">
           {t("start")}
           <ArrowRight />
         </ButtonLink>

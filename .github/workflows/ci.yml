@@ -82,8 +82,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     needs: check
+    services:
+      postgres:
+        image: public.ecr.aws/docker/library/postgres:17-alpine
+        env:
+          POSTGRES_USER: quiz
+          POSTGRES_PASSWORD: quiz
+          POSTGRES_DB: quiz
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U quiz" --health-interval 2s --health-timeout 3s --health-retries 20
     env:
       ALLOWED_EMAIL_DOMAIN: medtech.tn
+      DATABASE_URL: postgres://quiz:quiz@localhost:5432/quiz
+      BETTER_AUTH_SECRET: ci-only-secret-that-is-at-least-32-characters
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -92,6 +104,7 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm db:migrate
       - run: pnpm build
       - run: pnpm --filter web exec playwright install --with-deps chromium
       - run: pnpm test:e2e

@@ -7,7 +7,7 @@
     "skipToContent": "Aller au contenu",
     "logoAlt": "MedTech, Mediterranean Institute of Technology, South Mediterranean University",
     "language": "Langue",
-    "signIn": "Se connecter",
+    "start": "Commencer",
     "signOut": "Se déconnecter",
     "programs": {
       "SE": "Génie logiciel",
@@ -81,9 +81,9 @@
     "university": "Une école de la South Mediterranean University"
   },
   "signIn": {
-    "eyebrow": "Bienvenue",
-    "title": "Connectez-vous avec votre compte SMU",
-    "lead": "Utilisez votre e-mail universitaire pour pouvoir faire une pause et reprendre sur n’importe quel appareil.",
+    "eyebrow": "Personnel",
+    "title": "Connexion du personnel",
+    "lead": "Pour les conseillers et l'administration. Les étudiants n'ont pas besoin de compte : ils commencent le questionnaire depuis la page d'accueil.",
     "microsoft": "Continuer avec Microsoft",
     "google": "Continuer avec Google",
     "or": "ou recevez un code par e-mail",
@@ -101,12 +101,39 @@
       "generic": "Une erreur est survenue. Veuillez réessayer."
     }
   },
-  "home": {
-    "eyebrow": "Votre espace",
+  "start": {
+    "eyebrow": "Avant de commencer",
+    "title": "Où devons-nous envoyer vos résultats ?",
+    "lead": "Ni compte ni mot de passe. Saisissez l'adresse e-mail à laquelle vous voulez recevoir votre rapport.",
+    "emailLabel": "Votre adresse e-mail",
+    "emailHint": "Universitaire ou personnelle, une adresse que vous consultez.",
+    "consent": "J'accepte que mes réponses servent à construire mon rapport, et que des réponses anonymes aident à améliorer le questionnaire. Personne d'autre ne voit mes résultats sans mon accord.",
+    "submit": "Commencer le questionnaire",
+    "facts": {
+      "time": "Environ 16 minutes, sans maths ni physique.",
+      "pause": "Vous pouvez arrêter et reprendre sur cet appareil.",
+      "screen": "Vous voyez aussi vos résultats à l'écran, dès la fin."
+    },
+    "errors": {
+      "email": "Veuillez saisir une adresse e-mail valide.",
+      "consent": "Veuillez cocher la case pour continuer.",
+      "generic": "Une erreur est survenue. Veuillez réessayer."
+    }
+  },
+  "test": {
+    "eyebrow": "Votre questionnaire",
+    "title": "Tout est prêt",
+    "sendTo": "Votre rapport sera envoyé à {email}.",
+    "status": "Questions",
+    "comingSoon": "Bientôt disponible",
+    "changeEmail": "Utiliser une autre adresse"
+  },
+  "staff": {
+    "eyebrow": "Espace personnel",
     "greeting": "Bonjour, {name}",
-    "lead": "Le questionnaire ouvre bientôt. Vous pourrez le commencer, faire une pause et revenir ici à tout moment.",
-    "status": "Pas commencé",
-    "comingSoon": "Ouverture prochaine"
+    "lead": "Le tableau de bord des conseillers et de l'administration arrive dans une prochaine mise à jour.",
+    "status": "Tableau de bord",
+    "comingSoon": "Bientôt disponible"
   },
   "notFound": {
     "title": "Cette page n’existe pas",

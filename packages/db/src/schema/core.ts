@@ -4,7 +4,9 @@
  */
 import { sql } from "drizzle-orm";
 import {
+  type AnyPgColumn,
   boolean,
+  check,
   date,
   index,
   integer,
@@ -33,20 +35,28 @@ export const cohort = pgTable("cohort", {
 
 export const consentKindEnum = pgEnum("consent_kind", ["test", "contact", "research"]);
 
-/** Append-only. The current state for a kind is the latest row for (user, kind). */
+/**
+ * Append-only. The current state for a kind is the latest row for (owner, kind).
+ * Students have no account, so their consent belongs to an attempt; staff consent to a user.
+ */
 export const consent = pgTable(
   "consent",
   {
     id: uuid("id").primaryKey().defaultRandom(),
-    userId: text("user_id")
-      .notNull()
-      .references(() => user.id, { onDelete: "cascade" }),
+    userId: text("user_id").references(() => user.id, { onDelete: "cascade" }),
+    attemptId: uuid("attempt_id").references((): AnyPgColumn => attempt.id, {
+      onDelete: "cascade",
+    }),
     kind: consentKindEnum("kind").notNull(),
     granted: boolean("granted").notNull(),
     textVersion: text("text_version").notNull(),
     at: timestamp("at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [index("consent_user_kind_idx").on(t.userId, t.kind, t.at)],
+  (t) => [
+    index("consent_user_kind_idx").on(t.userId, t.kind, t.at),
+    index("consent_attempt_kind_idx").on(t.attemptId, t.kind, t.at),
+    check("consent_owner_chk", sql`num_nonnulls(${t.userId}, ${t.attemptId}) = 1`),
+  ],
 );
 
 export const instrumentStatusEnum = pgEnum("instrument_status", [
@@ -72,13 +82,17 @@ export const attemptStatusEnum = pgEnum("attempt_status", [
   "abandoned",
 ]);
 
+/**
+ * One sitting of the questionnaire. Students take it without an account: the attempt holds the
+ * email the report goes to, and the browser holds a random token whose SHA-256 is `tokenHash`.
+ */
 export const attempt = pgTable(
   "attempt",
   {
     id: uuid("id").primaryKey().defaultRandom(),
-    userId: text("user_id")
-      .notNull()
-      .references(() => user.id, { onDelete: "cascade" }),
+    userId: text("user_id").references(() => user.id, { onDelete: "set null" }),
+    email: text("email"),
+    tokenHash: text("token_hash").unique(),
     cohortId: uuid("cohort_id").references(() => cohort.id, { onDelete: "set null" }),
     instrumentVersionId: text("instrument_version_id")
       .notNull()
@@ -91,7 +105,10 @@ export const attempt = pgTable(
     submittedAt: timestamp("submitted_at", { withTimezone: true }),
     activeMs: integer("active_ms").notNull().default(0),
   },
-  (t) => [index("attempt_user_idx").on(t.userId, t.startedAt)],
+  (t) => [
+    index("attempt_user_idx").on(t.userId, t.startedAt),
+    index("attempt_email_idx").on(t.email, t.startedAt),
+  ],
 );
 
 export const answer = pgTable(

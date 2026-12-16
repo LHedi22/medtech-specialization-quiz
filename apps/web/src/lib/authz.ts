@@ -20,10 +20,17 @@ export type Resource = {
   sharedWith?: { userId: string; scope: "scores" | "full" }[];
 };
 
-export type Actor = { id: string; role: Role };
+/**
+ * Staff sign in and carry a database role. Students have no account: they are a "participant",
+ * identified by the attempt their private browser cookie unlocks, so `id` is the attempt id.
+ */
+export type ActorRole = Role | "participant";
+export type Actor = { id: string; role: ActorRole };
 
-const ROLE_ACTIONS: Record<Role, readonly Action[]> = {
-  student: ["test:take", "result:read", "result:read-personality"],
+const ROLE_ACTIONS: Record<ActorRole, readonly Action[]> = {
+  participant: ["test:take", "result:read", "result:read-personality"],
+  student: [], // legacy accounts from before students stopped signing in; no access
+
   advisor: ["result:read", "result:read-personality", "advising:list"],
   dean: ["stats:read"],
   admin: ["stats:read", "content:edit", "models:switch", "choices:import"],
@@ -40,7 +47,8 @@ export function authorize(
 
   if (action === "result:read" || action === "result:read-personality") {
     if (!resource) return false;
-    if (resource.ownerId === actor.id) return actor.role === "student";
+    // For a participant, ownerId is the attempt id.
+    if (resource.ownerId === actor.id) return actor.role === "participant";
     if (actor.role !== "advisor") return false;
     const grant = resource.sharedWith?.find((g) => g.userId === actor.id);
     if (!grant) return false;

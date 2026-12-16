@@ -47,19 +47,22 @@ function createAuth() {
           clientId: env.AUTH_MICROSOFT_CLIENT_ID!,
           clientSecret: env.AUTH_MICROSOFT_CLIENT_SECRET!,
           tenantId: env.AUTH_MICROSOFT_TENANT_ID ?? "organizations",
+          disableSignUp: true,
         },
       }),
       ...(providers.google && {
         google: {
           clientId: env.AUTH_GOOGLE_CLIENT_ID!,
           clientSecret: env.AUTH_GOOGLE_CLIENT_SECRET!,
+          disableSignUp: true,
         },
       }),
     },
     databaseHooks: {
       user: {
         create: {
-          // Only university accounts may exist, whatever the sign-in method.
+          // Sign-up is off: staff accounts are created with `pnpm --filter @quiz/db add-staff`.
+          // This guard stays as a second line in case a plugin ever creates users.
           before: async (user) => {
             if (!isAllowedEmail(user.email, allowedDomains)) throw domainError();
             return { data: { ...user, role: "student" } };
@@ -73,7 +76,7 @@ function createAuth() {
         otpLength: 6,
         expiresIn: 600,
         allowedAttempts: 5,
-        disableSignUp: false,
+        disableSignUp: true, // students never sign in; staff are added by an admin
         async sendVerificationOTP({ email, otp }) {
           if (!isAllowedEmail(email, allowedDomains)) throw domainError();
           await sendSignInCode(email, otp);
