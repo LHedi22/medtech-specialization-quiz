@@ -32,7 +32,6 @@ test("any email starts the questionnaire without signing in", async ({ page, con
   await page.getByRole("checkbox").check();
   await page.getByRole("button", { name: "Commencer le questionnaire" }).click();
   await expect(page).toHaveURL(/\/fr\/test$/);
-  await expect(page.getByText("amira.test@gmail.com")).toBeVisible();
 
   const cookie = (await context.cookies()).find((c) => c.name === "quiz_attempt");
   expect(cookie?.httpOnly).toBe(true);

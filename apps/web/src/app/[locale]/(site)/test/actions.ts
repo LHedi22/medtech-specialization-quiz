@@ -1,0 +1,79 @@
+"use server";
+
+import { instrumentByVersion, isValidAnswer } from "@quiz/content";
+import { schema } from "@quiz/db";
+import { and, eq, sql } from "drizzle-orm";
+import { authorize } from "@/lib/authz";
+import { getDb } from "@/lib/db";
+import { getAnswers, getParticipant, participantActor } from "@/lib/participant";
+import { SaveInput, type SaveResult, SubmitInput, type SubmitResult } from "@/lib/test-input";
+
+/** Saves a batch of answers. Answers are never logged. */
+export async function saveAnswers(input: SaveInput): Promise<SaveResult> {
+  const participant = await getParticipant();
+  if (!authorize(participantActor(participant), "test:take") || !participant) {
+    return { ok: false, error: "forbidden" };
+  }
+  if (participant.status !== "in_progress") return { ok: false, error: "closed" };
+  const parsed = SaveInput.safeParse(input);
+  const instrument = instrumentByVersion(participant.instrumentVersionId);
+  if (!parsed.success || !instrument) return { ok: false, error: "invalid" };
+
+  const byId = new Map(instrument.items.map((i) => [i.id, i]));
+  for (const a of parsed.data.answers) {
+    const item = byId.get(a.itemId);
+    if (!item || !isValidAnswer(item, a.value)) return { ok: false, error: "invalid" };
+  }
+
+  const db = getDb();
+  await db
+    .insert(schema.answer)
+    .values(
+      parsed.data.answers.map((a) => ({
+        attemptId: participant.id,
+        itemId: a.itemId,
+        value: a.value as object,
+        responseMs: a.responseMs,
+      })),
+    )
+    .onConflictDoUpdate({
+      target: [schema.answer.attemptId, schema.answer.itemId],
+      set: {
+        value: sql`excluded.value`,
+        responseMs: sql`excluded.response_ms`,
+        revision: sql`${schema.answer.revision} + 1`,
+        answeredAt: sql`now()`,
+      },
+    });
+  await db
+    .update(schema.attempt)
+    .set({ activeMs: sql`greatest(${schema.attempt.activeMs}, ${parsed.data.activeMs})` })
+    .where(eq(schema.attempt.id, participant.id));
+  return { ok: true };
+}
+
+/** Closes the attempt once every item has an answer. Scoring reads the saved answers. */
+export async function submitTest(input: { activeMs: number }): Promise<SubmitResult> {
+  const participant = await getParticipant();
+  if (!authorize(participantActor(participant), "test:take") || !participant) {
+    return { ok: false, error: "forbidden" };
+  }
+  if (participant.status !== "in_progress") return { ok: false, error: "closed" };
+  const parsed = SubmitInput.safeParse(input);
+  const instrument = instrumentByVersion(participant.instrumentVersionId);
+  if (!parsed.success || !instrument) return { ok: false, error: "invalid" };
+
+  const answers = await getAnswers(participant.id);
+  const missing = instrument.items.filter((i) => !(i.id in answers)).map((i) => i.id);
+  if (missing.length > 0) return { ok: false, error: "incomplete", missing };
+
+  await getDb()
+    .update(schema.attempt)
+    .set({
+      status: "submitted",
+      submittedAt: new Date(),
+      activeMs: sql`greatest(${schema.attempt.activeMs}, ${parsed.data.activeMs})`,
+    })
+    .where(and(eq(schema.attempt.id, participant.id), eq(schema.attempt.status, "in_progress")));
+  return { ok: true };
+}

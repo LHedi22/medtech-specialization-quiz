@@ -121,12 +121,32 @@
     }
   },
   "test": {
-    "eyebrow": "Votre questionnaire",
-    "title": "Tout est prêt",
-    "sendTo": "Votre rapport sera envoyé à {email}.",
-    "status": "Questions",
-    "comingSoon": "Bientôt disponible",
-    "changeEmail": "Utiliser une autre adresse"
+    "loading": "Chargement de vos questions",
+    "back": "Retour",
+    "next": "Suivant",
+    "partLabel": "Partie {n} sur {total} · {title}",
+    "questionOf": "Question {n} sur {total}",
+    "progressLabel": "Votre progression",
+    "saving": "Enregistrement…",
+    "offline": "Hors ligne. Vos réponses sont gardées sur cet appareil.",
+    "pick2Hint": "Choisissez-en deux.",
+    "multiHint": "Choisissez toutes celles qui s’appliquent, ou aucune.",
+    "rateHint": "De 1 ({low}) à 5 ({high}).",
+    "finishTitle": "C’était la dernière question",
+    "finishBody": "Merci. Envoyez vos réponses pour voir vos résultats.",
+    "submit": "Voir mes résultats",
+    "submitting": "Envoi…",
+    "errors": {
+      "generic": "Une erreur est survenue. Veuillez réessayer."
+    }
+  },
+  "done": {
+    "eyebrow": "Vos résultats",
+    "title": "Merci, vos réponses sont enregistrées",
+    "body": "Votre rapport complet sera aussi envoyé à {email}.",
+    "previewTitle": "Votre affinité avec chaque filière",
+    "closeCall": "Vos deux premières filières sont très proches. Les deux méritent d’être explorées.",
+    "previewNote": "Première version du calcul. Votre rapport complet, avec votre profil de personnalité et des métiers à explorer, arrive bientôt."
   },
   "staff": {
     "eyebrow": "Espace personnel",

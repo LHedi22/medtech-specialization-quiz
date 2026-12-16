@@ -75,12 +75,16 @@ pre-engineering course list); program heads to confirm the three M0 prototypes i
 
 Goal: the 16-minute test is pleasant on a phone, survives bad connections and resumes anywhere.
 
-- [ ] Consent screen with three toggles (test, contact, research), versioned text
-- [ ] Profile questions, then one question per screen for every format (tri, Likert, pick-one,
+- [x] Consent on the start page (test consent, versioned text); contact and research toggles to come
+- [x] Profile questions, then one question per screen for every format (tri, Likert, pick-one,
       pick-two, rate-set), seeded randomization, per-part progress, back to change an answer
-- [ ] Keyboard (1-5, arrows) and swipe, 48px targets, no visible timer
-- [ ] Answer queue in IndexedDB, batched saves (20 per request), resume on any device
-- [ ] Submit, quality flags, retake flow; anonymous mode behind a flag
+- [x] Keyboard (1-5, arrows), 48px targets, no visible timer
+- [ ] Swipe gestures
+- [x] Answer queue kept on the device (localStorage), batched saves (20 per request), every
+      answer validated on the server, resume where you stopped on the same device
+- [ ] Resume on another device (needs a link sent by email, phase 4), IndexedDB if needed
+- [x] Submit (all items required), results preview from the M0 model on the done page
+- [ ] Quality flags shown to staff, retake flow, per-IP rate limits (Upstash)
 - [ ] Installable web app (Serwist) with offline page
 
 **Exit:** a full test on a mid-range phone over throttled 4G with no lost answers; INP under 100ms.

@@ -121,12 +121,32 @@
     }
   },
   "test": {
-    "eyebrow": "Your questionnaire",
-    "title": "You are all set",
-    "sendTo": "Your report will be sent to {email}.",
-    "status": "Questions",
-    "comingSoon": "Opening soon",
-    "changeEmail": "Use another email"
+    "loading": "Loading your questions",
+    "back": "Back",
+    "next": "Next",
+    "partLabel": "Part {n} of {total} · {title}",
+    "questionOf": "Question {n} of {total}",
+    "progressLabel": "Your progress",
+    "saving": "Saving…",
+    "offline": "Offline. Your answers are kept on this device.",
+    "pick2Hint": "Choose two.",
+    "multiHint": "Choose all that apply, or none.",
+    "rateHint": "From 1 ({low}) to 5 ({high}).",
+    "finishTitle": "That was the last question",
+    "finishBody": "Thank you. Send your answers to see your results.",
+    "submit": "See my results",
+    "submitting": "Sending…",
+    "errors": {
+      "generic": "Something went wrong. Please try again."
+    }
+  },
+  "done": {
+    "eyebrow": "Your results",
+    "title": "Thank you, your answers are in",
+    "body": "Your full report will also be sent to {email}.",
+    "previewTitle": "Your fit with each program",
+    "closeCall": "Your top two programs are very close. Both are worth exploring.",
+    "previewNote": "Early version of the scoring. Your full report, with your personality profile and careers to explore, is on its way."
   },
   "staff": {
     "eyebrow": "Staff space",

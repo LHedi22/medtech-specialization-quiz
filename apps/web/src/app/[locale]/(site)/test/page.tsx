@@ -1,44 +1,45 @@
+import { instrumentByVersion, runnerView } from "@quiz/content";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Suspense } from "react";
-import { Card } from "@/components/ui/card";
-import { Eyebrow } from "@/components/ui/eyebrow";
-import { Link, redirect } from "@/i18n/navigation";
-import { assertAuthorized } from "@/lib/authz";
-import { getParticipant, participantActor } from "@/lib/participant";
+import { redirect } from "@/i18n/navigation";
+import { authorize } from "@/lib/authz";
+import { getAnswers, getParticipant, participantActor } from "@/lib/participant";
+import { Runner } from "./runner";
 
-/** Placeholder until phase 3 builds the questionnaire. Shows that the attempt exists. */
-async function Attempt() {
+async function Test() {
   const participant = await getParticipant();
-  const locale = await getLocale();
-  if (!participant) return redirect({ href: "/start", locale });
-  assertAuthorized(participantActor(participant), "test:take");
-  const t = await getTranslations("test");
+  const locale = (await getLocale()) as "en" | "fr";
+  if (!participant || !authorize(participantActor(participant), "test:take")) {
+    return redirect({ href: "/start", locale });
+  }
+  if (participant.status !== "in_progress") return redirect({ href: "/test/done", locale });
+  const instrument = instrumentByVersion(participant.instrumentVersionId);
+  if (!instrument) return redirect({ href: "/start", locale });
+
   return (
-    <>
-      <h1 className="text-3xl sm:text-4xl">{t("title")}</h1>
-      <p className="max-w-xl leading-relaxed text-muted">
-        {t("sendTo", { email: participant.email ?? "" })}
-      </p>
-      <Card className="mt-4 flex items-center justify-between gap-4">
-        <span className="font-semibold text-navy">{t("status")}</span>
-        <span className="rounded-xs bg-mist px-3 py-1.5 text-xs font-bold tracking-wider text-navy uppercase">
-          {t("comingSoon")}
-        </span>
-      </Card>
-      <Link href="/start" className="inline-flex min-h-12 items-center font-semibold text-teal">
-        {t("changeEmail")}
-      </Link>
-    </>
+    <Runner
+      attemptId={participant.id}
+      view={runnerView(instrument, participant.seed, locale)}
+      saved={await getAnswers(participant.id)}
+      activeMs={participant.activeMs}
+    />
   );
 }
 
 export default async function TestPage() {
   const t = await getTranslations("test");
   return (
-    <section className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-5 py-12 sm:px-8 sm:py-20">
-      <Eyebrow>{t("eyebrow")}</Eyebrow>
-      <Suspense fallback={<div className="h-10 w-2/3 animate-pulse rounded-sm bg-mist" />}>
-        <Attempt />
+    <section className="mx-auto flex w-full max-w-xl flex-1 flex-col px-5 py-6 sm:px-8 sm:py-12">
+      <Suspense
+        fallback={
+          <div role="status" className="flex flex-col gap-4">
+            <span className="sr-only">{t("loading")}</span>
+            <div className="h-1.5 w-full rounded-full bg-line" />
+            <div className="h-24 w-full animate-pulse rounded-sm bg-mist" />
+          </div>
+        }
+      >
+        <Test />
       </Suspense>
     </section>
   );
