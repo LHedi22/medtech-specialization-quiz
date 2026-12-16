@@ -46,6 +46,9 @@ export async function getParticipant() {
       email: schema.attempt.email,
       status: schema.attempt.status,
       locale: schema.attempt.locale,
+      seed: schema.attempt.seed,
+      activeMs: schema.attempt.activeMs,
+      instrumentVersionId: schema.attempt.instrumentVersionId,
     })
     .from(schema.attempt)
     .where(and(eq(schema.attempt.id, attemptId), eq(schema.attempt.tokenHash, hash(token))))
@@ -55,4 +58,15 @@ export async function getParticipant() {
 
 export function participantActor(p: { id: string } | null): Actor | null {
   return p ? { id: p.id, role: "participant" } : null;
+}
+
+export type Participant = NonNullable<Awaited<ReturnType<typeof getParticipant>>>;
+
+/** Saved answers of an attempt, keyed by item id. */
+export async function getAnswers(attemptId: string): Promise<Record<string, unknown>> {
+  const rows = await getDb()
+    .select({ itemId: schema.answer.itemId, value: schema.answer.value })
+    .from(schema.answer)
+    .where(eq(schema.answer.attemptId, attemptId));
+  return Object.fromEntries(rows.map((r) => [r.itemId, r.value]));
 }
