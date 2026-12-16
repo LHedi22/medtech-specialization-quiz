@@ -19,7 +19,7 @@ Before changing code, read the doc that covers the area you are touching:
 - `pnpm test` (Vitest, all packages), `pnpm test:e2e` (Playwright + axe, needs a build or dev server)
 - `pnpm format` to fix formatting
 - `pnpm db:up` (local Postgres in Docker), `pnpm db:generate`, `pnpm db:migrate`
-- `cd ml && uv run pytest` for the Python lab (from phase 2)
+- `pnpm test:ml` (Python parity tests in ml/); `pnpm parity:write` after any engine or model change
 
 ## Layout
 
@@ -27,7 +27,7 @@ Before changing code, read the doc that covers the area you are touching:
 apps/web/          Next.js 16 app (pages, API route handlers, dashboard). Has its own CLAUDE.md.
 packages/engine/   scoring + ML inference, pure TypeScript
 packages/report/   report builder + PDF (phase 4)
-packages/content/  item bank, report sentences, translations as JSON + Zod (phase 2)
+packages/content/  item bank (instruments/*.json), report sentences, Zod schemas
 packages/db/       Drizzle schema, migrations, seed (phase 1)
 ml/                offline Python lab: training, evaluation, model export (phase 2+)
 models/            exported model JSON, one file per version

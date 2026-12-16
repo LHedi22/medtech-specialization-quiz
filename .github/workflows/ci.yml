@@ -30,6 +30,16 @@ jobs:
       - run: pnpm audit --prod --audit-level high
         continue-on-error: true
 
+  ml:
+    name: ML lab (Python parity)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv run pytest -q
+        working-directory: ml
+
   db:
     name: Database migrations
     runs-on: ubuntu-latest

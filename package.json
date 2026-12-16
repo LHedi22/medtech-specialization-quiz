@@ -21,7 +21,9 @@
     "db:generate": "pnpm --filter @quiz/db generate",
     "db:migrate": "pnpm --filter @quiz/db migrate",
     "db:studio": "pnpm --filter @quiz/db studio",
-    "db:up": "docker compose up -d db"
+    "db:up": "docker compose up -d db",
+    "parity:write": "tsx scripts/write-parity.ts",
+    "test:ml": "cd ml && uv run pytest -q"
   },
   "devDependencies": {
     "@types/node": "^22",

@@ -1,0 +1,72 @@
+{
+  "kind": "share",
+  "method": "prototype-softmax",
+  "version": "m0-0.1.0",
+  "status": "candidate",
+  "note": "Launch model M0. Prototypes are expert priors drafted from O*NET codes and the program pages (SE ~ IRC/IRE, CSE ~ RIC, RE ~ RIC with stronger RE areas). They must be reviewed by the three program heads before the pilot, then updated by shrinkage (M0.1) after the current-student sanity check.",
+  "blockWeights": { "interests": 0.45, "scenarios": 0.4, "values": 0.15 },
+  "k": 0.04,
+  "prototypes": {
+    "SE": {
+      "R": 40,
+      "I": 75,
+      "A": 55,
+      "S": 40,
+      "E": 50,
+      "C": 65,
+      "area_SE": 85,
+      "area_CSE": 45,
+      "area_RE": 20,
+      "scen_SE": 85,
+      "scen_CSE": 35,
+      "scen_RE": 15,
+      "val_SE": 80,
+      "val_CSE": 25,
+      "val_RE": 15
+    },
+    "CSE": {
+      "R": 75,
+      "I": 75,
+      "A": 35,
+      "S": 35,
+      "E": 40,
+      "C": 55,
+      "area_SE": 50,
+      "area_CSE": 85,
+      "area_RE": 40,
+      "scen_SE": 40,
+      "scen_CSE": 85,
+      "scen_RE": 35,
+      "val_SE": 30,
+      "val_CSE": 80,
+      "val_RE": 25
+    },
+    "RE": {
+      "R": 75,
+      "I": 70,
+      "A": 35,
+      "S": 50,
+      "E": 50,
+      "C": 50,
+      "area_SE": 20,
+      "area_CSE": 40,
+      "area_RE": 85,
+      "scen_SE": 15,
+      "scen_CSE": 35,
+      "scen_RE": 85,
+      "val_SE": 15,
+      "val_CSE": 25,
+      "val_RE": 80
+    }
+  },
+  "thresholds": {
+    "closeCallPoints": 10,
+    "flatTopShare": 45,
+    "interestLow": 40,
+    "interestHigh": 65,
+    "minorTieWithin": 1,
+    "cloudMinCseArea": 50,
+    "minActiveMs": 360000
+  },
+  "bootstrap": { "resamples": 200, "interval": 0.8 }
+}

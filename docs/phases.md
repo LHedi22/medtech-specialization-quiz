@@ -52,16 +52,22 @@ deployment with a real database.
 Goal: every item, sentence and score exists as versioned data, and the engine turns answers
 into a correct, explainable result.
 
-- [ ] `packages/content`: item bank JSON + Zod schema, en and fr, tags hidden from students
+- [x] `packages/content`: item bank JSON + Zod schema, en and fr, tags hidden from students
+      (`instruments/0.1.0-draft.json`, 119 items; wording still a draft, see below)
 - [ ] Report sentence bank with conditions and research/advice markers
 - [ ] O*NET occupation seed with RIASEC profiles, program and minor tags
-- [ ] Engine steps 1-7 with model M0 (quality rules, scale scoring, features, prototype softmax,
-      bootstrap intervals, minors and careers, explanations)
-- [ ] 50 golden personas + property tests (shares sum to 1, monotonic, order-invariant)
-- [ ] `ml/` skeleton (uv, Python 3.12): synthetic data generator, Python reference scorer,
-      parity fixtures (TypeScript vs Python within 1e-9)
+- [x] Engine steps 1-5 and 7 with model M0 (quality rules, scale scoring, features, prototype
+      softmax, bootstrap intervals, special cases, minors, explanations)
+- [ ] Engine step 6 careers (needs the O*NET seed) and IPIP percentiles (needs published norms)
+- [x] Property tests (shares sum to 1, monotonic, order-invariant) and the first 6 golden personas
+- [ ] Grow golden personas to 50, reviewed by Hedi and the psychologist; 100% engine branch coverage
+- [x] `ml/` skeleton (uv, Python 3.12): Python reference scorer and parity fixtures
+      (TypeScript vs Python within 1e-9, in CI)
+- [ ] `ml/` synthetic cohort generator
 
-**Needs from Hedi:** final item wording in both languages; program heads' input for prototypes.
+**Needs from Hedi:** review the draft wording in both languages (especially French and the
+pre-engineering course list); program heads to confirm the three M0 prototypes in
+`models/share-m0-0.1.0.json`; a published French IPIP-50 version if the psychologist has one.
 **Exit:** 100% branch coverage on `packages/engine`; parity tests green in CI.
 
 ## Phase 3: Test runner (weeks 4-5)
