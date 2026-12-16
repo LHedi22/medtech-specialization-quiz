@@ -1,0 +1,1924 @@
+{
+  "version": "0.1.0-draft",
+  "status": "draft",
+  "notes": "Draft item bank. Interests, scenarios and values follow the final plan; wording, the course list and French translations need review by Hedi, the program heads and a psychologist, then back-translation. IPIP-50 items are public domain (ipip.ori.org); the French versions are drafts to replace with a published French IPIP translation.",
+  "scales": {
+    "tri": {
+      "options": [
+        {
+          "en": "Dislike",
+          "fr": "Je n’aime pas"
+        },
+        {
+          "en": "Unsure",
+          "fr": "Je ne sais pas"
+        },
+        {
+          "en": "Like",
+          "fr": "J’aime"
+        }
+      ]
+    },
+    "likert5": {
+      "options": [
+        {
+          "en": "Very inaccurate",
+          "fr": "Très inexact"
+        },
+        {
+          "en": "Moderately inaccurate",
+          "fr": "Plutôt inexact"
+        },
+        {
+          "en": "Neither",
+          "fr": "Ni l’un ni l’autre"
+        },
+        {
+          "en": "Moderately accurate",
+          "fr": "Plutôt exact"
+        },
+        {
+          "en": "Very accurate",
+          "fr": "Très exact"
+        }
+      ]
+    },
+    "rate": {
+      "options": [
+        {
+          "en": "Not at all",
+          "fr": "Pas du tout"
+        },
+        {
+          "en": "A little",
+          "fr": "Un peu"
+        },
+        {
+          "en": "Somewhat",
+          "fr": "Moyennement"
+        },
+        {
+          "en": "A lot",
+          "fr": "Beaucoup"
+        },
+        {
+          "en": "Very much",
+          "fr": "Énormément"
+        }
+      ]
+    }
+  },
+  "parts": [
+    {
+      "id": "profile",
+      "title": {
+        "en": "About you",
+        "fr": "À propos de vous"
+      }
+    },
+    {
+      "id": "interests",
+      "title": {
+        "en": "Interests",
+        "fr": "Centres d’intérêt"
+      },
+      "prompt": {
+        "en": "Would you like doing this?",
+        "fr": "Aimeriez-vous faire ceci ?"
+      }
+    },
+    {
+      "id": "scenarios",
+      "title": {
+        "en": "Work scenarios",
+        "fr": "Situations de travail"
+      }
+    },
+    {
+      "id": "values",
+      "title": {
+        "en": "What matters to you",
+        "fr": "Ce qui compte pour vous"
+      }
+    },
+    {
+      "id": "experience",
+      "title": {
+        "en": "Your experience",
+        "fr": "Votre expérience"
+      }
+    },
+    {
+      "id": "personality",
+      "title": {
+        "en": "Personality",
+        "fr": "Personnalité"
+      },
+      "prompt": {
+        "en": "How accurately does this describe you?",
+        "fr": "Dans quelle mesure cela vous décrit-il ?"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "p.cohort",
+      "part": "profile",
+      "format": "select",
+      "text": {
+        "en": "Which pre-engineering year are you in?",
+        "fr": "En quelle année du cycle préparatoire êtes-vous ?"
+      },
+      "options": [
+        {
+          "id": "y1",
+          "text": {
+            "en": "First year",
+            "fr": "Première année"
+          }
+        },
+        {
+          "id": "y2",
+          "text": {
+            "en": "Second year",
+            "fr": "Deuxième année"
+          }
+        },
+        {
+          "id": "other",
+          "text": {
+            "en": "Other",
+            "fr": "Autre"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p.leaning",
+      "part": "profile",
+      "format": "pick1",
+      "text": {
+        "en": "Right now, which program are you leaning towards?",
+        "fr": "Pour l’instant, vers quelle filière penchez-vous ?"
+      },
+      "options": [
+        {
+          "id": "SE",
+          "text": {
+            "en": "Software Engineering",
+            "fr": "Génie logiciel"
+          }
+        },
+        {
+          "id": "CSE",
+          "text": {
+            "en": "Computer Systems Engineering",
+            "fr": "Génie des systèmes informatiques"
+          }
+        },
+        {
+          "id": "RE",
+          "text": {
+            "en": "Renewable Energy Engineering",
+            "fr": "Génie des énergies renouvelables"
+          }
+        },
+        {
+          "id": "unsure",
+          "text": {
+            "en": "I don’t know yet",
+            "fr": "Je ne sais pas encore"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p.certainty",
+      "part": "profile",
+      "format": "scale5",
+      "text": {
+        "en": "How sure are you about that choice?",
+        "fr": "À quel point êtes-vous sûr(e) de ce choix ?"
+      },
+      "anchors": {
+        "en": "Not sure at all|Completely sure",
+        "fr": "Pas du tout sûr(e)|Tout à fait sûr(e)"
+      }
+    },
+    {
+      "id": "i.R1",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "riasec": "R"
+      },
+      "text": {
+        "en": "Repair a broken household appliance",
+        "fr": "Réparer un appareil électroménager en panne"
+      }
+    },
+    {
+      "id": "i.R2",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "riasec": "R"
+      },
+      "text": {
+        "en": "Assemble furniture or a kit from its instructions",
+        "fr": "Monter un meuble ou un kit à partir de sa notice"
+      }
+    },
+    {
+      "id": "i.R3",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "riasec": "R"
+      },
+      "text": {
+        "en": "Work with tools in a workshop",
+        "fr": "Travailler avec des outils dans un atelier"
+      }
+    },
+    {
+      "id": "i.R4",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "riasec": "R"
+      },
+      "text": {
+        "en": "Install and wire a set of lights",
+        "fr": "Installer et câbler un ensemble de lampes"
+      }
+    },
+    {
+      "id": "i.R5",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "riasec": "R"
+      },
+      "text": {
+        "en": "Take a machine apart to see how it works",
+        "fr": "Démonter une machine pour voir comment elle fonctionne"
+      }
+    },
+    {
+      "id": "i.I1",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "riasec": "I"
+      },
+      "text": {
+        "en": "Study why something happens through experiments",
+        "fr": "Étudier par l’expérience pourquoi quelque chose se produit"
+      }
+    },
+    {
+      "id": "i.I2",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "riasec": "I"
+      },
+      "text": {
+        "en": "Read about a new scientific discovery",
+        "fr": "Lire un article sur une nouvelle découverte scientifique"
+      }
+    },
+    {
+      "id": "i.I3",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "riasec": "I"
+      },
+      "text": {
+        "en": "Work on a puzzle for hours until you crack it",
+        "fr": "Chercher la solution d’une énigme pendant des heures"
+      }
+    },
+    {
+      "id": "i.I4",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "riasec": "I"
+      },
+      "text": {
+        "en": "Analyse data to find a hidden pattern",
+        "fr": "Analyser des données pour trouver une tendance cachée"
+      }
+    },
+    {
+      "id": "i.I5",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "riasec": "I"
+      },
+      "text": {
+        "en": "Find out how a technology really works",
+        "fr": "Découvrir comment une technologie fonctionne vraiment"
+      }
+    },
+    {
+      "id": "i.A1",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "riasec": "A"
+      },
+      "text": {
+        "en": "Design posters or the look of an app",
+        "fr": "Concevoir des affiches ou l’apparence d’une application"
+      }
+    },
+    {
+      "id": "i.A2",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "riasec": "A"
+      },
+      "text": {
+        "en": "Write stories, poems or scripts",
+        "fr": "Écrire des histoires, des poèmes ou des scénarios"
+      }
+    },
+    {
+      "id": "i.A3",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "riasec": "A"
+      },
+      "text": {
+        "en": "Play music or sing",
+        "fr": "Jouer de la musique ou chanter"
+      }
+    },
+    {
+      "id": "i.A4",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "riasec": "A"
+      },
+      "text": {
+        "en": "Take and edit photos or videos",
+        "fr": "Prendre et retoucher des photos ou des vidéos"
+      }
+    },
+    {
+      "id": "i.A5",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "riasec": "A"
+      },
+      "text": {
+        "en": "Sketch ideas for a new product",
+        "fr": "Esquisser des idées pour un nouveau produit"
+      }
+    },
+    {
+      "id": "i.S1",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "riasec": "S"
+      },
+      "text": {
+        "en": "Help a classmate understand a hard topic",
+        "fr": "Aider un camarade à comprendre un sujet difficile"
+      }
+    },
+    {
+      "id": "i.S2",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "riasec": "S"
+      },
+      "text": {
+        "en": "Volunteer for a community project",
+        "fr": "Faire du bénévolat pour un projet associatif"
+      }
+    },
+    {
+      "id": "i.S3",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "riasec": "S"
+      },
+      "text": {
+        "en": "Listen to a friend and help them sort out a problem",
+        "fr": "Écouter un ami et l’aider à régler un problème"
+      }
+    },
+    {
+      "id": "i.S4",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "riasec": "S"
+      },
+      "text": {
+        "en": "Coach younger students",
+        "fr": "Accompagner des élèves plus jeunes"
+      }
+    },
+    {
+      "id": "i.S5",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "riasec": "S"
+      },
+      "text": {
+        "en": "Organise an event that brings people together",
+        "fr": "Organiser un événement qui rassemble les gens"
+      }
+    },
+    {
+      "id": "i.E1",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "riasec": "E"
+      },
+      "text": {
+        "en": "Lead a team and pitch an idea to investors",
+        "fr": "Diriger une équipe et présenter une idée à des investisseurs"
+      }
+    },
+    {
+      "id": "i.E2",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "riasec": "E"
+      },
+      "text": {
+        "en": "Start your own small business",
+        "fr": "Créer votre propre petite entreprise"
+      }
+    },
+    {
+      "id": "i.E3",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "riasec": "E"
+      },
+      "text": {
+        "en": "Convince people to join your project",
+        "fr": "Convaincre des gens de rejoindre votre projet"
+      }
+    },
+    {
+      "id": "i.E4",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "riasec": "E"
+      },
+      "text": {
+        "en": "Negotiate a deal",
+        "fr": "Négocier un accord"
+      }
+    },
+    {
+      "id": "i.E5",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "riasec": "E"
+      },
+      "text": {
+        "en": "Run for student representative",
+        "fr": "Vous présenter comme représentant(e) des étudiants"
+      }
+    },
+    {
+      "id": "i.C1",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "riasec": "C"
+      },
+      "text": {
+        "en": "Keep a project’s files and budget organised",
+        "fr": "Tenir à jour les fichiers et le budget d’un projet"
+      }
+    },
+    {
+      "id": "i.C2",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "riasec": "C"
+      },
+      "text": {
+        "en": "Check a document carefully for errors",
+        "fr": "Relire attentivement un document pour y trouver des erreurs"
+      }
+    },
+    {
+      "id": "i.C3",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "riasec": "C"
+      },
+      "text": {
+        "en": "Build a spreadsheet to track expenses",
+        "fr": "Créer un tableur pour suivre des dépenses"
+      }
+    },
+    {
+      "id": "i.C4",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "riasec": "C"
+      },
+      "text": {
+        "en": "Follow a clear procedure step by step",
+        "fr": "Suivre une procédure claire étape par étape"
+      }
+    },
+    {
+      "id": "i.C5",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "riasec": "C"
+      },
+      "text": {
+        "en": "Plan a schedule and make sure everyone sticks to it",
+        "fr": "Établir un planning et veiller à ce que chacun le respecte"
+      }
+    },
+    {
+      "id": "i.se1",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "area": "SE"
+      },
+      "text": {
+        "en": "Build an app or website people use every day",
+        "fr": "Créer une application ou un site web utilisé tous les jours"
+      }
+    },
+    {
+      "id": "i.se2",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "area": "SE"
+      },
+      "text": {
+        "en": "Design how people move through an app, screen by screen",
+        "fr": "Concevoir, écran par écran, le parcours des utilisateurs dans une application"
+      }
+    },
+    {
+      "id": "i.se3",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "area": "SE"
+      },
+      "text": {
+        "en": "Track down and fix a bug in a program",
+        "fr": "Trouver et corriger un bug dans un programme"
+      }
+    },
+    {
+      "id": "i.se4",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "area": "SE"
+      },
+      "text": {
+        "en": "Create a video game",
+        "fr": "Créer un jeu vidéo"
+      }
+    },
+    {
+      "id": "i.cse1",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "area": "CSE"
+      },
+      "text": {
+        "en": "Program a small device, like a sensor or a drone",
+        "fr": "Programmer un petit appareil, comme un capteur ou un drone"
+      }
+    },
+    {
+      "id": "i.cse2",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "area": "CSE"
+      },
+      "text": {
+        "en": "Design an electronic circuit",
+        "fr": "Concevoir un circuit électronique"
+      }
+    },
+    {
+      "id": "i.cse3",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "area": "CSE"
+      },
+      "text": {
+        "en": "Connect machines so they talk to each other over a network",
+        "fr": "Relier des machines pour qu’elles communiquent en réseau"
+      }
+    },
+    {
+      "id": "i.cse4",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "area": "CSE"
+      },
+      "text": {
+        "en": "Make a robot arm follow precise movements",
+        "fr": "Faire suivre des mouvements précis à un bras robotisé"
+      }
+    },
+    {
+      "id": "i.re1",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "area": "RE"
+      },
+      "text": {
+        "en": "Design a home that produces its own electricity",
+        "fr": "Concevoir une maison qui produit sa propre électricité"
+      }
+    },
+    {
+      "id": "i.re2",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "area": "RE"
+      },
+      "text": {
+        "en": "Choose the best place to install wind turbines",
+        "fr": "Choisir le meilleur emplacement pour des éoliennes"
+      }
+    },
+    {
+      "id": "i.re3",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "area": "RE"
+      },
+      "text": {
+        "en": "Cut the energy use of a factory",
+        "fr": "Réduire la consommation d’énergie d’une usine"
+      }
+    },
+    {
+      "id": "i.re4",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "area": "RE"
+      },
+      "text": {
+        "en": "Store solar energy so it can be used at night",
+        "fr": "Stocker l’énergie solaire pour l’utiliser la nuit"
+      }
+    },
+    {
+      "id": "i.ai1",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "minor": "AI"
+      },
+      "text": {
+        "en": "Teach a computer to recognise faces or voices",
+        "fr": "Apprendre à un ordinateur à reconnaître des visages ou des voix"
+      }
+    },
+    {
+      "id": "i.ai2",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "minor": "AI"
+      },
+      "text": {
+        "en": "Build a chatbot that answers people’s questions",
+        "fr": "Créer un chatbot qui répond aux questions des gens"
+      }
+    },
+    {
+      "id": "i.ai3",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "minor": "AI"
+      },
+      "text": {
+        "en": "Predict trends from large amounts of data",
+        "fr": "Prédire des tendances à partir de grandes quantités de données"
+      }
+    },
+    {
+      "id": "i.cyber1",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "minor": "Cyber"
+      },
+      "text": {
+        "en": "Find the weak spot in a system before an attacker does",
+        "fr": "Trouver la faille d’un système avant un attaquant"
+      }
+    },
+    {
+      "id": "i.cyber2",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "minor": "Cyber"
+      },
+      "text": {
+        "en": "Protect people’s accounts from hackers",
+        "fr": "Protéger les comptes des utilisateurs contre les pirates"
+      }
+    },
+    {
+      "id": "i.cyber3",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "minor": "Cyber"
+      },
+      "text": {
+        "en": "Investigate how a cyberattack happened",
+        "fr": "Enquêter sur la façon dont une cyberattaque s’est produite"
+      }
+    },
+    {
+      "id": "i.robotics1",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "minor": "Robotics"
+      },
+      "text": {
+        "en": "Build a robot that moves on its own",
+        "fr": "Construire un robot qui se déplace tout seul"
+      }
+    },
+    {
+      "id": "i.robotics2",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "minor": "Robotics"
+      },
+      "text": {
+        "en": "Program a drone to fly a route by itself",
+        "fr": "Programmer un drone pour qu’il suive un trajet tout seul"
+      }
+    },
+    {
+      "id": "i.robotics3",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "minor": "Robotics"
+      },
+      "text": {
+        "en": "Design a machine that sorts objects automatically",
+        "fr": "Concevoir une machine qui trie des objets automatiquement"
+      }
+    },
+    {
+      "id": "i.cloud1",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "minor": "Cloud"
+      },
+      "text": {
+        "en": "Keep an online service running for millions of users",
+        "fr": "Assurer le fonctionnement d’un service en ligne pour des millions d’utilisateurs"
+      }
+    },
+    {
+      "id": "i.cloud2",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "minor": "Cloud"
+      },
+      "text": {
+        "en": "Set up servers that grow automatically with demand",
+        "fr": "Mettre en place des serveurs qui s’adaptent automatiquement à la demande"
+      }
+    },
+    {
+      "id": "i.cloud3",
+      "part": "interests",
+      "format": "tri",
+      "scale": {
+        "minor": "Cloud"
+      },
+      "text": {
+        "en": "Move a company’s systems to the cloud",
+        "fr": "Migrer les systèmes d’une entreprise vers le cloud"
+      }
+    },
+    {
+      "part": "scenarios",
+      "id": "s.hospital",
+      "format": "pick1",
+      "text": {
+        "en": "Your team is helping a hospital that keeps losing power. Which job do you take?",
+        "fr": "Votre équipe aide un hôpital qui subit des coupures de courant à répétition. Quelle mission prenez-vous ?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "tags": ["SE"],
+          "text": {
+            "en": "Build the app that alerts staff",
+            "fr": "Développer l’application qui alerte le personnel"
+          }
+        },
+        {
+          "id": "b",
+          "tags": ["CSE"],
+          "text": {
+            "en": "Design the sensors that switch to backup instantly",
+            "fr": "Concevoir les capteurs qui basculent instantanément sur le secours"
+          }
+        },
+        {
+          "id": "c",
+          "tags": ["RE"],
+          "text": {
+            "en": "Plan a solar-and-battery system",
+            "fr": "Dimensionner un système solaire avec batteries"
+          }
+        },
+        {
+          "id": "d",
+          "tags": ["E", "S"],
+          "text": {
+            "en": "Coordinate the team and talk to the hospital director",
+            "fr": "Coordonner l’équipe et échanger avec la direction de l’hôpital"
+          }
+        }
+      ]
+    },
+    {
+      "part": "scenarios",
+      "id": "s.startup",
+      "format": "rate_set",
+      "text": {
+        "en": "You join a startup on day one. How much would you enjoy each task?",
+        "fr": "Vous rejoignez une startup dès le premier jour. À quel point aimeriez-vous chaque tâche ?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "tags": ["SE", "A"],
+          "text": {
+            "en": "Designing what users see",
+            "fr": "Concevoir ce que voient les utilisateurs"
+          }
+        },
+        {
+          "id": "b",
+          "tags": ["CSE"],
+          "text": {
+            "en": "Building the device prototype",
+            "fr": "Construire le prototype de l’appareil"
+          }
+        },
+        {
+          "id": "c",
+          "tags": ["RE"],
+          "text": {
+            "en": "Measuring the product’s energy footprint",
+            "fr": "Mesurer l’empreinte énergétique du produit"
+          }
+        },
+        {
+          "id": "d",
+          "tags": ["E"],
+          "text": {
+            "en": "Pitching to the first customers",
+            "fr": "Présenter le produit aux premiers clients"
+          }
+        }
+      ]
+    },
+    {
+      "part": "scenarios",
+      "id": "s.tuesday",
+      "format": "pick1",
+      "text": {
+        "en": "Picture a typical Tuesday at work. Which one sounds more like you?",
+        "fr": "Imaginez un mardi ordinaire au travail. Lequel vous ressemble le plus ?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "tags": ["SE"],
+          "text": {
+            "en": "At a laptop, in an office or at home",
+            "fr": "Devant un ordinateur, au bureau ou chez vous"
+          }
+        },
+        {
+          "id": "b",
+          "tags": ["CSE", "RE"],
+          "text": {
+            "en": "Moving between a lab and a site visit",
+            "fr": "Entre un laboratoire et une visite de site"
+          }
+        }
+      ]
+    },
+    {
+      "part": "scenarios",
+      "id": "s.fix",
+      "format": "pick1",
+      "text": {
+        "en": "Something is broken and you’re the one who fixes it. Which would you rather take on?",
+        "fr": "Quelque chose ne fonctionne plus et c’est vous qui réparez. Que préférez-vous prendre en charge ?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "tags": ["SE"],
+          "text": {
+            "en": "A feature that crashes for some users",
+            "fr": "Une fonctionnalité qui plante pour certains utilisateurs"
+          }
+        },
+        {
+          "id": "b",
+          "tags": ["CSE"],
+          "text": {
+            "en": "A machine on a factory line behaving strangely",
+            "fr": "Une machine d’une chaîne de production qui se comporte bizarrement"
+          }
+        },
+        {
+          "id": "c",
+          "tags": ["RE"],
+          "text": {
+            "en": "A building using twice the energy it should",
+            "fr": "Un bâtiment qui consomme deux fois plus d’énergie que prévu"
+          }
+        }
+      ]
+    },
+    {
+      "part": "scenarios",
+      "id": "s.smartcity",
+      "format": "rate_set",
+      "text": {
+        "en": "Your city launches a smart-city project. How interested are you in each part?",
+        "fr": "Votre ville lance un projet de ville intelligente. Quel est votre intérêt pour chaque volet ?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "tags": ["SE"],
+          "text": {
+            "en": "The citizen app",
+            "fr": "L’application pour les citoyens"
+          }
+        },
+        {
+          "id": "b",
+          "tags": ["CSE"],
+          "text": {
+            "en": "The traffic sensor network",
+            "fr": "Le réseau de capteurs de circulation"
+          }
+        },
+        {
+          "id": "c",
+          "tags": ["RE"],
+          "text": {
+            "en": "The street-lighting and grid upgrade",
+            "fr": "La modernisation de l’éclairage public et du réseau électrique"
+          }
+        },
+        {
+          "id": "d",
+          "tags": ["S"],
+          "text": {
+            "en": "Explaining the project to residents",
+            "fr": "Expliquer le projet aux habitants"
+          }
+        }
+      ]
+    },
+    {
+      "part": "scenarios",
+      "id": "s.late",
+      "format": "pick1",
+      "text": {
+        "en": "Your team project is running late. What do you enjoy doing most?",
+        "fr": "Votre projet d’équipe a pris du retard. Que préférez-vous faire ?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "tags": ["C"],
+          "text": {
+            "en": "Splitting the work into clear tasks",
+            "fr": "Découper le travail en tâches claires"
+          }
+        },
+        {
+          "id": "b",
+          "tags": ["I"],
+          "text": {
+            "en": "Diving into the hardest problem yourself",
+            "fr": "Vous attaquer vous-même au problème le plus difficile"
+          }
+        },
+        {
+          "id": "c",
+          "tags": ["R"],
+          "text": {
+            "en": "Building the working version with your hands",
+            "fr": "Construire de vos mains la version qui fonctionne"
+          }
+        },
+        {
+          "id": "d",
+          "tags": ["S"],
+          "text": {
+            "en": "Keeping the team motivated",
+            "fr": "Garder l’équipe motivée"
+          }
+        }
+      ]
+    },
+    {
+      "id": "v.job",
+      "part": "values",
+      "format": "pick2",
+      "text": {
+        "en": "What matters most in your future job? Pick two.",
+        "fr": "Qu’est-ce qui compte le plus dans votre futur métier ? Choisissez-en deux."
+      },
+      "options": [
+        {
+          "id": "a",
+          "tags": ["SE"],
+          "text": {
+            "en": "Freedom to work from anywhere",
+            "fr": "La liberté de travailler de n’importe où"
+          }
+        },
+        {
+          "id": "b",
+          "tags": ["CSE"],
+          "text": {
+            "en": "Seeing your work move in the physical world",
+            "fr": "Voir votre travail prendre vie dans le monde physique"
+          }
+        },
+        {
+          "id": "c",
+          "tags": ["RE"],
+          "text": {
+            "en": "Helping fight climate change",
+            "fr": "Contribuer à la lutte contre le changement climatique"
+          }
+        },
+        {
+          "id": "d",
+          "tags": [],
+          "text": {
+            "en": "A high income",
+            "fr": "Un salaire élevé"
+          }
+        },
+        {
+          "id": "e",
+          "tags": [],
+          "text": {
+            "en": "Job security in Tunisia",
+            "fr": "La sécurité de l’emploi en Tunisie"
+          }
+        },
+        {
+          "id": "f",
+          "tags": [],
+          "text": {
+            "en": "Leadership and recognition",
+            "fr": "Le leadership et la reconnaissance"
+          }
+        }
+      ]
+    },
+    {
+      "id": "v.setting",
+      "part": "values",
+      "format": "pick2",
+      "text": {
+        "en": "Which work settings suit you best? Pick two.",
+        "fr": "Quels cadres de travail vous conviennent le mieux ? Choisissez-en deux."
+      },
+      "options": [
+        {
+          "id": "a",
+          "tags": ["SE"],
+          "text": {
+            "en": "Mostly at a computer",
+            "fr": "Surtout devant un ordinateur"
+          }
+        },
+        {
+          "id": "b",
+          "tags": ["CSE"],
+          "text": {
+            "en": "A mix of desk and lab",
+            "fr": "Entre bureau et laboratoire"
+          }
+        },
+        {
+          "id": "c",
+          "tags": ["RE"],
+          "text": {
+            "en": "A mix of desk and field sites",
+            "fr": "Entre bureau et terrain"
+          }
+        },
+        {
+          "id": "d",
+          "tags": [],
+          "text": {
+            "en": "With people all day",
+            "fr": "Avec des gens toute la journée"
+          }
+        }
+      ]
+    },
+    {
+      "id": "x.done",
+      "part": "experience",
+      "format": "multi",
+      "text": {
+        "en": "Which of these have you actually done, in or out of school?",
+        "fr": "Lesquelles de ces choses avez-vous déjà faites, à l’école ou ailleurs ?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "tags": ["SE"],
+          "text": {
+            "en": "Built a website, app or game",
+            "fr": "Créé un site web, une application ou un jeu"
+          }
+        },
+        {
+          "id": "b",
+          "tags": ["CSE"],
+          "text": {
+            "en": "Built or repaired an electronic device, Arduino or robot",
+            "fr": "Construit ou réparé un appareil électronique, un Arduino ou un robot"
+          }
+        },
+        {
+          "id": "c",
+          "tags": ["RE"],
+          "text": {
+            "en": "Worked on something with solar, energy saving or the environment",
+            "fr": "Travaillé sur un projet lié au solaire, aux économies d’énergie ou à l’environnement"
+          }
+        },
+        {
+          "id": "none",
+          "tags": [],
+          "text": {
+            "en": "None of these yet",
+            "fr": "Rien de tout cela pour l’instant"
+          }
+        }
+      ]
+    },
+    {
+      "id": "x.project",
+      "part": "experience",
+      "format": "pick1",
+      "text": {
+        "en": "In your Freshman and Sophomore Projects, which part did you enjoy most?",
+        "fr": "Dans vos projets de première et deuxième année, quelle partie avez-vous le plus appréciée ?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "tags": ["SE"],
+          "text": {
+            "en": "Writing the software",
+            "fr": "Écrire le logiciel"
+          }
+        },
+        {
+          "id": "b",
+          "tags": ["CSE"],
+          "text": {
+            "en": "Building and wiring the hardware",
+            "fr": "Construire et câbler le matériel"
+          }
+        },
+        {
+          "id": "c",
+          "tags": ["RE"],
+          "text": {
+            "en": "The energy or physical side of the system",
+            "fr": "La partie énergie ou physique du système"
+          }
+        },
+        {
+          "id": "d",
+          "tags": ["E", "S"],
+          "text": {
+            "en": "Organising the team and presenting",
+            "fr": "Organiser l’équipe et présenter"
+          }
+        },
+        {
+          "id": "none",
+          "tags": [],
+          "text": {
+            "en": "I haven’t done these projects yet",
+            "fr": "Je n’ai pas encore fait ces projets"
+          }
+        }
+      ]
+    },
+    {
+      "id": "x.courses",
+      "part": "experience",
+      "format": "multi",
+      "text": {
+        "en": "Which pre-engineering courses did you enjoy, whatever your grade?",
+        "fr": "Quels cours du cycle préparatoire avez-vous aimés, quelle que soit votre note ?"
+      },
+      "draftNote": "Replace with the official pre-engineering course list.",
+      "options": [
+        {
+          "id": "prog",
+          "tags": ["SE"],
+          "text": {
+            "en": "Programming",
+            "fr": "Programmation"
+          }
+        },
+        {
+          "id": "elec",
+          "tags": ["CSE"],
+          "text": {
+            "en": "Electronics and circuits",
+            "fr": "Électronique et circuits"
+          }
+        },
+        {
+          "id": "phys",
+          "tags": ["RE"],
+          "text": {
+            "en": "Physics and thermodynamics",
+            "fr": "Physique et thermodynamique"
+          }
+        },
+        {
+          "id": "math",
+          "tags": [],
+          "text": {
+            "en": "Mathematics",
+            "fr": "Mathématiques"
+          }
+        },
+        {
+          "id": "soft",
+          "tags": [],
+          "text": {
+            "en": "Communication and management",
+            "fr": "Communication et management"
+          }
+        }
+      ]
+    },
+    {
+      "id": "x.confidence",
+      "part": "experience",
+      "format": "rate_set",
+      "text": {
+        "en": "How confident are you that you could learn to do each of these?",
+        "fr": "À quel point êtes-vous confiant(e) de pouvoir apprendre à faire chacune de ces choses ?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "tags": ["SE"],
+          "text": {
+            "en": "Design an app",
+            "fr": "Concevoir une application"
+          }
+        },
+        {
+          "id": "b",
+          "tags": ["CSE"],
+          "text": {
+            "en": "Program a microcontroller",
+            "fr": "Programmer un microcontrôleur"
+          }
+        },
+        {
+          "id": "c",
+          "tags": ["RE"],
+          "text": {
+            "en": "Size a solar installation",
+            "fr": "Dimensionner une installation solaire"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b.01",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "E",
+      "reverse": false,
+      "text": {
+        "en": "Am the life of the party.",
+        "fr": "Je suis l’âme de la fête."
+      }
+    },
+    {
+      "id": "b.02",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "A",
+      "reverse": true,
+      "text": {
+        "en": "Feel little concern for others.",
+        "fr": "Je me soucie peu des autres."
+      }
+    },
+    {
+      "id": "b.03",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "C",
+      "reverse": false,
+      "text": {
+        "en": "Am always prepared.",
+        "fr": "Je suis toujours préparé(e)."
+      }
+    },
+    {
+      "id": "b.04",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "N",
+      "reverse": false,
+      "text": {
+        "en": "Get stressed out easily.",
+        "fr": "Je stresse facilement."
+      }
+    },
+    {
+      "id": "b.05",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "O",
+      "reverse": false,
+      "text": {
+        "en": "Have a rich vocabulary.",
+        "fr": "J’ai un vocabulaire riche."
+      }
+    },
+    {
+      "id": "b.06",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "E",
+      "reverse": true,
+      "text": {
+        "en": "Don’t talk a lot.",
+        "fr": "Je ne parle pas beaucoup."
+      }
+    },
+    {
+      "id": "b.07",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "A",
+      "reverse": false,
+      "text": {
+        "en": "Am interested in people.",
+        "fr": "Je m’intéresse aux gens."
+      }
+    },
+    {
+      "id": "b.08",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "C",
+      "reverse": true,
+      "text": {
+        "en": "Leave my belongings around.",
+        "fr": "Je laisse traîner mes affaires."
+      }
+    },
+    {
+      "id": "b.09",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "N",
+      "reverse": true,
+      "text": {
+        "en": "Am relaxed most of the time.",
+        "fr": "Je suis détendu(e) la plupart du temps."
+      }
+    },
+    {
+      "id": "b.10",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "O",
+      "reverse": true,
+      "text": {
+        "en": "Have difficulty understanding abstract ideas.",
+        "fr": "J’ai du mal à comprendre les idées abstraites."
+      }
+    },
+    {
+      "id": "b.11",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "E",
+      "reverse": false,
+      "text": {
+        "en": "Feel comfortable around people.",
+        "fr": "Je me sens à l’aise avec les gens."
+      }
+    },
+    {
+      "id": "b.12",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "A",
+      "reverse": true,
+      "text": {
+        "en": "Insult people.",
+        "fr": "J’insulte les gens."
+      }
+    },
+    {
+      "id": "b.13",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "C",
+      "reverse": false,
+      "text": {
+        "en": "Pay attention to details.",
+        "fr": "Je fais attention aux détails."
+      }
+    },
+    {
+      "id": "b.14",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "N",
+      "reverse": false,
+      "text": {
+        "en": "Worry about things.",
+        "fr": "Je m’inquiète pour beaucoup de choses."
+      }
+    },
+    {
+      "id": "b.15",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "O",
+      "reverse": false,
+      "text": {
+        "en": "Have a vivid imagination.",
+        "fr": "J’ai une imagination débordante."
+      }
+    },
+    {
+      "id": "b.16",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "E",
+      "reverse": true,
+      "text": {
+        "en": "Keep in the background.",
+        "fr": "Je reste en retrait."
+      }
+    },
+    {
+      "id": "b.17",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "A",
+      "reverse": false,
+      "text": {
+        "en": "Sympathize with others’ feelings.",
+        "fr": "Je comprends ce que ressentent les autres."
+      }
+    },
+    {
+      "id": "b.18",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "C",
+      "reverse": true,
+      "text": {
+        "en": "Make a mess of things.",
+        "fr": "Je mets le désordre partout."
+      }
+    },
+    {
+      "id": "b.19",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "N",
+      "reverse": true,
+      "text": {
+        "en": "Seldom feel blue.",
+        "fr": "Je me sens rarement déprimé(e)."
+      }
+    },
+    {
+      "id": "b.20",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "O",
+      "reverse": true,
+      "text": {
+        "en": "Am not interested in abstract ideas.",
+        "fr": "Les idées abstraites ne m’intéressent pas."
+      }
+    },
+    {
+      "id": "b.21",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "E",
+      "reverse": false,
+      "text": {
+        "en": "Start conversations.",
+        "fr": "J’engage la conversation."
+      }
+    },
+    {
+      "id": "b.22",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "A",
+      "reverse": true,
+      "text": {
+        "en": "Am not interested in other people’s problems.",
+        "fr": "Les problèmes des autres ne m’intéressent pas."
+      }
+    },
+    {
+      "id": "b.23",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "C",
+      "reverse": false,
+      "text": {
+        "en": "Get chores done right away.",
+        "fr": "Je fais mes tâches tout de suite."
+      }
+    },
+    {
+      "id": "b.24",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "N",
+      "reverse": false,
+      "text": {
+        "en": "Am easily disturbed.",
+        "fr": "Je suis facilement troublé(e)."
+      }
+    },
+    {
+      "id": "b.25",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "O",
+      "reverse": false,
+      "text": {
+        "en": "Have excellent ideas.",
+        "fr": "J’ai d’excellentes idées."
+      }
+    },
+    {
+      "id": "b.26",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "E",
+      "reverse": true,
+      "text": {
+        "en": "Have little to say.",
+        "fr": "J’ai peu de choses à dire."
+      }
+    },
+    {
+      "id": "b.27",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "A",
+      "reverse": false,
+      "text": {
+        "en": "Have a soft heart.",
+        "fr": "J’ai bon cœur."
+      }
+    },
+    {
+      "id": "b.28",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "C",
+      "reverse": true,
+      "text": {
+        "en": "Often forget to put things back in their proper place.",
+        "fr": "J’oublie souvent de ranger les choses à leur place."
+      }
+    },
+    {
+      "id": "b.29",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "N",
+      "reverse": false,
+      "text": {
+        "en": "Get upset easily.",
+        "fr": "Je me contrarie facilement."
+      }
+    },
+    {
+      "id": "b.30",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "O",
+      "reverse": true,
+      "text": {
+        "en": "Do not have a good imagination.",
+        "fr": "Je n’ai pas beaucoup d’imagination."
+      }
+    },
+    {
+      "id": "b.31",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "E",
+      "reverse": false,
+      "text": {
+        "en": "Talk to a lot of different people at parties.",
+        "fr": "Je parle à beaucoup de personnes différentes lors des fêtes."
+      }
+    },
+    {
+      "id": "b.32",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "A",
+      "reverse": true,
+      "text": {
+        "en": "Am not really interested in others.",
+        "fr": "Je ne m’intéresse pas vraiment aux autres."
+      }
+    },
+    {
+      "id": "b.33",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "C",
+      "reverse": false,
+      "text": {
+        "en": "Like order.",
+        "fr": "J’aime l’ordre."
+      }
+    },
+    {
+      "id": "b.34",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "N",
+      "reverse": false,
+      "text": {
+        "en": "Change my mood a lot.",
+        "fr": "Mon humeur change souvent."
+      }
+    },
+    {
+      "id": "b.35",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "O",
+      "reverse": false,
+      "text": {
+        "en": "Am quick to understand things.",
+        "fr": "Je comprends vite."
+      }
+    },
+    {
+      "id": "b.36",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "E",
+      "reverse": true,
+      "text": {
+        "en": "Don’t like to draw attention to myself.",
+        "fr": "Je n’aime pas attirer l’attention sur moi."
+      }
+    },
+    {
+      "id": "b.37",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "A",
+      "reverse": false,
+      "text": {
+        "en": "Take time out for others.",
+        "fr": "Je prends du temps pour les autres."
+      }
+    },
+    {
+      "id": "b.38",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "C",
+      "reverse": true,
+      "text": {
+        "en": "Shirk my duties.",
+        "fr": "J’esquive mes obligations."
+      }
+    },
+    {
+      "id": "b.39",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "N",
+      "reverse": false,
+      "text": {
+        "en": "Have frequent mood swings.",
+        "fr": "J’ai de fréquentes sautes d’humeur."
+      }
+    },
+    {
+      "id": "b.40",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "O",
+      "reverse": false,
+      "text": {
+        "en": "Use difficult words.",
+        "fr": "J’utilise des mots compliqués."
+      }
+    },
+    {
+      "id": "b.41",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "E",
+      "reverse": false,
+      "text": {
+        "en": "Don’t mind being the center of attention.",
+        "fr": "Cela ne me dérange pas d’être le centre de l’attention."
+      }
+    },
+    {
+      "id": "b.42",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "A",
+      "reverse": false,
+      "text": {
+        "en": "Feel others’ emotions.",
+        "fr": "Je ressens les émotions des autres."
+      }
+    },
+    {
+      "id": "b.43",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "C",
+      "reverse": false,
+      "text": {
+        "en": "Follow a schedule.",
+        "fr": "Je suis un emploi du temps."
+      }
+    },
+    {
+      "id": "b.44",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "N",
+      "reverse": false,
+      "text": {
+        "en": "Get irritated easily.",
+        "fr": "Je m’irrite facilement."
+      }
+    },
+    {
+      "id": "b.45",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "O",
+      "reverse": false,
+      "text": {
+        "en": "Spend time reflecting on things.",
+        "fr": "Je prends le temps de réfléchir aux choses."
+      }
+    },
+    {
+      "id": "b.46",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "E",
+      "reverse": true,
+      "text": {
+        "en": "Am quiet around strangers.",
+        "fr": "Je suis silencieux(se) avec les inconnus."
+      }
+    },
+    {
+      "id": "b.47",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "A",
+      "reverse": false,
+      "text": {
+        "en": "Make people feel at ease.",
+        "fr": "Je mets les gens à l’aise."
+      }
+    },
+    {
+      "id": "b.48",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "C",
+      "reverse": false,
+      "text": {
+        "en": "Am exacting in my work.",
+        "fr": "Je suis exigeant(e) dans mon travail."
+      }
+    },
+    {
+      "id": "b.49",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "N",
+      "reverse": false,
+      "text": {
+        "en": "Often feel blue.",
+        "fr": "Je me sens souvent déprimé(e)."
+      }
+    },
+    {
+      "id": "b.50",
+      "part": "personality",
+      "format": "likert5",
+      "trait": "O",
+      "reverse": false,
+      "text": {
+        "en": "Am full of ideas.",
+        "fr": "Je déborde d’idées."
+      }
+    }
+  ]
+}
