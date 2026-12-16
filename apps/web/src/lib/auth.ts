@@ -7,7 +7,7 @@ import { nextCookies } from "better-auth/next-js";
 import { emailOTP } from "better-auth/plugins/email-otp";
 import { isAllowedEmail } from "./email-domain";
 import { sendSignInCode } from "./email";
-import { env, providers } from "./env";
+import { allowedDomains, deploymentOrigins, env, providers } from "./env";
 
 function createAuth() {
   const db = createDb(env.DATABASE_URL);
@@ -20,7 +20,8 @@ function createAuth() {
   return betterAuth({
     appName: "MedTech specialization quiz",
     secret: env.BETTER_AUTH_SECRET,
-    baseURL: env.BETTER_AUTH_URL,
+    baseURL: env.BETTER_AUTH_URL ?? deploymentOrigins[0],
+    trustedOrigins: deploymentOrigins,
     database: drizzleAdapter(db, {
       provider: "pg",
       schema: {
@@ -60,7 +61,7 @@ function createAuth() {
         create: {
           // Only university accounts may exist, whatever the sign-in method.
           before: async (user) => {
-            if (!isAllowedEmail(user.email, env.ALLOWED_EMAIL_DOMAIN)) throw domainError();
+            if (!isAllowedEmail(user.email, allowedDomains)) throw domainError();
             return { data: { ...user, role: "student" } };
           },
         },
@@ -74,7 +75,7 @@ function createAuth() {
         allowedAttempts: 5,
         disableSignUp: false,
         async sendVerificationOTP({ email, otp }) {
-          if (!isAllowedEmail(email, env.ALLOWED_EMAIL_DOMAIN)) throw domainError();
+          if (!isAllowedEmail(email, allowedDomains)) throw domainError();
           await sendSignInCode(email, otp);
         },
       }),

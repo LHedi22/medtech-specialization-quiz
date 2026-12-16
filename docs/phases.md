@@ -40,12 +40,11 @@ deployment with a real database.
 - [x] Local Postgres via `docker compose`; Neon (Frankfurt) through the Vercel Marketplace
 - [x] Better Auth: Google or Microsoft SSO plus 6-digit email code fallback, SMU domain restriction,
       roles (student, advisor, dean, admin, researcher) and one `authorize()` helper
-- [ ] Vercel project pinned to `fra1`, preview per PR with a Neon branch
+- [x] Vercel project pinned to `fra1`, preview per PR with a Neon branch, migrations on deploy
 - [x] Playwright: landing, language switch, sign-in page, axe checks at 360/768/1280px
 
-**Needs from Hedi:** create the Vercel project and Neon integration (steps in `docs/setup.md`);
-tell us whether SMU student email is Microsoft 365 or Google; the allowed email domain.
-The Vercel item stays open until the project exists; the code side (`vercel.json`, env docs) is done.
+**Needs from Hedi:** `BETTER_AUTH_SECRET` in Vercel, and a Microsoft Entra app registration for
+`@medtech.tn` sign-in (steps in `docs/setup.md`).
 **Exit:** preview deployment works on a phone; sign-in restricted to the SMU domain.
 
 ## Phase 2: Content and engine (weeks 2-4)

@@ -5,7 +5,12 @@ export default defineConfig({
   out: "./drizzle",
   dialect: "postgresql",
   casing: "snake_case",
-  dbCredentials: { url: process.env.DATABASE_URL ?? "postgres://quiz:quiz@localhost:5432/quiz" },
+  dbCredentials: {
+    url:
+      process.env.DATABASE_URL_UNPOOLED ??
+      process.env.DATABASE_URL ??
+      "postgres://quiz:quiz@localhost:5432/quiz",
+  },
   strict: true,
   verbose: true,
 });

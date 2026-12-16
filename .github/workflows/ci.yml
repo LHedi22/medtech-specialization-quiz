@@ -73,7 +73,7 @@ jobs:
     timeout-minutes: 20
     needs: check
     env:
-      ALLOWED_EMAIL_DOMAIN: smu.tn
+      ALLOWED_EMAIL_DOMAIN: medtech.tn
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

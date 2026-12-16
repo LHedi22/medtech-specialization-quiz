@@ -9,7 +9,7 @@ test("sign-in page is accessible", async ({ page }) => {
 });
 
 test("non-university email is refused before sending a code", async ({ page }) => {
-  test.skip(!process.env.ALLOWED_EMAIL_DOMAIN, "needs ALLOWED_EMAIL_DOMAIN");
+  test.skip(process.env.ALLOWED_EMAIL_DOMAIN === "*", "all domains allowed");
   await page.goto("/en/sign-in");
   await page.getByLabel("University email").fill("someone@gmail.com");
   await page.getByRole("button", { name: "Send me a code" }).click();

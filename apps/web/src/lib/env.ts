@@ -6,7 +6,8 @@ const schema = z.object({
   DATABASE_URL: z.string().url().optional(),
   BETTER_AUTH_SECRET: z.string().min(32).optional(),
   BETTER_AUTH_URL: z.string().url().optional(),
-  ALLOWED_EMAIL_DOMAIN: z.string().min(3).optional(),
+  // MedTech student accounts are Microsoft 365 on medtech.tn. Set "*" locally to allow any email.
+  ALLOWED_EMAIL_DOMAIN: z.string().min(1).default("medtech.tn"),
   AUTH_MICROSOFT_CLIENT_ID: z.string().optional(),
   AUTH_MICROSOFT_CLIENT_SECRET: z.string().optional(),
   AUTH_MICROSOFT_TENANT_ID: z.string().optional(),
@@ -17,6 +18,19 @@ const schema = z.object({
 });
 
 export const env = schema.parse(process.env);
+
+/** Domains allowed to sign in, or undefined when every domain is allowed ("*", local dev only). */
+export const allowedDomains =
+  env.ALLOWED_EMAIL_DOMAIN === "*" ? undefined : env.ALLOWED_EMAIL_DOMAIN;
+
+/** Public URLs of this deployment. Vercel previews get one per commit and one per branch. */
+export const deploymentOrigins = [
+  env.BETTER_AUTH_URL,
+  process.env.VERCEL_URL && `https://${process.env.VERCEL_URL}`,
+  process.env.VERCEL_BRANCH_URL && `https://${process.env.VERCEL_BRANCH_URL}`,
+  process.env.VERCEL_PROJECT_PRODUCTION_URL &&
+    `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`,
+].filter((o): o is string => Boolean(o));
 
 export const providers = {
   microsoft: Boolean(env.AUTH_MICROSOFT_CLIENT_ID && env.AUTH_MICROSOFT_CLIENT_SECRET),
