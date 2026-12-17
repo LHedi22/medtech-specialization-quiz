@@ -165,6 +165,9 @@
       "vision": "Open your vision"
     },
     "sentTo": "A copy of this report will be sent to {email}.",
+    "download": "Download PDF",
+    "pdfPage": "Page {page} of {total}",
+    "pdfFile": "medtech-report",
     "retake": "Take it again",
     "retakeNote": "Answers change as you learn more. A new sitting starts from scratch and keeps this one.",
     "versions": "Questionnaire {instrument} · model {model} · report text {bank}"

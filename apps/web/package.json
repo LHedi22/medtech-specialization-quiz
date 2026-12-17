@@ -16,6 +16,7 @@
     "@quiz/db": "workspace:*",
     "@quiz/engine": "workspace:*",
     "@quiz/report": "workspace:*",
+    "@react-pdf/renderer": "^4.9.2",
     "better-auth": "^1.7.30",
     "clsx": "^2.1.1",
     "drizzle-orm": "^0.45.4",
