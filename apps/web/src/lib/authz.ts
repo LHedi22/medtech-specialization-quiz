@@ -8,6 +8,8 @@ export type Action =
   | "test:take"
   | "result:read"
   | "result:read-personality"
+  | "result:share"
+  | "feedback:give"
   | "advising:list"
   | "stats:read"
   | "content:edit"
@@ -28,7 +30,13 @@ export type ActorRole = Role | "participant";
 export type Actor = { id: string; role: ActorRole };
 
 const ROLE_ACTIONS: Record<ActorRole, readonly Action[]> = {
-  participant: ["test:take", "result:read", "result:read-personality"],
+  participant: [
+    "test:take",
+    "result:read",
+    "result:read-personality",
+    "result:share",
+    "feedback:give",
+  ],
   student: [], // legacy accounts from before students stopped signing in; no access
 
   advisor: ["result:read", "result:read-personality", "advising:list"],

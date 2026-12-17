@@ -6,6 +6,7 @@ import { ProgramBadge, programBg } from "@/components/ui/program-badge";
 import { redirect } from "@/i18n/navigation";
 import { getParticipant } from "@/lib/participant";
 import { getReportView } from "@/lib/report-view";
+import { ShareAndFeedback } from "@/components/report/share-and-feedback";
 import { retake } from "./actions";
 
 async function Report() {
@@ -273,6 +274,8 @@ async function Report() {
           ))}
         </ol>
       </section>
+
+      <ShareAndFeedback attemptId={participant.id} locale={locale} />
 
       <footer className="flex flex-col gap-6">
         <p className="max-w-2xl leading-relaxed text-ink">{r.disclaimer}</p>

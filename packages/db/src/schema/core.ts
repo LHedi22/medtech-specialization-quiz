@@ -156,3 +156,46 @@ export const result = pgTable("result", {
   flags: jsonb("flags").notNull().default([]),
   createdAt,
 });
+
+export const shareScopeEnum = pgEnum("share_scope", ["scores", "full"]);
+
+/**
+ * A student lets one advisor see their report. "scores" hides the personality section.
+ * Revoking sets revokedAt; the row stays so the audit trail is complete.
+ */
+export const shareGrant = pgTable(
+  "share_grant",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    attemptId: uuid("attempt_id")
+      .notNull()
+      .references(() => attempt.id, { onDelete: "cascade" }),
+    advisorId: text("advisor_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    scope: shareScopeEnum("scope").notNull(),
+    createdAt,
+    revokedAt: timestamp("revoked_at", { withTimezone: true }),
+  },
+  (t) => [
+    index("share_grant_advisor_idx").on(t.advisorId),
+    index("share_grant_attempt_idx").on(t.attemptId),
+  ],
+);
+
+/** "Was this report helpful?" on a 1 to 5 scale, one answer per attempt (the latest wins). */
+export const reportFeedback = pgTable(
+  "report_feedback",
+  {
+    attemptId: uuid("attempt_id")
+      .primaryKey()
+      .references(() => attempt.id, { onDelete: "cascade" }),
+    helpful: integer("helpful").notNull(),
+    createdAt,
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (t) => [check("report_feedback_helpful_range", sql`${t.helpful} between 1 and 5`)],
+);

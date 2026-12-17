@@ -170,7 +170,29 @@
     "pdfFile": "rapport-medtech",
     "retake": "Repasser le questionnaire",
     "retakeNote": "Vos réponses évoluent à mesure que vous en apprenez plus. Une nouvelle session repart de zéro et conserve celle-ci.",
-    "versions": "Questionnaire {instrument} · modèle {model} · textes du rapport {bank}"
+    "versions": "Questionnaire {instrument} · modèle {model} · textes du rapport {bank}",
+    "share": {
+      "title": "Partager avec un conseiller",
+      "intro": "Un conseiller peut vous aider à lire vos résultats. Seul le conseiller choisi peut voir votre rapport, et vous pouvez arrêter le partage à tout moment.",
+      "advisor": "Conseiller",
+      "pick": "Choisissez un conseiller",
+      "scope": "Ce qu’il ou elle peut voir",
+      "scores": "Scores et parcours",
+      "scoresHint": "Votre affinité avec les filières, vos intérêts, vos valeurs et les métiers. Pas votre profil de personnalité.",
+      "full": "Rapport complet",
+      "fullHint": "Tout ce qui figure sur cette page, y compris votre profil de personnalité.",
+      "submit": "Partager mon rapport",
+      "none": "Aucun conseiller n’est encore configuré. Vous pouvez télécharger le PDF et l’apporter à un rendez-vous.",
+      "sharedWith": "Partagé avec",
+      "revoke": "Arrêter le partage"
+    },
+    "feedback": {
+      "title": "Ce rapport vous a-t-il été utile ?",
+      "rate": "{n} sur 5",
+      "low": "Pas du tout",
+      "high": "Très utile",
+      "thanks": "Merci. Vous pouvez modifier votre réponse à tout moment."
+    }
   },
   "staff": {
     "eyebrow": "Espace personnel",
