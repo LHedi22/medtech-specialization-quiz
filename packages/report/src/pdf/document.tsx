@@ -161,7 +161,9 @@ function Section({
 }
 
 function Badge({ program }: { program: Program }) {
-  return <Text style={[s.badge, { backgroundColor: PROGRAM[program] }]}>{program}</Text>;
+  // White on orange fails contrast: the brand puts navy text on orange (as the web badge does).
+  const color = program === "CSE" ? C.navy : "#ffffff";
+  return <Text style={[s.badge, { backgroundColor: PROGRAM[program], color }]}>{program}</Text>;
 }
 
 function Bar({ value, color }: { value: number; color: string }) {
@@ -216,7 +218,8 @@ export function ReportDocument({ r, labels }: { r: ReportView; labels: PdfLabels
           <View style={[s.row, { marginBottom: 10 }]}>
             <Text style={[s.eyebrow, { color: C.muted }]}>{labels.sections.fit.toUpperCase()}</Text>
             <Text style={s.small}>
-              {r.fit.interest.label}:{" "}
+              {r.fit.interest.label}
+              {r.colon}
               <Text style={{ fontWeight: 700, color: C.navy }}>{r.fit.interest.text}</Text>
             </Text>
           </View>
@@ -228,7 +231,10 @@ export function ReportDocument({ r, labels }: { r: ReportView; labels: PdfLabels
                   <Text style={s.h3}>{p.name}</Text>
                   <Text style={[s.small, { marginLeft: 6 }]}>{p.labelText}</Text>
                 </View>
-                <Text style={{ fontSize: 13, fontWeight: 700, color: C.navy }}>{p.share}%</Text>
+                <Text style={{ fontSize: 13, fontWeight: 700, color: C.navy }}>
+                  {p.share}
+                  {r.percent}
+                </Text>
               </View>
               <Bar value={p.share} color={PROGRAM[p.program]} />
             </View>
@@ -353,7 +359,7 @@ export function ReportDocument({ r, labels }: { r: ReportView; labels: PdfLabels
               <View key={p.program} style={{ width: "33.3%", paddingRight: 10 }}>
                 <View style={{ flexDirection: "row", alignItems: "center", marginBottom: 4 }}>
                   <Badge program={p.program} />
-                  <Text style={[s.h3, { fontSize: 9 }]}>{p.name}</Text>
+                  <Text style={[s.h3, { fontSize: 9, flex: 1 }]}>{p.name}</Text>
                 </View>
                 <Bullets items={p.reasons} color={C.orange} />
               </View>
@@ -391,12 +397,18 @@ export function ReportDocument({ r, labels }: { r: ReportView; labels: PdfLabels
                   <Badge program={p.program} />
                   <Text style={[s.h3, { fontSize: 12 }]}>{p.name}</Text>
                 </View>
-                <Text style={{ fontSize: 12, fontWeight: 700, color: C.navy }}>{p.share}%</Text>
+                <Text style={{ fontSize: 12, fontWeight: 700, color: C.navy }}>
+                  {p.share}
+                  {r.percent}
+                </Text>
               </View>
               <Text style={{ marginTop: 4, color: C.ink }}>{p.about}</Text>
               {p.minor ? (
                 <Text style={{ marginTop: 4 }}>
-                  <Text style={{ fontWeight: 600, color: C.navy }}>{r.paths.areaLabel}: </Text>
+                  <Text style={{ fontWeight: 600, color: C.navy }}>
+                    {r.paths.areaLabel}
+                    {r.colon}
+                  </Text>
                   {p.minor}
                 </Text>
               ) : null}

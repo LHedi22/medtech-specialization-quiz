@@ -198,6 +198,10 @@
       "low": "Pas du tout",
       "high": "Très utile",
       "thanks": "Merci. Vous pouvez modifier votre réponse à tout moment."
+    },
+    "quality": {
+      "title": "Vos réponses ont été très rapides ou très semblables",
+      "body": "Le questionnaire fonctionne mieux lorsque vous prenez un moment pour chaque question. Ces résultats risquent de mal vous décrire. Vous pouvez le refaire : cela prend environ 16 minutes."
     }
   },
   "followup": {

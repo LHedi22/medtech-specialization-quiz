@@ -1,6 +1,7 @@
 import type { Program } from "@quiz/engine";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { ProgramBadge, programBg } from "@/components/ui/program-badge";
+import { percent } from "@/lib/percent";
 
 const EXAMPLE: { program: Program; share: number }[] = [
   { program: "SE", share: 52 },
@@ -11,6 +12,7 @@ const EXAMPLE: { program: Program; share: number }[] = [
 /** An illustrative result card: shows the product's promise without stock imagery. */
 export async function ResultPreview() {
   const t = await getTranslations();
+  const locale = await getLocale();
   return (
     <figure className="relative mx-auto w-full max-w-md lg:mx-0">
       {/* Organic shape echoing the hero blob on smu.tn */}
@@ -40,7 +42,9 @@ export async function ResultPreview() {
                     {t(`common.programs.${program}`)}
                   </span>
                 </span>
-                <span className="text-lg font-bold text-navy tabular-nums">{share}%</span>
+                <span className="text-lg font-bold text-navy tabular-nums">
+                  {percent(share, locale)}
+                </span>
               </div>
               <div className="h-2.5 overflow-hidden rounded-full bg-mist">
                 <div

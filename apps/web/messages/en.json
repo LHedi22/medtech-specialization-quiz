@@ -198,6 +198,10 @@
       "low": "Not at all",
       "high": "Very helpful",
       "thanks": "Thank you. You can change your answer at any time."
+    },
+    "quality": {
+      "title": "Your answers came in very fast or very alike",
+      "body": "The questionnaire works best when you take a moment with each question. These results may not describe you well. You can take it again: it takes about 16 minutes."
     }
   },
   "followup": {

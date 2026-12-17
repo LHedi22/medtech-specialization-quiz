@@ -66,6 +66,8 @@ test("a full sitting ends with the full report", async ({ page }) => {
     page.getByRole("heading", { level: 1, name: "Your engineering path" }),
   ).toBeVisible();
   await expect(page.getByRole("img", { name: /% of your fit points to/ })).toHaveCount(3);
+  // A sitting this fast is flagged: the report says so and offers a retake.
+  await expect(page.getByRole("note", { name: /came in very fast/ })).toBeVisible();
   for (const name of [
     "Your interest profile",
     "Your personality",
@@ -104,7 +106,7 @@ test("a full sitting ends with the full report", async ({ page }) => {
   await page.goto("/en/test/done");
   await expect(page).toHaveURL(/\/en\/report$/);
   // A retake starts a fresh sitting without asking for the email again.
-  await page.getByRole("button", { name: "Take it again" }).click();
+  await page.getByRole("button", { name: "Take it again" }).last().click();
   await expect(page).toHaveURL(/\/en\/test$/);
   await expect(page.getByText("Question 1 of 3")).toBeVisible();
 });

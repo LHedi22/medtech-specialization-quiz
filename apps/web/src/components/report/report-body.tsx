@@ -36,7 +36,8 @@ export async function ReportBody({
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <h2 className="eyebrow text-muted">{t("sections.fit")}</h2>
             <p className="text-sm text-muted">
-              {r.fit.interest.label}:{" "}
+              {r.fit.interest.label}
+              {r.colon}
               <span className="font-bold text-navy">{r.fit.interest.text}</span>
             </p>
           </div>
@@ -51,14 +52,17 @@ export async function ReportBody({
                       <span className="text-xs font-medium text-muted">{p.labelText}</span>
                     </span>
                   </span>
-                  <span className="text-xl font-bold text-navy tabular-nums">{p.share}%</span>
+                  <span className="text-xl font-bold text-navy tabular-nums">
+                    {p.share}
+                    {r.percent}
+                  </span>
                 </div>
                 <div className="h-2.5 overflow-hidden rounded-full bg-mist">
                   <div
                     role="img"
                     aria-label={p.sentence}
                     className={`${programBg[p.program]} h-full origin-left animate-grow rounded-full`}
-                    style={{ width: `${p.share}%`, animationDelay: `${200 + i * 120}ms` }}
+                    style={{ width: `${p.share}{r.percent}`, animationDelay: `${200 + i * 120}ms` }}
                   />
                 </div>
               </li>
@@ -204,13 +208,19 @@ export async function ReportBody({
               />
               <div className="flex items-center justify-between gap-3">
                 <ProgramBadge program={p.program} />
-                <span className="text-lg font-bold text-navy tabular-nums">{p.share}%</span>
+                <span className="text-lg font-bold text-navy tabular-nums">
+                  {p.share}
+                  {r.percent}
+                </span>
               </div>
               <h3 className="text-xl leading-snug">{p.name}</h3>
               <p className="leading-relaxed text-ink/85">{p.about}</p>
               {p.minor && (
                 <p className="text-sm">
-                  <span className="font-semibold text-navy">{r.paths.areaLabel}: </span>
+                  <span className="font-semibold text-navy">
+                    {r.paths.areaLabel}
+                    {r.colon}
+                  </span>
                   {p.minor}
                 </p>
               )}

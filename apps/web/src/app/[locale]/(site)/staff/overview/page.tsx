@@ -1,4 +1,5 @@
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { percent } from "@/lib/percent";
 import { Suspense } from "react";
 import { StaffGate } from "@/components/staff/staff-gate";
 import { Card } from "@/components/ui/card";
@@ -85,7 +86,7 @@ async function Overview({ actorId }: { actorId: string }) {
                     <td className="px-4 py-3">
                       <span className="flex items-center gap-3">
                         <span className="w-20 tabular-nums">
-                          {top === null ? hidden : `${top} (${pct}%)`}
+                          {top === null ? hidden : `${top} (${percent(pct!, locale)})`}
                         </span>
                         {pct !== null && (
                           <span aria-hidden className="h-2 w-24 rounded-full bg-mist">

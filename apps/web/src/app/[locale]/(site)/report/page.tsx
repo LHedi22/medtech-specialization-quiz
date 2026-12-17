@@ -19,6 +19,24 @@ async function Report() {
 
   return (
     <div className="flex flex-col gap-12">
+      {r.lowQuality && (
+        <aside
+          role="note"
+          aria-labelledby="quality-title"
+          className="flex flex-col gap-3 rounded-sm border border-l-4 border-line border-l-orange bg-mist p-5 sm:p-7"
+        >
+          <h2 id="quality-title" className="text-xl">
+            {t("quality.title")}
+          </h2>
+          <p className="max-w-2xl leading-relaxed text-ink">{t("quality.body")}</p>
+          <form action={retake}>
+            <input type="hidden" name="locale" value={locale} />
+            <button type="submit" className="btn btn-primary">
+              {t("retake")}
+            </button>
+          </form>
+        </aside>
+      )}
       <ReportBody r={r} />
 
       <ShareAndFeedback attemptId={participant.id} locale={locale} />
