@@ -5,8 +5,9 @@ import {
   CURRENT_REPORT_BANK as bank,
   isValidAnswer,
 } from "@quiz/content";
-import { type Answers, mulberry32, type Program, score } from "@quiz/engine";
+import { type Answers, type Program, score } from "@quiz/engine";
 import { describe, expect, it } from "vitest";
+import { randomAnswers } from "./fixtures";
 import { buildReport, pearson, renderReport, ReportSnapshot } from "./index";
 
 const names = {
@@ -14,40 +15,6 @@ const names = {
   CSE: "Computer Systems Engineering",
   RE: "Renewable Energy Engineering",
 };
-
-function randomAnswers(seed: number): Answers {
-  const r = mulberry32(seed);
-  const pick = <T>(xs: readonly T[]) => xs[Math.floor(r() * xs.length)]!;
-  const a: Record<string, unknown> = {};
-  for (const item of instrument.items) {
-    const ids = "options" in item && item.options ? item.options.map((o) => o.id) : [];
-    switch (item.format) {
-      case "tri":
-        a[item.id] = pick([0, 1, 2]);
-        break;
-      case "likert5":
-      case "scale5":
-        a[item.id] = pick([1, 2, 3, 4, 5]);
-        break;
-      case "pick1":
-      case "select":
-        a[item.id] = pick(ids);
-        break;
-      case "pick2": {
-        const first = pick(ids);
-        a[item.id] = [first, pick(ids.filter((i) => i !== first))];
-        break;
-      }
-      case "multi":
-        a[item.id] = ids.filter(() => r() < 0.4);
-        break;
-      case "rate_set":
-        a[item.id] = Object.fromEntries(ids.map((i) => [i, pick([1, 2, 3, 4, 5])]));
-        break;
-    }
-  }
-  return a as Answers;
-}
 
 /** A student who likes one program's activities and choices, and nothing else. */
 function persona(program: Program, extra: Record<string, unknown> = {}): Answers {

@@ -1,43 +1,22 @@
-import { CURRENT_OCCUPATIONS, CURRENT_REPORT_BANK, instrumentByVersion } from "@quiz/content";
-import type { Program } from "@quiz/engine";
-import { renderReport } from "@quiz/report";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { LevelDots, Marked, ScoreBar, Section } from "@/components/report/parts";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { ProgramBadge, programBg } from "@/components/ui/program-badge";
 import { redirect } from "@/i18n/navigation";
-import { authorize } from "@/lib/authz";
-import { getParticipant, participantActor } from "@/lib/participant";
-import { getOrCreateResult } from "@/lib/results";
+import { getParticipant } from "@/lib/participant";
+import { getReportView } from "@/lib/report-view";
 import { retake } from "./actions";
-
-const PROGRAMS: Program[] = ["SE", "CSE", "RE"];
 
 async function Report() {
   const participant = await getParticipant();
   const locale = (await getLocale()) as "en" | "fr";
   if (!participant) return redirect({ href: "/start", locale });
   if (participant.status === "in_progress") return redirect({ href: "/test", locale });
-  if (!authorize(participantActor(participant), "result:read", { ownerId: participant.id })) {
-    return redirect({ href: "/start", locale });
-  }
-  const snapshot = await getOrCreateResult(participant);
-  const instrument = instrumentByVersion(participant.instrumentVersionId);
-  if (!snapshot || !instrument) return redirect({ href: "/start", locale });
+  const r = await getReportView(participant, locale);
+  if (!r) return redirect({ href: "/start", locale });
 
   const t = await getTranslations("report");
-  const tc = await getTranslations("common");
-  const r = renderReport(snapshot, {
-    bank: CURRENT_REPORT_BANK,
-    occupations: CURRENT_OCCUPATIONS,
-    instrument,
-    locale,
-    programNames: Object.fromEntries(PROGRAMS.map((p) => [p, tc(`programs.${p}`)])) as Record<
-      Program,
-      string
-    >,
-  });
   const m = r.markers;
 
   return (
@@ -298,6 +277,13 @@ async function Report() {
       <footer className="flex flex-col gap-6">
         <p className="max-w-2xl leading-relaxed text-ink">{r.disclaimer}</p>
         <p className="text-sm text-muted">{t("sentTo", { email: participant.email ?? "" })}</p>
+        <a
+          href={`/api/report/pdf?locale=${locale}`}
+          download
+          className="btn btn-primary self-start"
+        >
+          {t("download")}
+        </a>
         <form action={retake} className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
           <input type="hidden" name="locale" value={locale} />
           <button type="submit" className="btn btn-ghost">

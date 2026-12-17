@@ -165,6 +165,9 @@
       "vision": "Élargir votre horizon"
     },
     "sentTo": "Une copie de ce rapport sera envoyée à {email}.",
+    "download": "Télécharger le PDF",
+    "pdfPage": "Page {page} sur {total}",
+    "pdfFile": "rapport-medtech",
     "retake": "Repasser le questionnaire",
     "retakeNote": "Vos réponses évoluent à mesure que vous en apprenez plus. Une nouvelle session repart de zéro et conserve celle-ci.",
     "versions": "Questionnaire {instrument} · modèle {model} · textes du rapport {bank}"

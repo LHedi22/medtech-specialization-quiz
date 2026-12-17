@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   poweredByHeader: false,
   transpilePackages: ["@quiz/engine", "@quiz/content", "@quiz/report", "@quiz/db"],
-  serverExternalPackages: ["postgres"],
+  serverExternalPackages: ["postgres", "@react-pdf/renderer"],
   turbopack: {
     rules: {
       "*.css": {

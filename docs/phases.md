@@ -95,7 +95,7 @@ Goal: the 16-minute test is pleasant on a phone, survives bad connections and re
 
 - [x] Report builder: levels, sentence selection, slot filling, Zod-validated snapshot
 - [x] Report page with the nine blocks, program colours, accessible SVG charts
-- [ ] PDF route with `@react-pdf/renderer`, embedded Montserrat, version footer
+- [x] PDF route with `@react-pdf/renderer`, embedded Montserrat, version footer
 - [ ] Share grants for advisors, helpfulness rating
 
 **Exit:** the plan's sample report renders identically on web and PDF in both languages.

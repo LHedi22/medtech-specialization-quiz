@@ -8,3 +8,4 @@ packages/db/drizzle
 ml/.venv
 *.png
 ml/fixtures/*.json
+packages/report/src/pdf/assets.generated.ts

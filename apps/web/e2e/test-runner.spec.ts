@@ -74,6 +74,12 @@ test("a full sitting ends with the full report", async ({ page }) => {
   ])
     await expect(page.getByRole("heading", { name })).toBeVisible();
   await expectAccessible(page);
+  // The PDF downloads in either language, only with this browser's cookie.
+  const pdf = await page.request.get("/api/report/pdf?locale=fr");
+  expect(pdf.status()).toBe(200);
+  expect(pdf.headers()["content-type"]).toBe("application/pdf");
+  expect((await pdf.body()).subarray(0, 5).toString()).toBe("%PDF-");
+  await expect(page.getByRole("link", { name: "Download PDF" })).toBeVisible();
   // The attempt is closed: going back to the test, or the old results URL, shows the report.
   await page.goto("/en/test");
   await expect(page).toHaveURL(/\/en\/report$/);
@@ -106,4 +112,9 @@ test("swipe moves between questions on a touch screen", async ({ page }, info) =
   await expect(page.getByText("Question 2 of 3")).toBeVisible();
   await swipe(-120); // question 2 is not answered: stays
   await expect(page.getByText("Question 2 of 3")).toBeVisible();
+});
+
+test("the report PDF needs the attempt cookie", async ({ request }) => {
+  const res = await request.get("/api/report/pdf?locale=en");
+  expect(res.status()).toBe(404);
 });
