@@ -13,7 +13,7 @@ export async function SiteHeader() {
         <Logo />
         <div className="flex items-center gap-2 sm:gap-3">
           {/* The switch reads the URL, which dynamic routes only know at request time. */}
-          <Suspense fallback={<div aria-hidden className="h-11 w-[5.75rem]" />}>
+          <Suspense fallback={<div aria-hidden className="h-[3.25rem] w-[6.25rem]" />}>
             <LocaleSwitch />
           </Suspense>
           <ButtonLink href="/start" variant="ghost" className="hidden px-4 sm:inline-flex">

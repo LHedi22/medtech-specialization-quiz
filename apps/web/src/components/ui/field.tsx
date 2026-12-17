@@ -18,7 +18,7 @@ export function Field({ label, hint, error, id, className, ...props }: FieldProp
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy || undefined}
         className={cn(
-          "min-h-12 rounded-xs border border-line bg-white px-4 text-base text-ink transition-colors outline-none placeholder:text-muted/70 focus:border-teal",
+          "min-h-12 rounded-xs border border-line bg-white px-4 text-base text-ink transition-colors placeholder:text-muted/70 focus:border-teal",
           error && "border-danger",
           className,
         )}

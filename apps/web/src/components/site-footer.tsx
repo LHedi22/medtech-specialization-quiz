@@ -16,7 +16,10 @@ export async function SiteFooter() {
         </div>
         <ul className="flex gap-6 text-sm font-medium">
           <li>
-            <a className="hover:text-white" href="https://www.smu.tn/medtech">
+            <a
+              className="inline-flex min-h-12 items-center hover:text-white"
+              href="https://www.smu.tn/medtech"
+            >
               smu.tn/medtech
             </a>
           </li>

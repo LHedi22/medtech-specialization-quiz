@@ -23,7 +23,9 @@
     "db:studio": "pnpm --filter @quiz/db studio",
     "db:up": "docker compose up -d db",
     "parity:write": "tsx scripts/write-parity.ts",
-    "test:ml": "cd ml && uv run pytest -q"
+    "test:ml": "cd ml && uv run pytest -q",
+    "load:prepare": "tsx scripts/load-answers.ts",
+    "load:test": "k6 run --no-usage-report load/quiz.js"
   },
   "devDependencies": {
     "@types/node": "^22",
