@@ -53,3 +53,18 @@ test.describe("access by role", () => {
     await expect(page).toHaveURL(/\/en\/staff\/sign-in$/);
   });
 });
+
+test("cron jobs refuse calls without the cron secret", async ({ request }) => {
+  for (const job of ["retention", "followup"]) {
+    expect((await request.get(`/api/cron/${job}`)).status()).toBe(401);
+    const forged = await request.get(`/api/cron/${job}`, {
+      headers: { authorization: "Bearer not-the-secret-at-all" },
+    });
+    expect(forged.status()).toBe(401);
+  }
+});
+
+test("a follow-up link with an unknown token says so", async ({ page }) => {
+  await page.goto("/en/followup/this-token-does-not-exist-anywhere-123");
+  await expect(page.getByText("This link is not valid.")).toBeVisible();
+});

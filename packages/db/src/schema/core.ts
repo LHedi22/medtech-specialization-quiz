@@ -199,3 +199,25 @@ export const reportFeedback = pgTable(
   },
   (t) => [check("report_feedback_helpful_range", sql`${t.helpful} between 1 and 5`)],
 );
+
+export const followupChoiceEnum = pgEnum("followup_choice", [
+  "SE",
+  "CSE",
+  "RE",
+  "other",
+  "undecided",
+]);
+
+/**
+ * The one-year follow-up email, only for attempts with contact consent. The link carries a
+ * random token whose SHA-256 is `tokenHash`; the answer is the program the student chose.
+ */
+export const followup = pgTable("followup", {
+  attemptId: uuid("attempt_id")
+    .primaryKey()
+    .references(() => attempt.id, { onDelete: "cascade" }),
+  tokenHash: text("token_hash").notNull().unique(),
+  sentAt: timestamp("sent_at", { withTimezone: true }).notNull().defaultNow(),
+  choice: followupChoiceEnum("choice"),
+  answeredAt: timestamp("answered_at", { withTimezone: true }),
+});

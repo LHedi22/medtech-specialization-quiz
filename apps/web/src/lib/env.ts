@@ -21,6 +21,10 @@ const schema = z.object({
   UPSTASH_REDIS_REST_TOKEN: z.string().optional(),
   KV_REST_API_URL: z.string().url().optional(),
   KV_REST_API_TOKEN: z.string().optional(),
+  // Vercel Cron sends "Authorization: Bearer <CRON_SECRET>"; jobs refuse anything else.
+  CRON_SECRET: z.string().min(16).optional(),
+  // Public address used in emailed links, e.g. https://quiz.medtech.tn
+  APP_URL: z.string().url().optional(),
 });
 
 export const env = schema.parse(process.env);
