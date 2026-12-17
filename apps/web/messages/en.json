@@ -329,5 +329,12 @@
     "title": "Something went wrong",
     "body": "Your answers are safe. Please try again.",
     "retry": "Try again"
+  },
+  "reportEmail": {
+    "subject": "Your MedTech specialization report",
+    "hello": "Hello,",
+    "body": "Thank you for taking the MedTech specialization questionnaire. Your full report is attached as a PDF: your fit with Software, Computer Systems and Renewable Energy Engineering, your personality profile and careers to explore.",
+    "advice": "Treat it as a starting point. Talk it through with an advisor, your family and students already in each program.",
+    "noReply": "This message was sent automatically. Please do not reply."
   }
 }

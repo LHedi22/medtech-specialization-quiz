@@ -97,6 +97,7 @@ Goal: the 16-minute test is pleasant on a phone, survives bad connections and re
 - [x] Report page with the nine blocks, program colours, accessible SVG charts
 - [x] PDF route with `@react-pdf/renderer`, embedded Montserrat, version footer
 - [x] Share grants for advisors, helpfulness rating
+- [x] Report PDF emailed to the student after submit (SMTP_URL, e.g. a Gmail no-reply with an app password, or Resend)
 
 **Exit:** the plan's sample report renders identically on web and PDF in both languages.
 
@@ -112,8 +113,8 @@ Goal: the 16-minute test is pleasant on a phone, survives bad connections and re
 
 - [x] CSP (without nonces: they would drop the static shells cacheComponents relies on), security headers, rate limits (Upstash when connected, in-memory otherwise), role x route tests
 - [x] k6 load test (150 students for 20 minutes, `load/README.md`) and accessibility pass (axe on every public screen, focus rings, 48px targets, 200% text, branded 404)
-- [ ] Sentry EU and alerts (needs a DSN)
-- [x] Retention and follow-up cron jobs (daily Vercel Cron; the follow-up sends only once Resend and APP_URL are set)
+- [x] Sentry EU (errors only, no personal data: user, query strings, emails and breadcrumbs are scrubbed); alert rules are set in Sentry
+- [x] Retention and follow-up cron jobs (daily Vercel Cron; the follow-up sends only once email (SMTP_URL or Resend) and APP_URL are set)
 - [x] Pilot banner on (EN/FR; `PILOT_BANNER=off` hides it after a redeploy)
 - [ ] Think-aloud with 5 students, fixes
 

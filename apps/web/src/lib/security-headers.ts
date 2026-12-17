@@ -10,7 +10,8 @@
 export function securityHeaders({
   isDev = false,
   isPreview = false,
-}: { isDev?: boolean; isPreview?: boolean } = {}) {
+  reportTo,
+}: { isDev?: boolean; isPreview?: boolean; reportTo?: string } = {}) {
   // Vercel's comment toolbar on preview deployments loads from vercel.live.
   const live = isPreview ? " https://vercel.live" : "";
   const csp = [
@@ -19,7 +20,7 @@ export function securityHeaders({
     "style-src 'self' 'unsafe-inline'",
     `img-src 'self' data: blob:${live}`,
     "font-src 'self' data:",
-    `connect-src 'self'${live}${isPreview ? " wss://ws-us3.pusher.com" : ""}`,
+    `connect-src 'self'${reportTo ? ` ${reportTo}` : ""}${live}${isPreview ? " wss://ws-us3.pusher.com" : ""}`,
     `frame-src ${isPreview ? "https://vercel.live" : "'none'"}`,
     "object-src 'none'",
     "base-uri 'self'",

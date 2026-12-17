@@ -16,6 +16,9 @@ const schema = z.object({
   AUTH_GOOGLE_CLIENT_SECRET: z.string().optional(),
   RESEND_API_KEY: z.string().optional(),
   EMAIL_FROM: z.string().optional(),
+  // Any SMTP mailbox works without a domain, e.g. a Gmail account with an app password:
+  // smtps://name%40gmail.com:app-password@smtp.gmail.com:465 (Resend is used when its key is set).
+  SMTP_URL: z.string().url().optional(),
   // Rate limits. The Vercel Marketplace Upstash integration sets the KV_* names.
   UPSTASH_REDIS_REST_URL: z.string().url().optional(),
   UPSTASH_REDIS_REST_TOKEN: z.string().optional(),
