@@ -109,7 +109,7 @@ export function setup() {
   const res = start(startPage.body, `load-setup-${Date.now()}@example.test`);
   if (!res.url.endsWith("/en/test")) fail(`start did not reach /en/test (got ${res.url})`);
   const ids = {};
-  const scripts = res.body.match(/\/_next\/static\/chunks\/[^"]+\.js/g) || [];
+  const scripts = res.body.match(/\/_next\/static\/[^"?]+\.js/g) || [];
   for (const src of [...new Set(scripts)]) {
     const js =
       http.get(`${BASE_URL}${src}`, { headers: BYPASS, tags: { kind: "asset" } }).body || "";
@@ -117,7 +117,11 @@ export function setup() {
       ids[m[2]] = m[1];
     }
   }
-  if (!ids.saveAnswers || !ids.submitTest) fail(`action ids not found: ${JSON.stringify(ids)}`);
+  if (!ids.saveAnswers || !ids.submitTest) {
+    console.error(`test page ${res.status} ${res.url}, ${scripts.length} scripts`);
+    console.error(String(res.body).slice(0, 1500));
+    fail(`action ids not found: ${JSON.stringify(ids)}`);
+  }
   return ids;
 }
 
