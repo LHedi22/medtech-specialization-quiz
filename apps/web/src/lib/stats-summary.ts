@@ -125,3 +125,36 @@ export function summarize(rows: StatsRow[]): Summary {
       .map(([week, n]) => ({ week, started: hideSmall(n) })),
   };
 }
+
+export type Flows = {
+  matched: number | null;
+  agreement: number | null;
+  /** cells[recommended][chosen], hidden under MIN_GROUP */
+  cells: Record<Program, Record<Program, number | null>>;
+};
+
+/** Top program from a result's shares, or null. */
+export function topOf(shares: unknown): Program | null {
+  const s = readShares(shares);
+  return s ? [...PROGRAMS].sort((a, b) => s[b] - s[a])[0]! : null;
+}
+
+/** Recommended top pick against the program each student chose. Every cell under 5 is hidden. */
+export function flows(pairs: { recommended: Program; chosen: Program }[]): Flows {
+  const counts = Object.fromEntries(
+    PROGRAMS.map((r) => [r, Object.fromEntries(PROGRAMS.map((c) => [c, 0]))]),
+  ) as Record<Program, Record<Program, number>>;
+  for (const p of pairs) counts[p.recommended][p.chosen] += 1;
+  const enough = pairs.length >= MIN_GROUP;
+  const same = pairs.filter((p) => p.recommended === p.chosen).length;
+  return {
+    matched: hideSmall(pairs.length),
+    agreement: enough ? Math.round((same / pairs.length) * 100) : null,
+    cells: Object.fromEntries(
+      PROGRAMS.map((r) => [
+        r,
+        Object.fromEntries(PROGRAMS.map((c) => [c, enough ? hideSmall(counts[r][c]) : null])),
+      ]),
+    ) as Flows["cells"],
+  };
+}

@@ -234,6 +234,10 @@
       "audit": {
         "title": "Audit log",
         "text": "Who opened or shared what, and when."
+      },
+      "import": {
+        "title": "Import final choices",
+        "text": "Upload the registrar's CSV of the program each student chose."
       }
     },
     "overview": {
@@ -255,7 +259,26 @@
       "weeklyTitle": "Tests started per week",
       "weekOf": "Week of",
       "empty": "No student has started the questionnaire yet.",
-      "privacy": "Counts include each student's first sitting only. Retakes are left out so no one counts twice."
+      "privacy": "Counts include each student's first sitting only. Retakes are left out so no one counts twice.",
+      "flowsTitle": "Recommended vs chosen",
+      "flowsLead": "{matched} students are matched to the registrar's list. For {agreement}% of them, the program they chose was their top fit.",
+      "flowsEmpty": "This appears once the registrar's list of final choices is imported and at least 5 students match it.",
+      "flowsCaption": "Students by top-fit program (rows) and the program they chose (columns)",
+      "recommended": "Top fit",
+      "chose": "Chose {program}",
+      "matched": "Matched students",
+      "agreement": "Chose their top fit",
+      "export": "Export as CSV",
+      "download": "Download CSV",
+      "linkReady": "The link works for one hour and can be forwarded. Small groups stay hidden in the file.",
+      "exportForbidden": "Your role does not open this export.",
+      "csv": {
+        "section": "Section",
+        "measure": "Measure",
+        "value": "Value",
+        "totals": "Totals",
+        "pair": "Top fit {recommended}, chose {chosen}"
+      }
     },
     "audit": {
       "title": "Audit log",
@@ -268,7 +291,34 @@
       "empty": "Nothing has been logged yet.",
       "older": "Older entries"
     },
-    "backHome": "Back to staff space"
+    "backHome": "Back to staff space",
+    "import": {
+      "title": "Import final choices",
+      "lead": "Upload the program each student chose, as exported by the registrar. Students are matched to their questionnaire by email. Importing again updates existing students.",
+      "formatTitle": "File format",
+      "format": "A CSV file with an email column and a program column. Programs can be codes (SE, CSE, RE) or full names in English or French. Commas or semicolons both work.",
+      "example": "email,program\nali.benali@medtech.tn,SE\nsara.trabelsi@medtech.tn,RE",
+      "fileLabel": "CSV file",
+      "fileHint": "Up to 5,000 students and 900 KB.",
+      "submit": "Import",
+      "importing": "Importing…",
+      "done": "{n, plural, one {# student imported.} other {# students imported.}}",
+      "skipped": "These lines were skipped:",
+      "moreErrors": "…and {n} more.",
+      "errors": {
+        "forbidden": "Your role does not allow importing.",
+        "file": "Choose a CSV file under 900 KB.",
+        "empty": "The file has no student rows.",
+        "header": "The first line must name an email column and a program column.",
+        "tooMany": "The file has more than 5,000 rows. Split it into smaller files.",
+        "busy": "Too many imports in a short time. Wait a minute and try again."
+      },
+      "rowErrors": {
+        "email": "Line {line}: the email is not valid.",
+        "program": "Line {line}: the program is not SE, CSE or RE.",
+        "duplicate": "Line {line}: this email appears earlier in the file."
+      }
+    }
   },
   "notFound": {
     "title": "This page does not exist",

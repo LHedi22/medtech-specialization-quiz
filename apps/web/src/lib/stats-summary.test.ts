@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type StatsRow, summarize, suppressCells, weekOf } from "./stats-summary";
+import { flows, type StatsRow, summarize, suppressCells, topOf, weekOf } from "./stats-summary";
 
 const row = (top: "SE" | "CSE" | "RE", extra: Partial<StatsRow> = {}): StatsRow => ({
   status: "scored",
@@ -61,4 +61,30 @@ describe("summarize", () => {
 it("weeks start on Monday", () => {
   expect(weekOf(new Date("2027-01-17T23:00:00Z"))).toBe("2027-01-11");
   expect(weekOf(new Date("2027-01-18T00:00:00Z"))).toBe("2027-01-18");
+});
+
+describe("flows", () => {
+  it("hides everything under 5 matched students", () => {
+    const f = flows([{ recommended: "SE", chosen: "SE" }]);
+    expect(f.matched).toBeNull();
+    expect(f.agreement).toBeNull();
+    expect(f.cells.SE.SE).toBeNull();
+  });
+  it("shows agreement and only cells of 5 or more", () => {
+    const pairs = [
+      ...Array.from({ length: 6 }, () => ({ recommended: "SE" as const, chosen: "SE" as const })),
+      ...Array.from({ length: 2 }, () => ({ recommended: "SE" as const, chosen: "RE" as const })),
+      ...Array.from({ length: 5 }, () => ({ recommended: "CSE" as const, chosen: "CSE" as const })),
+    ];
+    const f = flows(pairs);
+    expect(f.matched).toBe(13);
+    expect(f.agreement).toBe(85);
+    expect(f.cells.SE).toEqual({ SE: 6, CSE: null, RE: null });
+    expect(f.cells.CSE.CSE).toBe(5);
+  });
+});
+
+it("topOf picks the largest share", () => {
+  expect(topOf({ SE: 20, CSE: 50, RE: 30 })).toBe("CSE");
+  expect(topOf(null)).toBeNull();
 });

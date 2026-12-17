@@ -234,6 +234,10 @@
       "audit": {
         "title": "Journal d'audit",
         "text": "Qui a consulté ou partagé quoi, et quand."
+      },
+      "import": {
+        "title": "Importer les choix finaux",
+        "text": "Déposez le CSV de la scolarité avec la filière choisie par chaque étudiant."
       }
     },
     "overview": {
@@ -255,7 +259,26 @@
       "weeklyTitle": "Questionnaires commencés par semaine",
       "weekOf": "Semaine du",
       "empty": "Aucun étudiant n'a encore commencé le questionnaire.",
-      "privacy": "Seule la première passation de chaque étudiant est comptée. Les reprises sont exclues pour que personne ne compte deux fois."
+      "privacy": "Seule la première passation de chaque étudiant est comptée. Les reprises sont exclues pour que personne ne compte deux fois.",
+      "flowsTitle": "Recommandé et choisi",
+      "flowsLead": "{matched} étudiants correspondent à la liste de la scolarité. Pour {agreement} % d'entre eux, la filière choisie était leur meilleure affinité.",
+      "flowsEmpty": "Ce tableau apparaît une fois la liste des choix finaux importée et au moins 5 étudiants retrouvés.",
+      "flowsCaption": "Étudiants par filière de meilleure affinité (lignes) et filière choisie (colonnes)",
+      "recommended": "Meilleure affinité",
+      "chose": "A choisi {program}",
+      "matched": "Étudiants retrouvés",
+      "agreement": "Ont choisi leur meilleure affinité",
+      "export": "Exporter en CSV",
+      "download": "Télécharger le CSV",
+      "linkReady": "Le lien fonctionne une heure et peut être transmis. Les petits groupes restent masqués dans le fichier.",
+      "exportForbidden": "Votre rôle ne donne pas accès à cet export.",
+      "csv": {
+        "section": "Section",
+        "measure": "Mesure",
+        "value": "Valeur",
+        "totals": "Totaux",
+        "pair": "Meilleure affinité {recommended}, a choisi {chosen}"
+      }
     },
     "audit": {
       "title": "Journal d'audit",
@@ -268,7 +291,34 @@
       "empty": "Rien n'a encore été enregistré.",
       "older": "Entrées plus anciennes"
     },
-    "backHome": "Retour à l'espace personnel"
+    "backHome": "Retour à l'espace personnel",
+    "import": {
+      "title": "Importer les choix finaux",
+      "lead": "Déposez la filière choisie par chaque étudiant, telle qu'exportée par la scolarité. Les étudiants sont retrouvés par leur email. Un nouvel import met à jour les étudiants déjà présents.",
+      "formatTitle": "Format du fichier",
+      "format": "Un fichier CSV avec une colonne email et une colonne filière. Les filières peuvent être des codes (SE, CSE, RE) ou les noms complets en français ou en anglais. Virgules et points-virgules fonctionnent.",
+      "example": "email,filière\nali.benali@medtech.tn,SE\nsara.trabelsi@medtech.tn,RE",
+      "fileLabel": "Fichier CSV",
+      "fileHint": "Jusqu'à 5 000 étudiants et 900 Ko.",
+      "submit": "Importer",
+      "importing": "Import en cours…",
+      "done": "{n, plural, one {# étudiant importé.} other {# étudiants importés.}}",
+      "skipped": "Ces lignes ont été ignorées :",
+      "moreErrors": "…et {n} de plus.",
+      "errors": {
+        "forbidden": "Votre rôle ne permet pas d'importer.",
+        "file": "Choisissez un fichier CSV de moins de 900 Ko.",
+        "empty": "Le fichier ne contient aucune ligne d'étudiant.",
+        "header": "La première ligne doit nommer une colonne email et une colonne filière.",
+        "tooMany": "Le fichier dépasse 5 000 lignes. Découpez-le en plusieurs fichiers.",
+        "busy": "Trop d'imports en peu de temps. Attendez une minute et réessayez."
+      },
+      "rowErrors": {
+        "email": "Ligne {line} : l'email n'est pas valide.",
+        "program": "Ligne {line} : la filière n'est pas SE, CSE ou RE.",
+        "duplicate": "Ligne {line} : cet email apparaît plus haut dans le fichier."
+      }
+    }
   },
   "notFound": {
     "title": "Cette page n’existe pas",

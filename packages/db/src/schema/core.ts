@@ -221,3 +221,17 @@ export const followup = pgTable("followup", {
   choice: followupChoiceEnum("choice"),
   answeredAt: timestamp("answered_at", { withTimezone: true }),
 });
+
+export const programEnum = pgEnum("program", ["SE", "CSE", "RE"]);
+
+/**
+ * The program each student actually chose, imported by the registrar as CSV. Matched to
+ * attempts by email for the dean's recommended-vs-chosen view. Deleted with the 2-year
+ * retention rule.
+ */
+export const programChoice = pgTable("program_choice", {
+  email: text("email").primaryKey(), // lowercased
+  program: programEnum("program").notNull(),
+  importedBy: text("imported_by").references(() => user.id, { onDelete: "set null" }),
+  importedAt: timestamp("imported_at", { withTimezone: true }).notNull().defaultNow(),
+});
