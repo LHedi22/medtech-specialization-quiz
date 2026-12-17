@@ -74,7 +74,7 @@ export function StartForm({ locale }: { locale: "en" | "fr" }) {
         />
       </div>
 
-      {(state.error === "generic" || state.error === "busy") && (
+      {(state.error === "generic" || state.error === "busy" || state.error === "emailBusy") && (
         <p role="alert" className="text-sm font-medium text-danger">
           {t(`errors.${state.error}`)}
         </p>

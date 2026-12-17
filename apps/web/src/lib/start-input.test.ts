@@ -11,7 +11,16 @@ describe("StartInput", () => {
   });
 
   it("rejects a malformed email", () => {
-    for (const email of ["", "amira", "amira@", "a b@c.tn", `${"a".repeat(250)}@c.tn`]) {
+    for (const email of [
+      "",
+      "amira",
+      "amira@",
+      "a b@c.tn",
+      `${"a".repeat(250)}@c.tn`,
+      "amira@gmail",
+      "a@b",
+      `${"a".repeat(65)}@c.tn`,
+    ]) {
       const res = StartInput.safeParse({ ...ok, email });
       expect(res.success).toBe(false);
       if (!res.success) expect(startError(res.error)).toBe("email");

@@ -34,7 +34,7 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
   const locale = await getLocale();
   const t = await getTranslations("common");
   return (
-    <html lang={locale} className={`${montserrat.variable} h-full scroll-smooth`}>
+    <html lang={locale} className={`${montserrat.variable} h-full motion-safe:scroll-smooth`}>
       <body className="flex min-h-full flex-col">
         <a
           href="#main"

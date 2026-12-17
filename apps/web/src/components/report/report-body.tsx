@@ -118,7 +118,7 @@ export async function ReportBody({
             title={t("sections.personality")}
             intro={<Marked line={r.personality.intro} markers={m} />}
           >
-            <ul className="grid gap-4 md:grid-cols-2">
+            <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {r.personality.traits.map((trait) => (
                 <li
                   key={trait.key}

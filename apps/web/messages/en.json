@@ -131,7 +131,12 @@
       "email": "Please enter a valid email address.",
       "consent": "Please tick the box to continue.",
       "generic": "Something went wrong. Please try again.",
-      "busy": "Too many people are starting from this network right now. Please wait a minute and try again."
+      "busy": "Too many people are starting from this network right now. Please wait a minute and try again.",
+      "emailBusy": "This email has started the questionnaire several times in the last hour. Please wait a little, or continue on the device where you started."
+    },
+    "resume": {
+      "text": "You have an unfinished questionnaire on this device. Your answers are saved.",
+      "link": "Continue where you left off"
     }
   },
   "test": {

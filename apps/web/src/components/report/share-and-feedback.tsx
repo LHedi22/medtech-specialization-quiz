@@ -19,11 +19,11 @@ export async function ShareAndFeedback({
   ]);
 
   return (
-    <div className="grid gap-6 md:grid-cols-2">
+    <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
       <section
         id="share"
         aria-labelledby="share-title"
-        className="flex scroll-mt-24 flex-col gap-4 rounded-sm border border-line bg-white p-5 sm:p-7"
+        className="flex min-w-0 scroll-mt-24 flex-col gap-4 rounded-sm border border-line bg-white p-5 sm:p-7"
       >
         <h2 id="share-title" className="text-xl">
           {t("share.title")}
@@ -108,14 +108,18 @@ export async function ShareAndFeedback({
       <section
         id="feedback"
         aria-labelledby="feedback-title"
-        className="flex scroll-mt-24 flex-col gap-4 rounded-sm border border-line bg-white p-5 sm:p-7"
+        className="flex min-w-0 scroll-mt-24 flex-col gap-4 rounded-sm border border-line bg-white p-5 sm:p-7"
       >
         <h2 id="feedback-title" className="text-xl">
           {t("feedback.title")}
         </h2>
         <form action={rateReport} className="flex flex-col gap-3">
           <input type="hidden" name="locale" value={locale} />
-          <div role="group" aria-labelledby="feedback-title" className="flex gap-2">
+          <div
+            role="group"
+            aria-labelledby="feedback-title"
+            className="grid max-w-80 grid-cols-5 gap-2"
+          >
             {[1, 2, 3, 4, 5].map((n) => (
               <button
                 key={n}
@@ -125,7 +129,7 @@ export async function ShareAndFeedback({
                 aria-pressed={helpful === n}
                 aria-label={t("feedback.rate", { n })}
                 className={cn(
-                  "flex size-12 items-center justify-center rounded-xs border text-lg font-bold transition-colors",
+                  "flex h-12 min-w-0 items-center justify-center rounded-xs border text-lg font-bold transition-colors",
                   helpful === n
                     ? "border-teal bg-teal text-white"
                     : "border-line bg-white text-navy hover:border-teal",

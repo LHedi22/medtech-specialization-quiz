@@ -62,6 +62,29 @@ export function isComplete(item: RunnerItem, value: Value | undefined): boolean 
   return true;
 }
 
+/** Arrow keys move focus between the options of a group (they never change the question). */
+function onGroupKeys(e: React.KeyboardEvent<HTMLDivElement>) {
+  const keys = ["ArrowDown", "ArrowRight", "ArrowUp", "ArrowLeft", "Home", "End"];
+  if (!keys.includes(e.key)) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const buttons = [...e.currentTarget.querySelectorAll<HTMLButtonElement>("button")];
+  const at = buttons.indexOf(document.activeElement as HTMLButtonElement);
+  const last = buttons.length - 1;
+  const to =
+    e.key === "Home"
+      ? 0
+      : e.key === "End"
+        ? last
+        : e.key === "ArrowDown" || e.key === "ArrowRight"
+          ? Math.min(last, at + 1)
+          : Math.max(0, at - 1);
+  buttons[to]?.focus();
+}
+
+/** One tab stop per radio group: the checked option, or the first when none is checked. */
+const roving = (on: boolean, i: number, anyOn: boolean) => (on || (!anyOn && i === 0) ? 0 : -1);
+
 export function Question({
   item,
   scales,
@@ -80,15 +103,22 @@ export function Question({
 
   if (single) {
     return (
-      <div role="radiogroup" aria-labelledby={labelledBy} className="flex flex-col gap-2.5">
+      <div
+        role="radiogroup"
+        aria-labelledby={labelledBy}
+        onKeyDown={onGroupKeys}
+        className="flex flex-col gap-2.5"
+      >
         {single.map((o, i) => {
           const on = value === o.value;
+          const anyOn = single.some((x) => x.value === value);
           return (
             <button
               key={String(o.value)}
               type="button"
               role="radio"
               aria-checked={on}
+              tabIndex={roving(on, i, anyOn)}
               onClick={() => onChange(o.value, true)}
               className={cn(choice, on ? active : idle)}
             >
@@ -117,7 +147,12 @@ export function Question({
         <p className="text-sm text-muted">
           {item.format === "pick2" ? t("pick2Hint") : t("multiHint")}
         </p>
-        <div role="group" aria-labelledby={labelledBy} className="flex flex-col gap-2.5">
+        <div
+          role="group"
+          aria-labelledby={labelledBy}
+          onKeyDown={onGroupKeys}
+          className="flex flex-col gap-2.5"
+        >
           {(item.options ?? []).map((o, i) => {
             const on = picked.includes(o.id);
             return (
@@ -156,6 +191,7 @@ export function Question({
           <div
             role="radiogroup"
             aria-labelledby={`${item.id}-${o.id}`}
+            onKeyDown={onGroupKeys}
             className="grid grid-cols-5 gap-1.5"
           >
             {[1, 2, 3, 4, 5].map((n) => {
@@ -166,6 +202,7 @@ export function Question({
                   type="button"
                   role="radio"
                   aria-checked={on}
+                  tabIndex={roving(on, n - 1, ratings[o.id] !== undefined)}
                   aria-label={`${n} · ${scales.rate[n - 1] ?? ""}`}
                   onClick={() => onChange({ ...ratings, [o.id]: n }, false)}
                   className={cn(

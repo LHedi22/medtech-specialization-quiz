@@ -47,3 +47,25 @@ test("any email starts the questionnaire without signing in", async ({ page, con
   await page.goto("/fr/test");
   await expect(page).toHaveURL(/\/fr\/start$/);
 });
+
+test("coming back to the start page continues the open attempt", async ({ page }) => {
+  test.skip(!process.env.DATABASE_URL, "needs a database");
+  const email = `resume-${Date.now()}-${Math.random().toString(36).slice(2, 7)}@example.test`;
+  await page.goto("/en/start");
+  await page.getByLabel("Your email address").fill(email);
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "Start the questionnaire" }).click();
+  await expect(page).toHaveURL(/\/en\/test$/);
+  await page.getByRole("radio").first().click();
+  await expect(page.getByText(/Question 2 of/)).toBeVisible();
+
+  // The phone's back gesture lands on the start page: it offers to continue.
+  await page.goto("/en/start");
+  await expect(page.getByRole("link", { name: "Continue where you left off" })).toBeVisible();
+  // Typing the same email again continues too, instead of starting an empty attempt.
+  await page.getByLabel("Your email address").fill(email);
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "Start the questionnaire" }).click();
+  await expect(page).toHaveURL(/\/en\/test$/);
+  await expect(page.getByText(/Question 2 of/)).toBeVisible();
+});
