@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { Suspense } from "react";
 import { LocaleSwitch } from "./locale-switch";
 import { Logo } from "./logo";
 import { ButtonLink } from "./ui/button";
@@ -11,7 +12,10 @@ export async function SiteHeader() {
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-5 sm:h-[4.5rem] sm:px-8">
         <Logo />
         <div className="flex items-center gap-2 sm:gap-3">
-          <LocaleSwitch />
+          {/* The switch reads the URL, which dynamic routes only know at request time. */}
+          <Suspense fallback={<div aria-hidden className="h-11 w-[5.75rem]" />}>
+            <LocaleSwitch />
+          </Suspense>
           <ButtonLink href="/start" variant="ghost" className="hidden px-4 sm:inline-flex">
             {t("start")}
           </ButtonLink>

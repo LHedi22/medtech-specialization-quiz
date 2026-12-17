@@ -102,7 +102,7 @@ Goal: the 16-minute test is pleasant on a phone, survives bad connections and re
 
 ## Phase 5: Staff side (week 7)
 
-- [ ] Advisor list (contact consent only) and shared report view
+- [x] Advisor list and shared report view (only reports students shared; the contact consent covers one follow-up email, not advisor contact)
 - [ ] Dean overview, flows and demand pages from nightly views; groups under 5 hidden
 - [ ] Registrar choice CSV import, exports with 1-hour signed links, audit log viewer
 

@@ -18,6 +18,12 @@ export async function getReportView(participant: Participant, locale: Locale) {
   if (!authorize(participantActor(participant), "result:read", { ownerId: participant.id })) {
     return null;
   }
+  return renderAttemptReport(participant, locale);
+}
+
+/** Renders a finished attempt's report. No access check: callers must authorize first. */
+export async function renderAttemptReport(participant: Participant, locale: Locale) {
+  if (participant.status === "in_progress") return null;
   const snapshot = await getOrCreateResult(participant);
   const instrument = instrumentByVersion(participant.instrumentVersionId);
   if (!snapshot || !instrument) return null;

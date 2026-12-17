@@ -15,3 +15,8 @@ test("non-university email is refused before sending a code", async ({ page }) =
   await page.getByRole("button", { name: "Send me a code" }).click();
   await expect(page.getByText("Please use your SMU university email.")).toBeVisible();
 });
+
+test("a shared report needs a staff sign-in", async ({ page }) => {
+  await page.goto("/en/staff/reports/00000000-0000-4000-8000-000000000000");
+  await expect(page).toHaveURL(/\/en\/staff\/sign-in$/);
+});

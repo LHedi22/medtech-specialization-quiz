@@ -199,7 +199,19 @@
     "greeting": "Bonjour, {name}",
     "lead": "Le tableau de bord des conseillers et de l'administration arrive dans une prochaine mise à jour.",
     "status": "Tableau de bord",
-    "comingSoon": "Bientôt disponible"
+    "comingSoon": "Bientôt disponible",
+    "advisor": {
+      "title": "Rapports partagés avec vous",
+      "lead": "Les étudiants qui ont partagé leur rapport avec vous apparaissent ici. Vous ne voyez que ce que chaque étudiant a choisi de partager.",
+      "empty": "Aucun étudiant n’a encore partagé de rapport avec vous.",
+      "sharedOn": "Partagé le {date}"
+    },
+    "shared": {
+      "banner": "Partagé par {email} le {date}",
+      "personalityHidden": "L’étudiant a partagé uniquement les scores : la section personnalité est masquée.",
+      "back": "Retour à ma liste",
+      "missing": "Ce rapport n’est pas partagé avec vous, ou le partage a été arrêté."
+    }
   },
   "notFound": {
     "title": "Cette page n’existe pas",
