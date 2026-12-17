@@ -195,6 +195,15 @@
       "thanks": "Merci. Vous pouvez modifier votre réponse à tout moment."
     }
   },
+  "followup": {
+    "eyebrow": "Un an après",
+    "title": "Quelle filière avez-vous choisie ?",
+    "lead": "Un clic, et c’est tout. Votre réponse aide à vérifier que le questionnaire donne des conseils utiles.",
+    "other": "Une autre voie que ces trois filières",
+    "undecided": "Je n’ai pas encore choisi",
+    "thanks": "Merci. Votre réponse est enregistrée, et nous ne vous écrirons plus.",
+    "invalid": "Ce lien n’est pas valide. Il est peut-être mal saisi ou très ancien."
+  },
   "staff": {
     "eyebrow": "Espace personnel",
     "greeting": "Bonjour, {name}",

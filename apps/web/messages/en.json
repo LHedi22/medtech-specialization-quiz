@@ -195,6 +195,15 @@
       "thanks": "Thank you. You can change your answer at any time."
     }
   },
+  "followup": {
+    "eyebrow": "One year later",
+    "title": "Which program did you choose?",
+    "lead": "One tap and that's all. Your answer helps check whether the questionnaire gives useful advice.",
+    "other": "Another path outside these three",
+    "undecided": "I have not chosen yet",
+    "thanks": "Thank you. Your answer is saved, and we will not write again.",
+    "invalid": "This link is not valid. It may be mistyped or very old."
+  },
   "staff": {
     "eyebrow": "Staff space",
     "greeting": "Hello, {name}",

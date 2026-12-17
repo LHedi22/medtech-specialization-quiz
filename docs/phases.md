@@ -110,7 +110,7 @@ Goal: the 16-minute test is pleasant on a phone, survives bad connections and re
 
 - [x] CSP (without nonces: they would drop the static shells cacheComponents relies on), security headers, rate limits (Upstash when connected, in-memory otherwise), role x route tests
 - [ ] k6 load test (150 students for 20 minutes), accessibility pass, Sentry EU and alerts
-- [ ] Retention and follow-up cron jobs
+- [x] Retention and follow-up cron jobs (daily Vercel Cron; the follow-up sends only once Resend and APP_URL are set)
 - [ ] Think-aloud with 5 students, fixes, pilot banner on
 
 **Needs from Hedi / the university:** INPDP declaration and transfer authorization (or the Docker

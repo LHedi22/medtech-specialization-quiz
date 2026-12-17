@@ -76,6 +76,8 @@ jobs:
         run: pnpm db:migrate
       - name: Seed runs
         run: pnpm --filter @quiz/db seed
+      - name: Retention rules against a real database
+        run: pnpm --filter web exec vitest run src/lib/retention.test.ts
 
   e2e:
     name: Build and end-to-end (Playwright + axe)

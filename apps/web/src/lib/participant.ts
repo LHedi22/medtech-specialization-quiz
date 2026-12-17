@@ -15,11 +15,11 @@ import { getDb } from "./db";
 export const PARTICIPANT_COOKIE = "quiz_attempt";
 const MAX_AGE = 60 * 60 * 24 * 30; // 30 days to finish and come back to the report
 
-const hash = (token: string) => createHash("sha256").update(token).digest("hex");
+export const hashToken = (token: string) => createHash("sha256").update(token).digest("hex");
 
 export function newToken() {
   const token = randomBytes(32).toString("base64url");
-  return { token, tokenHash: hash(token) };
+  return { token, tokenHash: hashToken(token) };
 }
 
 export async function setParticipantCookie(attemptId: string, token: string) {
@@ -51,7 +51,7 @@ export async function getParticipant() {
       instrumentVersionId: schema.attempt.instrumentVersionId,
     })
     .from(schema.attempt)
-    .where(and(eq(schema.attempt.id, attemptId), eq(schema.attempt.tokenHash, hash(token))))
+    .where(and(eq(schema.attempt.id, attemptId), eq(schema.attempt.tokenHash, hashToken(token))))
     .limit(1);
   return row ?? null;
 }
