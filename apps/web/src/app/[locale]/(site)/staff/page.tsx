@@ -61,6 +61,7 @@ async function AdvisorList({ advisorId }: { advisorId: string }) {
 function StaffLinks({ actor }: { actor: Actor | null }) {
   const links = [
     { href: "/staff/overview", action: "stats:read", key: "overview" },
+    { href: "/staff/import", action: "choices:import", key: "import" },
     { href: "/staff/audit", action: "audit:read", key: "audit" },
   ] as const;
   const allowed = links.filter((l) => actor && authorize(actor, l.action));
@@ -70,7 +71,10 @@ function StaffLinks({ actor }: { actor: Actor | null }) {
 async function StaffLinkList({
   keys,
 }: {
-  keys: { href: "/staff/overview" | "/staff/audit"; key: "overview" | "audit" }[];
+  keys: {
+    href: "/staff/overview" | "/staff/import" | "/staff/audit";
+    key: "overview" | "import" | "audit";
+  }[];
 }) {
   const t = await getTranslations("staff");
   if (keys.length === 0) {

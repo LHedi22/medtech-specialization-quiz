@@ -99,6 +99,22 @@ describe("retention and follow-up (database)", async () => {
     expect(byId.get(recent)?.email).toContain("recent-");
   });
 
+  it("deletes imported choices after 2 years", async () => {
+    const oldEmail = `choice-old-${run}@example.com`;
+    const newEmail = `choice-new-${run}@example.com`;
+    await db.insert(schema.programChoice).values([
+      { email: oldEmail, program: "SE", importedAt: ago(800) },
+      { email: newEmail, program: "RE", importedAt: ago(10) },
+    ]);
+    await applyRetention(now);
+    const left = await db
+      .select({ email: schema.programChoice.email })
+      .from(schema.programChoice)
+      .where(inArray(schema.programChoice.email, [oldEmail, newEmail]));
+    expect(left.map((r) => r.email)).toEqual([newEmail]);
+    await db.delete(schema.programChoice).where(inArray(schema.programChoice.email, [newEmail]));
+  });
+
   it("picks only contact-consenting attempts submitted about a year ago", async () => {
     const due = await attempt("due", {
       status: "scored",

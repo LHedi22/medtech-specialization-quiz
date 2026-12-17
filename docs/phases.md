@@ -105,8 +105,8 @@ Goal: the 16-minute test is pleasant on a phone, survives bad connections and re
 - [x] Advisor list and shared report view (only reports students shared; the contact consent covers one follow-up email, not advisor contact)
 - [x] Dean overview at /staff/overview: completion, top pick, mean share, expected demand, weekly starts; groups under 5 hidden with secondary suppression. Computed live (small cohorts), not from nightly views
 - [x] Audit log viewer at /staff/audit (admins)
-- [ ] Flows (recommended vs chosen program) once the registrar import exists
-- [ ] Registrar choice CSV import, exports with 1-hour signed links
+- [x] Recommended vs chosen program on the overview, from the registrar import (cells under 5 hidden)
+- [x] Registrar choice CSV import at /staff/import (admins; EN/FR names, comma or semicolon; choices deleted after 2 years) and overview CSV export with 1-hour signed links
 
 ## Phase 6: Hardening and pilot (weeks 8-9)
 

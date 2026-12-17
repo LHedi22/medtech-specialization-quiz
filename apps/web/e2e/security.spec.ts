@@ -49,11 +49,20 @@ test.describe("access by role", () => {
   });
 
   test("staff pages need a staff session", async ({ page }) => {
-    for (const path of ["/en/staff", "/en/staff/overview", "/fr/staff/audit"]) {
+    for (const path of ["/en/staff", "/en/staff/overview", "/en/staff/import", "/fr/staff/audit"]) {
       await page.goto(path);
       await expect(page).toHaveURL(/\/(en|fr)\/staff\/sign-in$/);
     }
   });
+});
+
+test("the overview export needs a valid signed link", async ({ request }) => {
+  expect((await request.get("/api/export/overview?locale=en")).status()).toBe(403);
+  const exp = Date.now() + 30 * 60 * 1000;
+  const forged = await request.get(
+    `/api/export/overview?exp=${exp}&locale=en&sig=${"0".repeat(64)}`,
+  );
+  expect(forged.status()).toBe(403);
 });
 
 test("cron jobs refuse calls without the cron secret", async ({ request }) => {

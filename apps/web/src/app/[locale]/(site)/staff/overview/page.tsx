@@ -1,4 +1,4 @@
-import { getFormatter, getTranslations } from "next-intl/server";
+import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { StaffGate } from "@/components/staff/staff-gate";
 import { Card } from "@/components/ui/card";
@@ -6,14 +6,16 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { ProgramBadge, programBg } from "@/components/ui/program-badge";
 import { Link } from "@/i18n/navigation";
 import { audit } from "@/lib/audit";
-import { cohortSummary } from "@/lib/stats";
+import { cohortFlows, cohortSummary } from "@/lib/stats";
 import { PROGRAMS } from "@/lib/stats-summary";
+import { ExportButton } from "./export-button";
 
 async function Overview({ actorId }: { actorId: string }) {
   const t = await getTranslations("staff.overview");
   const tc = await getTranslations("common");
   const format = await getFormatter();
-  const s = await cohortSummary();
+  const [s, f] = await Promise.all([cohortSummary(), cohortFlows()]);
+  const locale = (await getLocale()) as "en" | "fr";
   await audit(actorId, "stats.view");
   const hidden = t("hidden");
   const show = (n: number | null, suffix = "") => (n === null ? hidden : `${n}${suffix}`);
@@ -109,6 +111,56 @@ async function Overview({ actorId }: { actorId: string }) {
         </div>
       </section>
 
+      <section aria-labelledby="flows" className="flex flex-col gap-4">
+        <h2 id="flows" className="text-xl">
+          {t("flowsTitle")}
+        </h2>
+        <p className="max-w-2xl text-sm leading-relaxed text-muted">
+          {f.matched === null
+            ? t("flowsEmpty")
+            : t("flowsLead", { matched: f.matched, agreement: f.agreement ?? 0 })}
+        </p>
+        {f.matched !== null && (
+          <div className="overflow-x-auto rounded-sm border border-line bg-white">
+            <table className="w-full min-w-[32rem] text-left text-sm">
+              <caption className="sr-only">{t("flowsCaption")}</caption>
+              <thead className="border-b border-line bg-mist text-navy">
+                <tr>
+                  <th scope="col" className="px-4 py-3 font-semibold">
+                    {t("recommended")}
+                  </th>
+                  {PROGRAMS.map((c) => (
+                    <th key={c} scope="col" className="px-4 py-3 font-semibold">
+                      {t("chose", { program: c })}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {PROGRAMS.map((r) => (
+                  <tr key={r} className="border-b border-line last:border-0">
+                    <th scope="row" className="px-4 py-3 font-semibold text-navy">
+                      <span className="flex items-center gap-2">
+                        <ProgramBadge program={r} />
+                        {tc(`programs.${r}`)}
+                      </span>
+                    </th>
+                    {PROGRAMS.map((c) => (
+                      <td
+                        key={c}
+                        className={`px-4 py-3 tabular-nums ${r === c ? "font-bold text-navy" : ""}`}
+                      >
+                        {show(f.cells[r][c])}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
       <section aria-labelledby="weeks" className="flex flex-col gap-4">
         <h2 id="weeks" className="text-xl">
           {t("weeklyTitle")}
@@ -144,6 +196,7 @@ async function Overview({ actorId }: { actorId: string }) {
       </section>
 
       <p className="max-w-2xl text-sm leading-relaxed text-muted">{t("privacy")}</p>
+      <ExportButton locale={locale} />
     </>
   );
 }

@@ -75,11 +75,17 @@ export async function applyRetention(now = new Date()) {
     .where(and(isNotNull(schema.auditLog.at), lt(schema.auditLog.at, auditBefore)))
     .returning();
 
+  const choices = await db
+    .delete(schema.programChoice)
+    .where(lt(schema.programChoice.importedAt, identifiedBefore))
+    .returning();
+
   return {
     abandonedDeleted: abandoned.length,
     expiredDeleted: drop.length,
     deidentified: keep.length,
     auditDeleted: audit.length,
+    choicesDeleted: choices.length,
   };
 }
 
