@@ -1,6 +1,6 @@
 /**
  * Parses the registrar's CSV of final program choices. Pure, so it is unit tested.
- * Accepts comma or semicolon separators (French Excel uses ";"), a header row with an email
+ * Accepts comma, semicolon or tab separators (French Excel uses ";"), a header row with an email
  * column and a program column, and programs written as codes or full names in EN or FR.
  */
 import type { Program } from "@quiz/engine";
@@ -60,13 +60,16 @@ export function parseChoices(text: string): Parsed {
   if (lines.length - 1 > MAX_ROWS) return { ok: false, reason: "tooMany" };
 
   const first = lines[0]!.l;
-  const sep = (first.match(/;/g)?.length ?? 0) > (first.match(/,/g)?.length ?? 0) ? ";" : ",";
+  const count = (c: string) => first.split(c).length - 1;
+  const sep = [";", "\t", ","].reduce((best, c) => (count(c) > count(best) ? c : best), ",");
   const header = splitLine(first, sep).map((h) => h.toLowerCase());
   const emailCol = header.findIndex((h) => /e-?mail|courriel/.test(h));
   const programCol = header.findIndex((h) =>
     /program|fili[eè]re|choice|choix|sp[eé]cialit/.test(h),
   );
-  if (emailCol < 0 || programCol < 0) return { ok: false, reason: "header" };
+  if (emailCol < 0 || programCol < 0 || emailCol === programCol) {
+    return { ok: false, reason: "header" };
+  }
 
   const rows: ChoiceRow[] = [];
   const errors: RowError[] = [];

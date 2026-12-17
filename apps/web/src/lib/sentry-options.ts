@@ -15,17 +15,22 @@ export const sentryIngestOrigin = new URL(SENTRY_DSN).origin;
 const EMAIL = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
 const mask = (s?: string) => s?.replace(EMAIL, "[email]");
 
+/** Drops the query string and secret path segments (the one-year follow-up link's token). */
+export const maskPath = (url?: string) =>
+  url?.split("?")[0]?.replace(/\/followup\/[^/]+/, "/followup/[token]");
+
 export function scrub(event: ErrorEvent): ErrorEvent {
   delete event.user;
   delete event.extra;
   if (event.request) {
-    event.request = { method: event.request.method, url: event.request.url?.split("?")[0] };
+    event.request = { method: event.request.method, url: maskPath(event.request.url) };
   }
+  event.transaction = maskPath(event.transaction);
   event.message = mask(event.message);
   for (const ex of event.exception?.values ?? []) ex.value = mask(ex.value);
   event.breadcrumbs = event.breadcrumbs
     ?.filter((b) => b.category !== "console")
-    .map((b) => ({ ...b, message: mask(b.message), data: undefined }));
+    .map((b) => ({ ...b, message: maskPath(mask(b.message)), data: undefined }));
   return event;
 }
 

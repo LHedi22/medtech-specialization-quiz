@@ -104,6 +104,11 @@ export const attempt = pgTable(
     startedAt: timestamp("started_at", { withTimezone: true }).notNull().defaultNow(),
     submittedAt: timestamp("submitted_at", { withTimezone: true }),
     activeMs: integer("active_ms").notNull().default(0),
+    // Report email delivery: claimed before sending (so two senders never both send), stamped
+    // once the provider accepts it, retried by the daily cron while unstamped.
+    reportEmailedAt: timestamp("report_emailed_at", { withTimezone: true }),
+    reportEmailClaimedAt: timestamp("report_email_claimed_at", { withTimezone: true }),
+    reportEmailTries: integer("report_email_tries").notNull().default(0),
   },
   (t) => [
     index("attempt_user_idx").on(t.userId, t.startedAt),

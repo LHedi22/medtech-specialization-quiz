@@ -12,7 +12,8 @@ export type Rule = { name: string; limit: number; windowSec: number };
 
 export const RULES = {
   // Whole classes start together behind one campus IP, so the IP limit is generous.
-  startPerIp: { name: "start-ip", limit: 300, windowSec: 600 },
+  // A cohort of ~300 plus retries and second devices fits with room; per-email limits stop abuse.
+  startPerIp: { name: "start-ip", limit: 1500, windowSec: 600 },
   startPerEmail: { name: "start-email", limit: 6, windowSec: 3600 },
   save: { name: "save", limit: 120, windowSec: 60 },
   submit: { name: "submit", limit: 10, windowSec: 60 },

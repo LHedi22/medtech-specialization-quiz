@@ -118,7 +118,9 @@ async function Overview({ actorId }: { actorId: string }) {
         <p className="max-w-2xl text-sm leading-relaxed text-muted">
           {f.matched === null
             ? t("flowsEmpty")
-            : t("flowsLead", { matched: f.matched, agreement: f.agreement ?? 0 })}
+            : f.agreement === null
+              ? t("flowsLeadMatched", { matched: f.matched })
+              : t("flowsLead", { matched: f.matched, agreement: f.agreement })}
         </p>
         {f.matched !== null && (
           <div className="overflow-x-auto rounded-sm border border-line bg-white">

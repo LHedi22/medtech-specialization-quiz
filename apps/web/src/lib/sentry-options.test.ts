@@ -30,3 +30,13 @@ it("strips personal data before an event leaves the app", () => {
     { category: "fetch", message: "POST /en/start", data: undefined },
   ]);
 });
+
+it("never sends the follow-up link's secret token", () => {
+  const event = scrub({
+    type: undefined,
+    transaction: "/fr/followup/AbC123secret",
+    request: { method: "GET", url: "https://x.app/fr/followup/AbC123secret?x=1" },
+  } as ErrorEvent);
+  expect(event.request?.url).toBe("https://x.app/fr/followup/[token]");
+  expect(event.transaction).toBe("/fr/followup/[token]");
+});
