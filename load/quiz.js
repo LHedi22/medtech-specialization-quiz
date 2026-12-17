@@ -109,7 +109,7 @@ export function setup() {
   const res = start(startPage.body, `load-setup-${Date.now()}@example.test`);
   if (!res.url.endsWith("/en/test")) fail(`start did not reach /en/test (got ${res.url})`);
   const ids = {};
-  const scripts = res.body.match(/\/_next\/static\/chunks\/[^"]+\.js/g) || [];
+  const scripts = res.body.match(/\/_next\/static\/[^"?]+\.js/g) || [];
   for (const src of [...new Set(scripts)]) {
     const js =
       http.get(`${BASE_URL}${src}`, { headers: BYPASS, tags: { kind: "asset" } }).body || "";
