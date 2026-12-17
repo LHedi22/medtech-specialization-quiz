@@ -18,6 +18,12 @@ describe("StartInput", () => {
     }
   });
 
+  it("treats research and contact as optional opt-ins", () => {
+    expect(StartInput.parse(ok)).toMatchObject({ research: "off", contact: "off" });
+    expect(StartInput.parse({ ...ok, research: "on" }).research).toBe("on");
+    expect(StartInput.safeParse({ ...ok, contact: "yes" }).success).toBe(false);
+  });
+
   it("requires consent", () => {
     const res = StartInput.safeParse({ ...ok, consent: undefined });
     expect(res.success).toBe(false);

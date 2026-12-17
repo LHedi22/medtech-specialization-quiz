@@ -4,12 +4,10 @@ import { CURRENT_INSTRUMENT, instrumentChecksum } from "@quiz/content";
 import { schema } from "@quiz/db";
 import { randomInt } from "node:crypto";
 import { redirect } from "@/i18n/navigation";
+import { CONSENT_TEXT_VERSION } from "@/lib/consent";
 import { getDb } from "@/lib/db";
 import { newToken, setParticipantCookie } from "@/lib/participant";
 import { StartInput, type StartState, startError } from "@/lib/start-input";
-
-/** Version of the consent text shown on the start page. Bump when the wording changes. */
-const CONSENT_TEXT_VERSION = "2026-12-start-v1";
 
 /**
  * Starts an attempt for a student without an account. There is no actor to authorize yet:
@@ -21,12 +19,14 @@ export async function startTest(_prev: StartState, form: FormData): Promise<Star
     consent: form.get("consent") ?? undefined,
     locale: form.get("locale"),
     website: form.get("website") ?? "",
+    research: form.get("research") ?? undefined,
+    contact: form.get("contact") ?? undefined,
   });
   if (!parsed.success) {
     const email = typeof form.get("email") === "string" ? String(form.get("email")) : "";
     return { error: startError(parsed.error), email };
   }
-  const { email, locale } = parsed.data;
+  const { email, locale, research, contact } = parsed.data;
   const { token, tokenHash } = newToken();
 
   const db = getDb();
@@ -46,12 +46,21 @@ export async function startTest(_prev: StartState, form: FormData): Promise<Star
     })
     .returning();
   if (!created) return { error: "generic", email };
-  await db.insert(schema.consent).values({
-    attemptId: created.id,
-    kind: "test",
-    granted: true,
-    textVersion: CONSENT_TEXT_VERSION,
-  });
+  await db.insert(schema.consent).values([
+    { attemptId: created.id, kind: "test", granted: true, textVersion: CONSENT_TEXT_VERSION },
+    {
+      attemptId: created.id,
+      kind: "research",
+      granted: research === "on",
+      textVersion: CONSENT_TEXT_VERSION,
+    },
+    {
+      attemptId: created.id,
+      kind: "contact",
+      granted: contact === "on",
+      textVersion: CONSENT_TEXT_VERSION,
+    },
+  ]);
 
   await setParticipantCookie(created.id, token);
   return redirect({ href: "/test", locale });

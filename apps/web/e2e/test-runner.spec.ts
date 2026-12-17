@@ -67,4 +67,31 @@ test("a full sitting ends with program percentages", async ({ page }) => {
   // The attempt is closed: going back to the test shows the results again.
   await page.goto("/en/test");
   await expect(page).toHaveURL(/\/en\/test\/done$/);
+  // A retake starts a fresh sitting without asking for the email again.
+  await page.getByRole("button", { name: "Take it again" }).click();
+  await expect(page).toHaveURL(/\/en\/test$/);
+  await expect(page.getByText("Question 1 of 3")).toBeVisible();
+});
+
+test("swipe moves between questions on a touch screen", async ({ page }, info) => {
+  test.skip(info.project.name !== "phone", "touch only");
+  await start(page);
+  await answerCurrent(page); // question 1 answered, now on question 2
+  const swipe = (dx: number) =>
+    page.locator("main #question").evaluate((el, dx) => {
+      const box = el.closest("[class*=touch-pan-y]")!;
+      const touch = (x: number) =>
+        new Touch({ identifier: 1, target: box, clientX: x, clientY: 300 });
+      box.dispatchEvent(new TouchEvent("touchstart", { touches: [touch(200)], bubbles: true }));
+      box.dispatchEvent(
+        new TouchEvent("touchend", { changedTouches: [touch(200 + dx)], bubbles: true }),
+      );
+    }, dx);
+  await expect(page.getByText("Question 2 of 3")).toBeVisible();
+  await swipe(120); // right: back
+  await expect(page.getByText("Question 1 of 3")).toBeVisible();
+  await swipe(-120); // left: next, since question 1 is answered
+  await expect(page.getByText("Question 2 of 3")).toBeVisible();
+  await swipe(-120); // question 2 is not answered: stays
+  await expect(page.getByText("Question 2 of 3")).toBeVisible();
 });

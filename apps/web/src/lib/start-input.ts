@@ -9,6 +9,9 @@ export const StartInput = z.object({
     .max(254)
     .pipe(z.email({ pattern: z.regexes.html5Email })),
   consent: z.literal("on"),
+  // Optional: anonymous research use, and being contacted once in a year for the follow-up.
+  research: z.enum(["on", "off"]).default("off"),
+  contact: z.enum(["on", "off"]).default("off"),
   locale: z.enum(["en", "fr"]),
   // Honeypot: hidden from people, filled in by simple bots.
   website: z.string().max(0).optional().or(z.literal("")),

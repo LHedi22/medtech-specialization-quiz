@@ -107,7 +107,15 @@
     "lead": "Ni compte ni mot de passe. Saisissez l'adresse e-mail à laquelle vous voulez recevoir votre rapport.",
     "emailLabel": "Votre adresse e-mail",
     "emailHint": "Universitaire ou personnelle, une adresse que vous consultez.",
-    "consent": "J'accepte que mes réponses servent à construire mon rapport, et que des réponses anonymes aident à améliorer le questionnaire. Personne d'autre ne voit mes résultats sans mon accord.",
+    "consent": "J'accepte que mes réponses servent à construire mon rapport. Personne d'autre ne voit mes résultats sans mon accord.",
+    "research": {
+      "label": "Aider à améliorer le questionnaire",
+      "description": "Facultatif. Vos réponses, sans votre e-mail, aident à vérifier et améliorer les questions."
+    },
+    "contact": {
+      "label": "Me demander comment ça s'est passé, dans un an",
+      "description": "Facultatif. Un seul e-mail l'an prochain sur la filière choisie. Rien d'autre."
+    },
     "submit": "Commencer le questionnaire",
     "facts": {
       "time": "Environ 16 minutes, sans maths ni physique.",
@@ -146,7 +154,9 @@
     "body": "Votre rapport complet sera aussi envoyé à {email}.",
     "previewTitle": "Votre affinité avec chaque filière",
     "closeCall": "Vos deux premières filières sont très proches. Les deux méritent d’être explorées.",
-    "previewNote": "Première version du calcul. Votre rapport complet, avec votre profil de personnalité et des métiers à explorer, arrive bientôt."
+    "previewNote": "Première version du calcul. Votre rapport complet, avec votre profil de personnalité et des métiers à explorer, arrive bientôt.",
+    "retake": "Repasser le questionnaire",
+    "retakeNote": "Les réponses évoluent avec le temps. Un nouveau passage repart de zéro et garde celui-ci."
   },
   "staff": {
     "eyebrow": "Espace personnel",

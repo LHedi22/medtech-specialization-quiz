@@ -11,6 +11,7 @@ import { useRouter } from "@/i18n/navigation";
 import { submitTest } from "./actions";
 import { isComplete, Question, singleOptions, type Value } from "./question";
 import { useAnswerQueue } from "./use-answer-queue";
+import { useSwipe } from "./use-swipe";
 
 const ADVANCE_MS = 180;
 
@@ -129,6 +130,14 @@ export function Runner({
     [item, index, go, queue],
   );
 
+  // Swipe left for the next question (once answered), right to go back.
+  const swipe = useSwipe(
+    () => {
+      if (item && isComplete(item, answers[item.id])) go(index + 1);
+    },
+    () => go(index - 1),
+  );
+
   // Keyboard: 1-9 pick, arrows move, Enter continues.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -236,7 +245,7 @@ export function Runner({
   return (
     <div className="flex flex-col gap-8">
       {header}
-      <div key={item.id} className="flex animate-rise flex-col gap-6">
+      <div key={item.id} className="flex animate-rise touch-pan-y flex-col gap-6" {...swipe}>
         <div className="flex flex-col gap-3">
           <Eyebrow>
             {t("partLabel", { n: partIndex + 1, total: parts.length, title: part?.title ?? "" })}
