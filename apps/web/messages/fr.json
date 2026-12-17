@@ -148,15 +148,26 @@
       "generic": "Une erreur est survenue. Veuillez réessayer."
     }
   },
-  "done": {
-    "eyebrow": "Vos résultats",
-    "title": "Merci, vos réponses sont enregistrées",
-    "body": "Votre rapport complet sera aussi envoyé à {email}.",
-    "previewTitle": "Votre affinité avec chaque filière",
-    "closeCall": "Vos deux premières filières sont très proches. Les deux méritent d’être explorées.",
-    "previewNote": "Première version du calcul. Votre rapport complet, avec votre profil de personnalité et des métiers à explorer, arrive bientôt.",
+  "report": {
+    "eyebrow": "Votre rapport",
+    "title": "Votre parcours d’ingénieur",
+    "legend": "Chaque affirmation est marquée :",
+    "legendResearch": "vient d’une échelle ou d’une étude validée,",
+    "legendAdvice": "est une suggestion de l’équipe.",
+    "sections": {
+      "fit": "Votre affinité en un coup d’œil",
+      "interests": "Votre profil d’intérêts",
+      "personality": "Votre personnalité",
+      "values": "Ce qui compte pour vous",
+      "why": "Pourquoi ces scores",
+      "evidence": "Votre expérience pratique",
+      "paths": "Vos trois parcours",
+      "vision": "Élargir votre horizon"
+    },
+    "sentTo": "Une copie de ce rapport sera envoyée à {email}.",
     "retake": "Repasser le questionnaire",
-    "retakeNote": "Les réponses évoluent avec le temps. Un nouveau passage repart de zéro et garde celui-ci."
+    "retakeNote": "Vos réponses évoluent à mesure que vous en apprenez plus. Une nouvelle session repart de zéro et conserve celle-ci.",
+    "versions": "Questionnaire {instrument} · modèle {model} · textes du rapport {bank}"
   },
   "staff": {
     "eyebrow": "Espace personnel",

@@ -1,0 +1,655 @@
+{
+  "version": "0.1.0-draft",
+  "status": "draft",
+  "notes": "Draft report text. Every sentence must be reviewed by a psychologist before the pilot. Markers: research = from a validated scale or study, advice = a suggestion from the team.",
+  "fit": {
+    "thresholds": {
+      "strong": 45,
+      "good": 25
+    },
+    "labels": {
+      "strong": {
+        "en": "Strong fit",
+        "fr": "Très bonne affinité"
+      },
+      "good": {
+        "en": "Good fit",
+        "fr": "Bonne affinité"
+      },
+      "possible": {
+        "en": "Possible fit",
+        "fr": "Affinité possible"
+      }
+    },
+    "share": {
+      "en": "{share}% of your fit points to {program}.",
+      "fr": "{share} % de votre affinité va vers {program}."
+    },
+    "lead": {
+      "clear": {
+        "en": "{top} is your clearest match.",
+        "fr": "{top} est votre affinité la plus nette."
+      },
+      "second": {
+        "en": "{second} is a real second option.",
+        "fr": "{second} est une vraie deuxième option."
+      },
+      "closeCall": {
+        "en": "{top} and {second} are very close for you. Both are worth exploring before you decide.",
+        "fr": "{top} et {second} sont très proches pour vous. Les deux méritent d’être explorées avant de décider.",
+        "marker": "advice"
+      },
+      "flat": {
+        "en": "Your answers fit the three programs in a similar way. That is a valid result: it means the choice depends on things this test does not measure, so a conversation with an advisor is the best next step.",
+        "fr": "Vos réponses correspondent aux trois filières de façon semblable. C’est un résultat valable : le choix dépend de choses que ce test ne mesure pas, et un échange avec un conseiller est la meilleure prochaine étape.",
+        "marker": "advice"
+      },
+      "lowInterest": {
+        "en": "Your answers show limited interest in all three paths. The shares below compare the programs with each other, not with other fields, so talk to an advisor about what draws you.",
+        "fr": "Vos réponses montrent un intérêt limité pour les trois parcours. Les pourcentages ci-dessous comparent les filières entre elles, pas avec d’autres domaines : parlez à un conseiller de ce qui vous attire.",
+        "marker": "advice"
+      }
+    },
+    "interest": {
+      "label": {
+        "en": "Overall engineering interest",
+        "fr": "Intérêt global pour l’ingénierie"
+      },
+      "low": {
+        "en": "Low",
+        "fr": "Faible"
+      },
+      "medium": {
+        "en": "Medium",
+        "fr": "Moyen"
+      },
+      "high": {
+        "en": "High",
+        "fr": "Élevé"
+      }
+    },
+    "notChance": {
+      "en": "These shares describe how your interests match each program. They are not a chance of success.",
+      "fr": "Ces pourcentages décrivent l’accord entre vos intérêts et chaque filière. Ce n’est pas une probabilité de réussite."
+    }
+  },
+  "riasec": {
+    "intro": {
+      "en": "Your interest profile is {code}. It uses Holland’s six interest types, the most studied model of career interests.",
+      "fr": "Votre profil d’intérêts est {code}. Il utilise les six types d’intérêts de Holland, le modèle le plus étudié en orientation.",
+      "marker": "research"
+    },
+    "types": {
+      "R": {
+        "name": {
+          "en": "Realistic",
+          "fr": "Réaliste"
+        },
+        "text": {
+          "en": "You enjoy hands-on work with tools, machines and physical systems.",
+          "fr": "Vous aimez le travail concret avec des outils, des machines et des systèmes physiques.",
+          "marker": "research"
+        }
+      },
+      "I": {
+        "name": {
+          "en": "Investigative",
+          "fr": "Investigateur"
+        },
+        "text": {
+          "en": "You enjoy figuring out how things work and solving problems with ideas.",
+          "fr": "Vous aimez comprendre comment les choses fonctionnent et résoudre des problèmes par la réflexion.",
+          "marker": "research"
+        }
+      },
+      "A": {
+        "name": {
+          "en": "Artistic",
+          "fr": "Artistique"
+        },
+        "text": {
+          "en": "You enjoy creating, designing and expressing ideas in original ways.",
+          "fr": "Vous aimez créer, concevoir et exprimer des idées de façon originale.",
+          "marker": "research"
+        }
+      },
+      "S": {
+        "name": {
+          "en": "Social",
+          "fr": "Social"
+        },
+        "text": {
+          "en": "You enjoy helping, teaching and working closely with people.",
+          "fr": "Vous aimez aider, enseigner et travailler au contact des autres.",
+          "marker": "research"
+        }
+      },
+      "E": {
+        "name": {
+          "en": "Enterprising",
+          "fr": "Entreprenant"
+        },
+        "text": {
+          "en": "You enjoy leading, persuading and turning ideas into projects.",
+          "fr": "Vous aimez diriger, convaincre et transformer des idées en projets.",
+          "marker": "research"
+        }
+      },
+      "C": {
+        "name": {
+          "en": "Conventional",
+          "fr": "Conventionnel"
+        },
+        "text": {
+          "en": "You enjoy order, accuracy and getting the details right.",
+          "fr": "Vous aimez l’ordre, la précision et les détails bien faits.",
+          "marker": "research"
+        }
+      }
+    },
+    "strongest": {
+      "en": "Strongest",
+      "fr": "Le plus fort"
+    },
+    "levels": {
+      "low": {
+        "en": "Lower",
+        "fr": "Plus bas"
+      },
+      "mid": {
+        "en": "Moderate",
+        "fr": "Modéré"
+      },
+      "high": {
+        "en": "Higher",
+        "fr": "Plus élevé"
+      }
+    }
+  },
+  "personality": {
+    "intro": {
+      "en": "How you tend to work and study, from the IPIP Big Five scale. Personality describes your style, not which program to pick.",
+      "fr": "Votre façon de travailler et d’étudier, d’après l’échelle Big Five de l’IPIP. La personnalité décrit votre style, pas la filière à choisir.",
+      "marker": "research"
+    },
+    "levels": {
+      "low": {
+        "en": "Lower",
+        "fr": "Plus bas"
+      },
+      "mid": {
+        "en": "Middle",
+        "fr": "Moyen"
+      },
+      "high": {
+        "en": "Higher",
+        "fr": "Plus élevé"
+      }
+    },
+    "provisional": {
+      "en": "Levels are provisional until local norms are available.",
+      "fr": "Les niveaux sont provisoires en attendant des normes locales."
+    },
+    "traits": {
+      "O": {
+        "name": {
+          "en": "Intellect and openness",
+          "fr": "Ouverture d’esprit"
+        },
+        "low": [
+          {
+            "en": "You prefer proven methods and concrete topics.",
+            "fr": "Vous préférez les méthodes éprouvées et les sujets concrets.",
+            "marker": "research"
+          },
+          {
+            "en": "Fields with clear standards, such as power systems or embedded hardware, can suit that style.",
+            "fr": "Les domaines aux normes claires, comme les réseaux électriques ou l’électronique embarquée, peuvent convenir à ce style.",
+            "marker": "advice"
+          }
+        ],
+        "mid": [
+          {
+            "en": "You balance curiosity with practical sense.",
+            "fr": "Vous équilibrez curiosité et sens pratique.",
+            "marker": "research"
+          },
+          {
+            "en": "Try one new tool or topic each semester to keep learning fresh.",
+            "fr": "Essayez un nouvel outil ou sujet chaque semestre pour garder l’envie d’apprendre.",
+            "marker": "advice"
+          }
+        ],
+        "high": [
+          {
+            "en": "You are curious and enjoy new ideas.",
+            "fr": "Vous êtes curieux et aimez les idées nouvelles.",
+            "marker": "research"
+          },
+          {
+            "en": "Fast-changing fields like AI or renewable technologies may keep you engaged.",
+            "fr": "Des domaines en évolution rapide comme l’IA ou les énergies renouvelables peuvent vous motiver.",
+            "marker": "advice"
+          }
+        ]
+      },
+      "C": {
+        "name": {
+          "en": "Conscientiousness",
+          "fr": "Conscience professionnelle"
+        },
+        "low": [
+          {
+            "en": "You prefer flexibility to detailed plans.",
+            "fr": "Vous préférez la souplesse aux plans détaillés.",
+            "marker": "research"
+          },
+          {
+            "en": "Use a simple weekly plan for long projects; small habits make a big difference in engineering studies.",
+            "fr": "Utilisez un plan hebdomadaire simple pour les longs projets : de petites habitudes font une grande différence en école d’ingénieurs.",
+            "marker": "advice"
+          }
+        ],
+        "mid": [
+          {
+            "en": "You are organised when it matters.",
+            "fr": "Vous êtes organisé quand c’est important.",
+            "marker": "research"
+          },
+          {
+            "en": "Plan the big project deadlines early in each semester.",
+            "fr": "Planifiez tôt les grandes échéances de projet de chaque semestre.",
+            "marker": "advice"
+          }
+        ],
+        "high": [
+          {
+            "en": "You are organised and reliable.",
+            "fr": "Vous êtes organisé et fiable.",
+            "marker": "research"
+          },
+          {
+            "en": "Across many studies, this trait predicts academic results about as well as intelligence does (Poropat 2009).",
+            "fr": "Dans de nombreuses études, ce trait prédit les résultats scolaires à peu près aussi bien que l’intelligence (Poropat 2009).",
+            "marker": "research"
+          }
+        ]
+      },
+      "E": {
+        "name": {
+          "en": "Extraversion",
+          "fr": "Extraversion"
+        },
+        "low": [
+          {
+            "en": "You recharge alone or in small groups.",
+            "fr": "Vous rechargez vos batteries seul ou en petit groupe.",
+            "marker": "research"
+          },
+          {
+            "en": "Practise presenting early: the junior, senior and capstone projects all include presentations.",
+            "fr": "Entraînez-vous tôt à présenter : les projets de troisième, quatrième et fin d’études comportent tous des présentations.",
+            "marker": "advice"
+          }
+        ],
+        "mid": [
+          {
+            "en": "You are comfortable both in teams and working alone.",
+            "fr": "Vous êtes à l’aise en équipe comme en autonomie.",
+            "marker": "research"
+          },
+          {
+            "en": "Take a visible role in at least one team project.",
+            "fr": "Prenez un rôle visible dans au moins un projet d’équipe.",
+            "marker": "advice"
+          }
+        ],
+        "high": [
+          {
+            "en": "You get energy from people and enjoy being in the middle of things.",
+            "fr": "Vous puisez votre énergie dans les autres et aimez être au cœur de l’action.",
+            "marker": "research"
+          },
+          {
+            "en": "Client-facing, team-lead and startup roles can use that energy.",
+            "fr": "Les rôles au contact des clients, de chef d’équipe ou en startup peuvent valoriser cette énergie.",
+            "marker": "advice"
+          }
+        ]
+      },
+      "A": {
+        "name": {
+          "en": "Agreeableness",
+          "fr": "Agréabilité"
+        },
+        "low": [
+          {
+            "en": "You say what you think and are comfortable with debate.",
+            "fr": "Vous dites ce que vous pensez et êtes à l’aise dans le débat.",
+            "marker": "research"
+          },
+          {
+            "en": "In team projects, pair directness with listening.",
+            "fr": "Dans les projets d’équipe, associez franchise et écoute.",
+            "marker": "advice"
+          }
+        ],
+        "mid": [
+          {
+            "en": "You cooperate easily and can push back when needed.",
+            "fr": "Vous coopérez facilement et savez vous affirmer si nécessaire.",
+            "marker": "research"
+          }
+        ],
+        "high": [
+          {
+            "en": "You are warm, helpful and easy to work with.",
+            "fr": "Vous êtes chaleureux, serviable et facile à vivre en équipe.",
+            "marker": "research"
+          },
+          {
+            "en": "Make sure your own ideas get heard in group work too.",
+            "fr": "Veillez aussi à faire entendre vos propres idées en groupe.",
+            "marker": "advice"
+          }
+        ]
+      },
+      "S": {
+        "name": {
+          "en": "How you handle stress",
+          "fr": "Votre façon de gérer le stress"
+        },
+        "low": [
+          {
+            "en": "Pressure can feel heavy for you at times.",
+            "fr": "La pression peut parfois vous peser.",
+            "marker": "research"
+          },
+          {
+            "en": "Break big deadlines into small steps, and remember that student support services are there for you.",
+            "fr": "Découpez les grandes échéances en petites étapes, et n’oubliez pas que le service d’accompagnement des étudiants est là pour vous.",
+            "marker": "advice"
+          }
+        ],
+        "mid": [
+          {
+            "en": "You handle normal pressure well.",
+            "fr": "Vous gérez bien la pression habituelle.",
+            "marker": "research"
+          },
+          {
+            "en": "Break big deadlines into small steps.",
+            "fr": "Découpez les grandes échéances en petites étapes.",
+            "marker": "advice"
+          }
+        ],
+        "high": [
+          {
+            "en": "You tend to stay calm under pressure.",
+            "fr": "Vous restez généralement calme sous pression.",
+            "marker": "research"
+          },
+          {
+            "en": "That steadiness helps in exams, demos and on-call work.",
+            "fr": "Ce calme aide pendant les examens, les démonstrations et les astreintes.",
+            "marker": "advice"
+          }
+        ]
+      }
+    }
+  },
+  "values": {
+    "intro": {
+      "en": "What matters most to you in a future job.",
+      "fr": "Ce qui compte le plus pour vous dans un futur métier."
+    },
+    "programLink": {
+      "SE": {
+        "en": "Software careers offer the most remote and international options.",
+        "fr": "Les métiers du logiciel offrent le plus d’options à distance et à l’international.",
+        "marker": "advice"
+      },
+      "CSE": {
+        "en": "Computer Systems careers put your work into devices you can see and touch.",
+        "fr": "Les métiers des systèmes informatiques donnent vie à votre travail dans des appareils concrets.",
+        "marker": "advice"
+      },
+      "RE": {
+        "en": "Renewable Energy careers work directly on the energy transition.",
+        "fr": "Les métiers des énergies renouvelables agissent directement sur la transition énergétique.",
+        "marker": "advice"
+      }
+    },
+    "neutral": {
+      "en": "All three programs can lead there; the role and employer matter more than the program.",
+      "fr": "Les trois filières peuvent y mener : le poste et l’employeur comptent plus que la filière.",
+      "marker": "advice"
+    }
+  },
+  "why": {
+    "intro": {
+      "en": "The parts of your answers that pulled most toward each program.",
+      "fr": "Les éléments de vos réponses qui ont le plus orienté vers chaque filière."
+    },
+    "features": {
+      "R": {
+        "en": "hands-on, practical activities",
+        "fr": "les activités concrètes et pratiques"
+      },
+      "I": {
+        "en": "investigating how things work",
+        "fr": "comprendre comment les choses fonctionnent"
+      },
+      "A": {
+        "en": "creative and design activities",
+        "fr": "les activités créatives et de conception"
+      },
+      "S": {
+        "en": "helping and working with people",
+        "fr": "aider et travailler avec les autres"
+      },
+      "E": {
+        "en": "leading and starting projects",
+        "fr": "diriger et lancer des projets"
+      },
+      "C": {
+        "en": "organising and precise work",
+        "fr": "le travail organisé et précis"
+      },
+      "area_SE": {
+        "en": "software activities",
+        "fr": "les activités liées au logiciel"
+      },
+      "area_CSE": {
+        "en": "electronics and device activities",
+        "fr": "les activités liées à l’électronique et aux appareils"
+      },
+      "area_RE": {
+        "en": "energy and environment activities",
+        "fr": "les activités liées à l’énergie et à l’environnement"
+      },
+      "scen_SE": {
+        "en": "your software choices in the work scenarios",
+        "fr": "vos choix « logiciel » dans les situations de travail"
+      },
+      "scen_CSE": {
+        "en": "your hardware choices in the work scenarios",
+        "fr": "vos choix « matériel » dans les situations de travail"
+      },
+      "scen_RE": {
+        "en": "your energy choices in the work scenarios",
+        "fr": "vos choix « énergie » dans les situations de travail"
+      },
+      "val_SE": {
+        "en": "what you value in a job",
+        "fr": "ce que vous recherchez dans un métier"
+      },
+      "val_CSE": {
+        "en": "what you value in a job",
+        "fr": "ce que vous recherchez dans un métier"
+      },
+      "val_RE": {
+        "en": "what you value in a job",
+        "fr": "ce que vous recherchez dans un métier"
+      }
+    },
+    "none": {
+      "en": "No single part of your answers stood out for this program.",
+      "fr": "Aucun élément de vos réponses ne ressort particulièrement pour cette filière."
+    }
+  },
+  "evidence": {
+    "intro": {
+      "en": "What your experience so far says. It is not scored, but it is a useful check.",
+      "fr": "Ce que dit votre expérience jusqu’ici. Elle n’est pas notée, mais c’est une vérification utile."
+    },
+    "agrees": {
+      "en": "Your hands-on experience already points to {program}.",
+      "fr": "Votre expérience pratique va déjà dans le sens de {program}.",
+      "marker": "advice"
+    },
+    "differs": {
+      "en": "Your experience so far leans toward {experience}, while your interests lean toward {top}. Both are worth weighing.",
+      "fr": "Votre expérience penche vers {experience}, tandis que vos intérêts penchent vers {top}. Les deux méritent d’être pris en compte.",
+      "marker": "advice"
+    },
+    "untried": {
+      "SE": {
+        "en": "You haven’t built software outside class yet. If Software tempts you, try a small web or app project before deciding.",
+        "fr": "Vous n’avez pas encore créé de logiciel en dehors des cours. Si le logiciel vous tente, essayez un petit projet web ou mobile avant de décider.",
+        "marker": "advice"
+      },
+      "CSE": {
+        "en": "You haven’t tried hardware yet. If Computer Systems tempts you, try a small Arduino project before deciding.",
+        "fr": "Vous n’avez pas encore essayé le matériel. Si les systèmes informatiques vous tentent, essayez un petit projet Arduino avant de décider.",
+        "marker": "advice"
+      },
+      "RE": {
+        "en": "You haven’t worked on an energy project yet. If Renewable Energy tempts you, look at a small solar or energy-saving project before deciding.",
+        "fr": "Vous n’avez pas encore travaillé sur un projet énergie. Si les énergies renouvelables vous tentent, regardez un petit projet solaire ou d’économie d’énergie avant de décider.",
+        "marker": "advice"
+      }
+    },
+    "nothing": {
+      "en": "You haven’t had much hands-on experience yet, which is normal at this stage. Small projects in each area will tell you a lot.",
+      "fr": "Vous avez encore peu d’expérience pratique, ce qui est normal à ce stade. De petits projets dans chaque domaine vous apprendront beaucoup.",
+      "marker": "advice"
+    }
+  },
+  "paths": {
+    "intro": {
+      "en": "Each program, with an area to explore in 4th year and roles that match your interests.",
+      "fr": "Chaque filière, avec un domaine à explorer en 4e année et des métiers qui correspondent à vos intérêts."
+    },
+    "about": {
+      "SE": {
+        "en": "Design and build software people rely on: apps, platforms, data and intelligent systems.",
+        "fr": "Concevoir et construire des logiciels fiables : applications, plateformes, données et systèmes intelligents."
+      },
+      "CSE": {
+        "en": "Connect software and hardware: embedded systems, networks, robots and the cloud.",
+        "fr": "Relier logiciel et matériel : systèmes embarqués, réseaux, robots et cloud."
+      },
+      "RE": {
+        "en": "Design the energy systems of the future: solar, wind, storage and smart grids.",
+        "fr": "Concevoir les systèmes énergétiques de demain : solaire, éolien, stockage et réseaux intelligents."
+      }
+    },
+    "minors": {
+      "AI": {
+        "en": "Artificial Intelligence",
+        "fr": "Intelligence artificielle"
+      },
+      "Cyber": {
+        "en": "Cybersecurity",
+        "fr": "Cybersécurité"
+      },
+      "Robotics": {
+        "en": "Robotics",
+        "fr": "Robotique"
+      },
+      "Cloud": {
+        "en": "Cloud",
+        "fr": "Cloud"
+      }
+    },
+    "areaLabel": {
+      "en": "Area to explore",
+      "fr": "Domaine à explorer"
+    },
+    "areasNote": {
+      "en": "4th-year minors are new; until their course lists are published they are shown as areas to explore.",
+      "fr": "Les mineures de 4e année sont nouvelles : en attendant leurs programmes officiels, elles sont présentées comme domaines à explorer."
+    },
+    "cloudSoftware": {
+      "en": "Cloud careers are also reachable from Software, which covers cloud, distributed systems and DevOps.",
+      "fr": "Les métiers du cloud sont aussi accessibles par le génie logiciel, qui couvre le cloud, les systèmes distribués et le DevOps.",
+      "marker": "advice"
+    },
+    "rolesLabel": {
+      "en": "Roles that match your interests",
+      "fr": "Métiers qui correspondent à vos intérêts"
+    },
+    "rolesSource": {
+      "en": "Matched to your interest profile using O*NET occupation profiles.",
+      "fr": "Associés à votre profil d’intérêts à l’aide des profils de métiers O*NET.",
+      "marker": "research"
+    }
+  },
+  "vision": {
+    "intro": {
+      "en": "Careers that mix fields or go beyond them.",
+      "fr": "Des métiers qui mélangent les domaines ou vont au-delà."
+    },
+    "startup": {
+      "en": "All three programs include Startup Engineering, so founding a company is open to every path.",
+      "fr": "Les trois filières incluent le Startup Engineering : créer une entreprise est possible quel que soit le parcours.",
+      "marker": "advice"
+    }
+  },
+  "nextSteps": {
+    "intro": {
+      "en": "Next steps",
+      "fr": "Prochaines étapes"
+    },
+    "advisor": {
+      "en": "Book a 15-minute chat with a {program} advisor.",
+      "fr": "Prenez un rendez-vous de 15 minutes avec un conseiller {program}.",
+      "marker": "advice"
+    },
+    "advisorGeneral": {
+      "en": "Book a conversation with an advisor to talk through your result.",
+      "fr": "Prenez rendez-vous avec un conseiller pour parler de votre résultat.",
+      "marker": "advice"
+    },
+    "student": {
+      "en": "Talk to a current {program} student about a normal week.",
+      "fr": "Discutez avec un étudiant actuel en {program} d’une semaine typique.",
+      "marker": "advice"
+    },
+    "infoSession": {
+      "en": "Attend the specialization information session.",
+      "fr": "Assistez à la séance d’information sur les spécialisations.",
+      "marker": "advice"
+    },
+    "tryProject": {
+      "en": "Try a small project in {program} this month.",
+      "fr": "Essayez un petit projet en {program} ce mois-ci.",
+      "marker": "advice"
+    }
+  },
+  "disclaimer": {
+    "en": "This report is advice based on your answers and career-psychology research. It doesn’t measure ability, and the choice is yours.",
+    "fr": "Ce rapport est un conseil fondé sur vos réponses et sur la recherche en psychologie de l’orientation. Il ne mesure pas vos capacités, et le choix vous appartient."
+  },
+  "markers": {
+    "research": {
+      "en": "research",
+      "fr": "recherche"
+    },
+    "advice": {
+      "en": "advice",
+      "fr": "conseil"
+    }
+  }
+}

@@ -61,7 +61,7 @@ export async function retake(form: FormData): Promise<void> {
       isFirst: false,
     })
     .returning();
-  if (!created) return redirect({ href: "/test/done", locale });
+  if (!created) return redirect({ href: "/report", locale });
   await db.insert(schema.consent).values(latest.map((c) => ({ ...c, attemptId: created.id })));
   await setParticipantCookie(created.id, token);
   return redirect({ href: "/test", locale });

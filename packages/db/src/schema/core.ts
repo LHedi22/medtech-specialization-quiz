@@ -141,3 +141,18 @@ export const auditLog = pgTable(
   },
   (t) => [index("audit_log_at_idx").on(t.at)],
 );
+
+/**
+ * The scored result of a submitted attempt: written once at submit, never updated.
+ * `snapshot` is the report data (keys and numbers, no text), validated by @quiz/report.
+ */
+export const result = pgTable("result", {
+  attemptId: uuid("attempt_id")
+    .primaryKey()
+    .references(() => attempt.id, { onDelete: "cascade" }),
+  modelVersion: text("model_version").notNull(),
+  shares: jsonb("shares").notNull(),
+  snapshot: jsonb("snapshot").notNull(),
+  flags: jsonb("flags").notNull().default([]),
+  createdAt,
+});

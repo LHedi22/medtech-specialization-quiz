@@ -179,7 +179,7 @@ export function Runner({
       const res = await submitTest({ activeMs: Math.round(getActiveMs()) });
       if (res.ok || res.error === "closed") {
         queue.clear();
-        router.replace("/test/done");
+        router.replace("/report");
         return;
       }
       if (res.error === "incomplete" && res.missing?.length) {
