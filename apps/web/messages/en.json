@@ -199,7 +199,19 @@
     "greeting": "Hello, {name}",
     "lead": "The advisor and administrator dashboard opens in a later update.",
     "status": "Dashboard",
-    "comingSoon": "Opening soon"
+    "comingSoon": "Opening soon",
+    "advisor": {
+      "title": "Reports shared with you",
+      "lead": "Students who shared their report with you appear here. You only see what each student chose to share.",
+      "empty": "No student has shared a report with you yet.",
+      "sharedOn": "Shared {date}"
+    },
+    "shared": {
+      "banner": "Shared by {email} on {date}",
+      "personalityHidden": "The student shared scores only, so the personality section is hidden.",
+      "back": "Back to my list",
+      "missing": "This report is not shared with you, or sharing has stopped."
+    }
   },
   "notFound": {
     "title": "This page does not exist",
