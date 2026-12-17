@@ -15,6 +15,11 @@
       "RE": "Génie des énergies renouvelables"
     }
   },
+  "pilot": {
+    "label": "À propos de ce pilote",
+    "tag": "Pilote",
+    "text": "Ce questionnaire est en phase de test avec votre promotion. Voyez vos résultats comme un point de départ pour en discuter, pas comme une réponse définitive."
+  },
   "landing": {
     "eyebrow": "Cycle préparatoire · Guide de spécialisation",
     "title": "Quel ingénieur êtes-vous en train de devenir ?",

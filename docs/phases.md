@@ -109,9 +109,11 @@ Goal: the 16-minute test is pleasant on a phone, survives bad connections and re
 ## Phase 6: Hardening and pilot (weeks 8-9)
 
 - [x] CSP (without nonces: they would drop the static shells cacheComponents relies on), security headers, rate limits (Upstash when connected, in-memory otherwise), role x route tests
-- [ ] k6 load test (150 students for 20 minutes), accessibility pass, Sentry EU and alerts
+- [x] k6 load test (150 students for 20 minutes, `load/README.md`) and accessibility pass (axe on every public screen, focus rings, 48px targets, 200% text, branded 404)
+- [ ] Sentry EU and alerts (needs a DSN)
 - [x] Retention and follow-up cron jobs (daily Vercel Cron; the follow-up sends only once Resend and APP_URL are set)
-- [ ] Think-aloud with 5 students, fixes, pilot banner on
+- [x] Pilot banner on (EN/FR; `PILOT_BANNER=off` hides it after a redeploy)
+- [ ] Think-aloud with 5 students, fixes
 
 **Needs from Hedi / the university:** INPDP declaration and transfer authorization (or the Docker
 fallback on a Tunisian host); psychologist sign-off.

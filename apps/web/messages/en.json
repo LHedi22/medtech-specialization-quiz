@@ -15,6 +15,11 @@
       "RE": "Renewable Energy Engineering"
     }
   },
+  "pilot": {
+    "label": "About this pilot",
+    "tag": "Pilot",
+    "text": "This questionnaire is being tested with your cohort. Treat your results as a starting point for a conversation, not a final answer."
+  },
   "landing": {
     "eyebrow": "Pre-engineering · Specialization guide",
     "title": "Which kind of engineer are you becoming?",

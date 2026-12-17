@@ -43,7 +43,7 @@ export async function ShareAndFeedback({
                 name="advisorId"
                 required
                 defaultValue=""
-                className="min-h-12 rounded-xs border border-line bg-white px-4 text-base text-ink outline-none focus:border-teal"
+                className="min-h-12 rounded-xs border border-line bg-white px-4 text-base text-ink focus:border-teal"
               >
                 <option value="" disabled>
                   {t("share.pick")}

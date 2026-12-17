@@ -19,7 +19,7 @@ export function LocaleSwitch() {
           hrefLang={locale}
           aria-current={locale === active ? "true" : undefined}
           className={cn(
-            "flex h-10 min-w-11 items-center justify-center rounded-xs px-2 text-xs font-bold tracking-widest uppercase transition-colors",
+            "flex h-12 min-w-12 items-center justify-center rounded-xs px-2 text-xs font-bold tracking-widest uppercase transition-colors",
             locale === active ? "bg-navy text-white" : "text-navy hover:bg-mist",
           )}
         >
