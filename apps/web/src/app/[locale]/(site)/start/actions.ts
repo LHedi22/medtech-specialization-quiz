@@ -2,11 +2,12 @@
 
 import { CURRENT_INSTRUMENT, instrumentChecksum } from "@quiz/content";
 import { schema } from "@quiz/db";
+import { eq } from "drizzle-orm";
 import { randomInt } from "node:crypto";
 import { redirect } from "@/i18n/navigation";
 import { CONSENT_TEXT_VERSION } from "@/lib/consent";
 import { getDb } from "@/lib/db";
-import { newToken, setParticipantCookie } from "@/lib/participant";
+import { getParticipant, newToken, setParticipantCookie } from "@/lib/participant";
 import { allow, clientIp, RULES } from "@/lib/rate-limit";
 import { StartInput, type StartState, startError } from "@/lib/start-input";
 
@@ -28,16 +29,24 @@ export async function startTest(_prev: StartState, form: FormData): Promise<Star
     return { error: startError(parsed.error), email };
   }
   const { email, locale, research, contact } = parsed.data;
-  if (
-    !(await allow(RULES.startPerIp, await clientIp())) ||
-    !(await allow(RULES.startPerEmail, email.toLowerCase()))
-  ) {
-    return { error: "busy", email };
+  // Coming back on the same device (back button, landing page) continues the open attempt
+  // instead of starting an empty one and orphaning the answers already saved.
+  const current = await getParticipant();
+  if (current?.status === "in_progress" && current.email === email) {
+    return redirect({ href: "/test", locale });
   }
+  if (!(await allow(RULES.startPerIp, await clientIp()))) return { error: "busy", email };
+  if (!(await allow(RULES.startPerEmail, email))) return { error: "emailBusy", email };
   const { token, tokenHash } = newToken();
 
   const db = getDb();
   const instrument = CURRENT_INSTRUMENT;
+  // Only an email's first attempt counts in cohort statistics; later starts are retakes.
+  const [earlier] = await db
+    .select({ id: schema.attempt.id })
+    .from(schema.attempt)
+    .where(eq(schema.attempt.email, email))
+    .limit(1);
   await db
     .insert(schema.instrumentVersion)
     .values({ id: instrument.version, checksum: instrumentChecksum(instrument) })
@@ -49,6 +58,7 @@ export async function startTest(_prev: StartState, form: FormData): Promise<Star
       tokenHash,
       instrumentVersionId: instrument.version,
       locale,
+      isFirst: !earlier,
       seed: randomInt(1, 2 ** 31 - 1),
     })
     .returning();

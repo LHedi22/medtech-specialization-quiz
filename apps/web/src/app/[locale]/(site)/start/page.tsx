@@ -1,5 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { Suspense } from "react";
+import { ResumeNotice } from "./resume-notice";
 import { StartForm } from "./start-form";
 
 export default async function StartPage() {
@@ -12,6 +14,9 @@ export default async function StartPage() {
         <h1 className="text-3xl sm:text-4xl">{t("title")}</h1>
         <p className="leading-relaxed text-muted">{t("lead")}</p>
       </div>
+      <Suspense fallback={null}>
+        <ResumeNotice />
+      </Suspense>
       <StartForm locale={locale} />
     </section>
   );

@@ -7,7 +7,12 @@ export const StartInput = z.object({
     .trim()
     .toLowerCase()
     .max(254)
-    .pipe(z.email({ pattern: z.regexes.html5Email })),
+    .pipe(z.email({ pattern: z.regexes.html5Email }))
+    // Catch typos like "name@gmail" or a local part over 64 characters: the report would never arrive.
+    .refine((e) => {
+      const [local = "", domain = ""] = e.split("@");
+      return local.length <= 64 && /\.[a-z0-9-]{2,}$/i.test(domain);
+    }),
   consent: z.literal("on"),
   // Optional: anonymous research use, and being contacted once in a year for the follow-up.
   research: z.enum(["on", "off"]).default("off"),
@@ -18,7 +23,10 @@ export const StartInput = z.object({
 });
 export type StartInput = z.infer<typeof StartInput>;
 
-export type StartState = { error?: "email" | "consent" | "generic" | "busy"; email?: string };
+export type StartState = {
+  error?: "email" | "consent" | "generic" | "busy" | "emailBusy";
+  email?: string;
+};
 
 /** Maps the first validation problem to a message key the form can show. */
 export function startError(error: z.ZodError): NonNullable<StartState["error"]> {

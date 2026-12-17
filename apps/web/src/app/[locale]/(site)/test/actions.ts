@@ -31,11 +31,21 @@ export async function saveAnswers(input: SaveInput): Promise<SaveResult> {
   }
 
   const db = getDb();
+  try {
+    await upsertAnswers(db, participant.id, parsed.data);
+  } catch {
+    // Driver errors carry the query parameters (answers): never let them reach logs or Sentry.
+    throw new Error("saving answers failed");
+  }
+  return { ok: true };
+}
+
+async function upsertAnswers(db: ReturnType<typeof getDb>, attemptId: string, data: SaveInput) {
   await db
     .insert(schema.answer)
     .values(
-      parsed.data.answers.map((a) => ({
-        attemptId: participant.id,
+      data.answers.map((a) => ({
+        attemptId,
         itemId: a.itemId,
         value: a.value as object,
         responseMs: a.responseMs,
@@ -52,13 +62,15 @@ export async function saveAnswers(input: SaveInput): Promise<SaveResult> {
     });
   await db
     .update(schema.attempt)
-    .set({ activeMs: sql`greatest(${schema.attempt.activeMs}, ${parsed.data.activeMs})` })
-    .where(eq(schema.attempt.id, participant.id));
-  return { ok: true };
+    .set({ activeMs: sql`greatest(${schema.attempt.activeMs}, ${data.activeMs})` })
+    .where(eq(schema.attempt.id, attemptId));
 }
 
 /** Closes the attempt once every item has an answer. Scoring reads the saved answers. */
-export async function submitTest(input: { activeMs: number }): Promise<SubmitResult> {
+export async function submitTest(input: {
+  activeMs: number;
+  locale?: "en" | "fr";
+}): Promise<SubmitResult> {
   const participant = await getParticipant();
   if (!authorize(participantActor(participant), "test:take") || !participant) {
     return { ok: false, error: "forbidden" };
@@ -79,15 +91,17 @@ export async function submitTest(input: { activeMs: number }): Promise<SubmitRes
       status: "submitted",
       submittedAt: new Date(),
       activeMs: sql`greatest(${schema.attempt.activeMs}, ${parsed.data.activeMs})`,
+      ...(parsed.data.locale ? { locale: parsed.data.locale } : {}),
     })
     .where(and(eq(schema.attempt.id, participant.id), eq(schema.attempt.status, "in_progress")))
     .returning();
+  const locale = parsed.data.locale ?? participant.locale;
   // Score now, so the report opens instantly and stays fixed even if the model changes later.
-  await getOrCreateResult({ ...participant, status: "submitted" });
+  await getOrCreateResult({ ...participant, locale, status: "submitted" });
   // Email the report once, after the response is sent. A failed email never fails the submit.
   if (closed.length > 0) {
     after(() =>
-      emailReport({ ...participant, status: "submitted" }).catch(() => {
+      emailReport({ ...participant, locale, status: "submitted" }).catch(() => {
         console.error("report email failed");
       }),
     );

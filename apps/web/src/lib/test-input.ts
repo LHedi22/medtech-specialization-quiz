@@ -15,12 +15,17 @@ export const SaveInput = z.object({
       }),
     )
     .min(1)
-    .max(MAX_BATCH),
+    .max(MAX_BATCH)
+    .refine((a) => new Set(a.map((x) => x.itemId)).size === a.length, "duplicate item"),
   activeMs: z.number().int().min(0).max(MAX_ACTIVE_MS),
 });
 export type SaveInput = z.infer<typeof SaveInput>;
 
-export const SubmitInput = z.object({ activeMs: z.number().int().min(0).max(MAX_ACTIVE_MS) });
+export const SubmitInput = z.object({
+  activeMs: z.number().int().min(0).max(MAX_ACTIVE_MS),
+  // The language the student finished in; the emailed report uses it.
+  locale: z.enum(["en", "fr"]).optional(),
+});
 
 export type SaveResult =
   { ok: true } | { ok: false; error: "forbidden" | "invalid" | "closed" | "busy" };

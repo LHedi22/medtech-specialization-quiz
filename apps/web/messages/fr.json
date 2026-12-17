@@ -131,7 +131,12 @@
       "email": "Veuillez saisir une adresse e-mail valide.",
       "consent": "Veuillez cocher la case pour continuer.",
       "generic": "Une erreur est survenue. Veuillez réessayer.",
-      "busy": "Trop de personnes commencent depuis ce réseau en ce moment. Patientez une minute puis réessayez."
+      "busy": "Trop de personnes commencent depuis ce réseau en ce moment. Patientez une minute puis réessayez.",
+      "emailBusy": "Cette adresse a commencé le questionnaire plusieurs fois au cours de la dernière heure. Patientez un peu, ou continuez sur l’appareil où vous avez commencé."
+    },
+    "resume": {
+      "text": "Vous avez un questionnaire en cours sur cet appareil. Vos réponses sont enregistrées.",
+      "link": "Reprendre là où vous vous êtes arrêté"
     }
   },
   "test": {
