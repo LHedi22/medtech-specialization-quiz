@@ -18,6 +18,11 @@ unless `ALLOW_PROD=1`. Vercel previews sit behind Vercel login: create a "Protec
 Knobs: `STUDENTS` (150), `RAMP` (3m), `HOLD` (20m), `THINK` seconds per item (8), and `PACE`,
 which multiplies every pause (`PACE=0.05` gives a one-minute smoke run).
 
+## From GitHub
+
+Add the bypass secret as the repository secret `VERCEL_BYPASS`, then Actions, "Load test",
+"Run workflow" with the preview URL. The summary is attached to the run.
+
 ## Pass criteria
 
 Under 1% failed requests and 99% of checks passing; p95 page 1.5 s, save 0.8 s, submit 2 s,

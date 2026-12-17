@@ -1,0 +1,48 @@
+name: Load test
+
+# Run by hand from the Actions tab. Needs the repository secret VERCEL_BYPASS
+# (Vercel "Protection Bypass for Automation") to reach protected previews.
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: "Preview URL, e.g. https://medtech-specializ-git-....vercel.app"
+        required: true
+      students:
+        description: "Simultaneous students"
+        default: "150"
+      hold:
+        description: "How long they keep taking the test"
+        default: "20m"
+
+permissions:
+  contents: read
+
+jobs:
+  k6:
+    name: k6 (${{ inputs.students }} students)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm load:prepare
+      - uses: grafana/setup-k6-action@v1
+      - name: Run k6
+        env:
+          BASE_URL: ${{ inputs.base_url }}
+          STUDENTS: ${{ inputs.students }}
+          HOLD: ${{ inputs.hold }}
+          VERCEL_BYPASS: ${{ secrets.VERCEL_BYPASS }}
+        run: pnpm load:test --summary-export load-summary.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: load-summary
+          path: load-summary.json
+          if-no-files-found: ignore
