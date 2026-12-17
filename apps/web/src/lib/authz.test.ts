@@ -48,6 +48,9 @@ describe("authorize", () => {
     expect(authorize(admin, "research:export")).toBe(false);
     expect(authorize(student, "stats:read")).toBe(false);
     expect(authorize(advisor, "advising:list")).toBe(true);
+    expect(authorize(admin, "audit:read")).toBe(true);
+    expect(authorize(dean, "audit:read")).toBe(false);
+    expect(authorize(advisor, "stats:read")).toBe(false);
   });
 });
 

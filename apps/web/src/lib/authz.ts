@@ -15,7 +15,8 @@ export type Action =
   | "content:edit"
   | "models:switch"
   | "choices:import"
-  | "research:export";
+  | "research:export"
+  | "audit:read";
 
 export type Resource = {
   ownerId?: string;
@@ -41,7 +42,7 @@ const ROLE_ACTIONS: Record<ActorRole, readonly Action[]> = {
 
   advisor: ["result:read", "result:read-personality", "advising:list"],
   dean: ["stats:read"],
-  admin: ["stats:read", "content:edit", "models:switch", "choices:import"],
+  admin: ["stats:read", "content:edit", "models:switch", "choices:import", "audit:read"],
   researcher: ["research:export"],
 };
 

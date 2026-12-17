@@ -212,9 +212,7 @@
   "staff": {
     "eyebrow": "Staff space",
     "greeting": "Hello, {name}",
-    "lead": "The advisor and administrator dashboard opens in a later update.",
-    "status": "Dashboard",
-    "comingSoon": "Opening soon",
+    "lead": "Your account has no staff pages yet. Ask an administrator for the right role.",
     "advisor": {
       "title": "Reports shared with you",
       "lead": "Students who shared their report with you appear here. You only see what each student chose to share.",
@@ -226,7 +224,51 @@
       "personalityHidden": "The student shared scores only, so the personality section is hidden.",
       "back": "Back to my list",
       "missing": "This report is not shared with you, or sharing has stopped."
-    }
+    },
+    "forbidden": "Your role does not open this page.",
+    "links": {
+      "overview": {
+        "title": "Cohort overview",
+        "text": "Completion, program fit and expected demand, without names."
+      },
+      "audit": {
+        "title": "Audit log",
+        "text": "Who opened or shared what, and when."
+      }
+    },
+    "overview": {
+      "title": "Cohort overview",
+      "lead": "How the cohort is doing with the questionnaire. No names or answers appear here, and any group under 5 students is hidden.",
+      "hidden": "under 5",
+      "started": "Started",
+      "finished": "Finished",
+      "completion": "Completion",
+      "medianTime": "Median time",
+      "helpful": "Report helpfulness",
+      "ratings": "{n} ratings",
+      "programsTitle": "Program fit",
+      "programsLead": "Top pick is how many students have each program as their best fit. Mean share is the average percentage. Expected demand adds up every student's shares, so a 60/30/10 student counts as 0.6, 0.3 and 0.1. None of this is adjusted for seats.",
+      "program": "Program",
+      "topPick": "Top pick",
+      "meanShare": "Mean share",
+      "demand": "Expected demand",
+      "weeklyTitle": "Tests started per week",
+      "weekOf": "Week of",
+      "empty": "No student has started the questionnaire yet.",
+      "privacy": "Counts include each student's first sitting only. Retakes are left out so no one counts twice."
+    },
+    "audit": {
+      "title": "Audit log",
+      "lead": "Every staff read of a student report, every share and every view of this log. Newest first.",
+      "when": "When",
+      "who": "Who",
+      "what": "Action",
+      "target": "Target",
+      "student": "Student (no account)",
+      "empty": "Nothing has been logged yet.",
+      "older": "Older entries"
+    },
+    "backHome": "Back to staff space"
   },
   "notFound": {
     "title": "This page does not exist",
