@@ -32,8 +32,10 @@ function createAuth() {
       },
     }),
     session: {
-      expiresIn: 60 * 60 * 24 * 7, // 7 days
-      updateAge: 60 * 60 * 24,
+      // Staff open students' reports, often on shared office computers: a working day, renewed
+      // while in use, instead of a session that never ends.
+      expiresIn: 60 * 60 * 12,
+      updateAge: 60 * 60,
     },
     user: {
       additionalFields: {
@@ -76,6 +78,8 @@ function createAuth() {
         otpLength: 6,
         expiresIn: 600,
         allowedAttempts: 5,
+        // Several staff sign in from the same campus address at once (default: 3 a minute).
+        rateLimit: { window: 60, max: 10 },
         disableSignUp: true, // students never sign in; staff are added by an admin
         async sendVerificationOTP({ email, otp }) {
           if (!isAllowedEmail(email, allowedDomains)) throw domainError();

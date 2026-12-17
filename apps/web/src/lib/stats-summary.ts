@@ -149,7 +149,11 @@ export function flows(pairs: { recommended: Program; chosen: Program }[]): Flows
   const same = pairs.filter((p) => p.recommended === p.chosen).length;
   return {
     matched: hideSmall(pairs.length),
-    agreement: enough ? Math.round((same / pairs.length) * 100) : null,
+    // Shown only when both sides are 5 or more: a percentage of a small group reveals it.
+    agreement:
+      same >= MIN_GROUP && pairs.length - same >= MIN_GROUP
+        ? Math.round((same / pairs.length) * 100)
+        : null,
     cells: Object.fromEntries(
       PROGRAMS.map((r) => [
         r,

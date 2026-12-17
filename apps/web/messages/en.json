@@ -278,7 +278,8 @@
         "value": "Value",
         "totals": "Totals",
         "pair": "Top fit {recommended}, chose {chosen}"
-      }
+      },
+      "flowsLeadMatched": "{matched} students are matched to the registrar's list. The share whose choice was their top fit is shown once at least 5 students are on each side."
     },
     "audit": {
       "title": "Audit log",

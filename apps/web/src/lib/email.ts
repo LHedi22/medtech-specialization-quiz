@@ -66,6 +66,29 @@ function sender(): string {
   return "MedTech <no-reply@smu.tn>";
 }
 
+type Transport = ReturnType<typeof import("nodemailer").createTransport>;
+let transport: Promise<Transport> | undefined;
+
+/**
+ * One pooled SMTP connection set per instance. Gmail refuses many simultaneous connections, so
+ * a burst of submits shares at most 3, and a hung server fails fast instead of holding the
+ * function until it times out.
+ */
+function smtp(url: string): Promise<Transport> {
+  transport ??= import("nodemailer").then(({ createTransport }) =>
+    createTransport({
+      url,
+      pool: true,
+      maxConnections: 3,
+      maxMessages: 100,
+      connectionTimeout: 10_000,
+      greetingTimeout: 10_000,
+      socketTimeout: 30_000,
+    }),
+  );
+  return transport;
+}
+
 async function send(message: Message) {
   if (env.RESEND_API_KEY) {
     const res = await fetch("https://api.resend.com/emails", {
@@ -89,8 +112,9 @@ async function send(message: Message) {
     return;
   }
   if (!env.SMTP_URL) throw new Error("no email provider is configured");
-  const { createTransport } = await import("nodemailer");
-  await createTransport(env.SMTP_URL).sendMail({
+  await (
+    await smtp(env.SMTP_URL)
+  ).sendMail({
     from: sender(),
     to: message.to,
     subject: message.subject,

@@ -1,17 +1,31 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { type ImportState, importChoices } from "./actions";
+
+// Same limit as the server (lib/choices-csv.ts MAX_BYTES). Checked here too, because a file over
+// the 1 MB request limit never reaches the action and would show the generic error page.
+const MAX_BYTES = 900_000;
 
 export function ImportForm() {
   const t = useTranslations("staff.import");
   const [state, action, pending] = useActionState<ImportState, FormData>(importChoices, {
     status: "idle",
   });
+  const [tooBig, setTooBig] = useState(false);
   return (
-    <form action={action} className="flex flex-col gap-5">
+    <form
+      action={action}
+      onSubmit={(e) => {
+        const file = (e.currentTarget.elements.namedItem("file") as HTMLInputElement).files?.[0];
+        const big = Boolean(file && file.size > MAX_BYTES);
+        setTooBig(big);
+        if (big) e.preventDefault();
+      }}
+      className="flex flex-col gap-5"
+    >
       <div className="flex flex-col gap-2">
         <label htmlFor="file" className="text-sm font-semibold text-navy">
           {t("fileLabel")}
@@ -34,7 +48,12 @@ export function ImportForm() {
       </Button>
 
       <div aria-live="polite">
-        {state.status === "error" && (
+        {tooBig && (
+          <p role="alert" className="font-medium text-danger">
+            {t("errors.file")}
+          </p>
+        )}
+        {!tooBig && state.status === "error" && (
           <p role="alert" className="font-medium text-danger">
             {t(`errors.${state.reason}`)}
           </p>

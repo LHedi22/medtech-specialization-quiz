@@ -278,7 +278,8 @@
         "value": "Valeur",
         "totals": "Totaux",
         "pair": "Meilleure affinité {recommended}, a choisi {chosen}"
-      }
+      },
+      "flowsLeadMatched": "{matched} étudiants correspondent à la liste de la scolarité. La part dont le choix était leur meilleure affinité s'affiche dès que chaque groupe compte au moins 5 étudiants."
     },
     "audit": {
       "title": "Journal d'audit",

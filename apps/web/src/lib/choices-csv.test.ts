@@ -51,3 +51,12 @@ describe("parseChoices", () => {
     expect(parseChoices("email,program\n")).toEqual({ ok: false, reason: "empty" });
   });
 });
+
+it("reads tab-separated files and refuses one column used for both fields", () => {
+  const tab = parseChoices("email\tprogram\nali@x.tn\tSE\n");
+  expect(tab.ok && tab.rows).toEqual([{ email: "ali@x.tn", program: "SE" }]);
+  expect(parseChoices("e-mail program choice\nali@x.tn SE\n")).toEqual({
+    ok: false,
+    reason: "header",
+  });
+});

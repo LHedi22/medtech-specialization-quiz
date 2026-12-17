@@ -70,7 +70,14 @@ describe("flows", () => {
     expect(f.agreement).toBeNull();
     expect(f.cells.SE.SE).toBeNull();
   });
-  it("shows agreement and only cells of 5 or more", () => {
+  it("shows agreement once both groups have 5 or more", () => {
+    const pairs = [
+      ...Array.from({ length: 9 }, () => ({ recommended: "SE" as const, chosen: "SE" as const })),
+      ...Array.from({ length: 6 }, () => ({ recommended: "RE" as const, chosen: "SE" as const })),
+    ];
+    expect(flows(pairs).agreement).toBe(60);
+  });
+  it("shows only cells of 5 or more", () => {
     const pairs = [
       ...Array.from({ length: 6 }, () => ({ recommended: "SE" as const, chosen: "SE" as const })),
       ...Array.from({ length: 2 }, () => ({ recommended: "SE" as const, chosen: "RE" as const })),
@@ -78,7 +85,8 @@ describe("flows", () => {
     ];
     const f = flows(pairs);
     expect(f.matched).toBe(13);
-    expect(f.agreement).toBe(85);
+    // Only 2 chose differently: a percentage would reveal that small group.
+    expect(f.agreement).toBeNull();
     expect(f.cells.SE).toEqual({ SE: 6, CSE: null, RE: null });
     expect(f.cells.CSE.CSE).toBe(5);
   });

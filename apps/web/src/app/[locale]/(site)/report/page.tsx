@@ -1,8 +1,10 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { after } from "next/server";
 import { Suspense } from "react";
 import { ReportBody } from "@/components/report/report-body";
 import { redirect } from "@/i18n/navigation";
 import { getParticipant } from "@/lib/participant";
+import { emailReport } from "@/lib/report-email";
 import { getReportView } from "@/lib/report-view";
 import { ShareAndFeedback } from "@/components/report/share-and-feedback";
 import { retake } from "./actions";
@@ -16,6 +18,9 @@ async function Report() {
   if (!r) return redirect({ href: "/start", locale });
 
   const t = await getTranslations("report");
+  // If the report email failed earlier (provider busy, quota), opening the report retries it.
+  // The claim in emailReport makes this a no-op once the email has gone out.
+  after(() => emailReport(participant).catch(() => console.error("report email retry failed")));
 
   return (
     <div className="flex flex-col gap-12">
