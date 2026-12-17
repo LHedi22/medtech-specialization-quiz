@@ -6,6 +6,7 @@ import { and, eq, sql } from "drizzle-orm";
 import { authorize } from "@/lib/authz";
 import { getDb } from "@/lib/db";
 import { getAnswers, getParticipant, participantActor } from "@/lib/participant";
+import { allow, RULES } from "@/lib/rate-limit";
 import { getOrCreateResult } from "@/lib/results";
 import { SaveInput, type SaveResult, SubmitInput, type SubmitResult } from "@/lib/test-input";
 
@@ -16,6 +17,7 @@ export async function saveAnswers(input: SaveInput): Promise<SaveResult> {
     return { ok: false, error: "forbidden" };
   }
   if (participant.status !== "in_progress") return { ok: false, error: "closed" };
+  if (!(await allow(RULES.save, participant.id))) return { ok: false, error: "busy" };
   const parsed = SaveInput.safeParse(input);
   const instrument = instrumentByVersion(participant.instrumentVersionId);
   if (!parsed.success || !instrument) return { ok: false, error: "invalid" };
@@ -60,6 +62,7 @@ export async function submitTest(input: { activeMs: number }): Promise<SubmitRes
     return { ok: false, error: "forbidden" };
   }
   if (participant.status !== "in_progress") return { ok: false, error: "closed" };
+  if (!(await allow(RULES.submit, participant.id))) return { ok: false, error: "busy" };
   const parsed = SubmitInput.safeParse(input);
   const instrument = instrumentByVersion(participant.instrumentVersionId);
   if (!parsed.success || !instrument) return { ok: false, error: "invalid" };

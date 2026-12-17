@@ -125,7 +125,8 @@
     "errors": {
       "email": "Veuillez saisir une adresse e-mail valide.",
       "consent": "Veuillez cocher la case pour continuer.",
-      "generic": "Une erreur est survenue. Veuillez réessayer."
+      "generic": "Une erreur est survenue. Veuillez réessayer.",
+      "busy": "Trop de personnes commencent depuis ce réseau en ce moment. Patientez une minute puis réessayez."
     }
   },
   "test": {

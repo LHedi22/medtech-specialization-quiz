@@ -7,12 +7,14 @@ import { redirect } from "@/i18n/navigation";
 import { authorize } from "@/lib/authz";
 import { getDb } from "@/lib/db";
 import { getParticipant, participantActor } from "@/lib/participant";
+import { allow, RULES } from "@/lib/rate-limit";
 import { FeedbackInput, RevokeInput, ShareInput } from "@/lib/sharing";
 
 /** The finished attempt this browser owns, if it may do `action`. */
 async function finishedAttempt(action: "result:share" | "feedback:give") {
   const participant = await getParticipant();
   if (!participant || participant.status === "in_progress") return null;
+  if (!(await allow(RULES.reportAction, participant.id))) return null;
   return authorize(participantActor(participant), action) ? participant : null;
 }
 
