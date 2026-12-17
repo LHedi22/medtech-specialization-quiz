@@ -49,8 +49,10 @@ test.describe("access by role", () => {
   });
 
   test("staff pages need a staff session", async ({ page }) => {
-    await page.goto("/en/staff");
-    await expect(page).toHaveURL(/\/en\/staff\/sign-in$/);
+    for (const path of ["/en/staff", "/en/staff/overview", "/fr/staff/audit"]) {
+      await page.goto(path);
+      await expect(page).toHaveURL(/\/(en|fr)\/staff\/sign-in$/);
+    }
   });
 });
 

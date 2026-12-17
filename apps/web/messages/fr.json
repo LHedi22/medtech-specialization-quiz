@@ -212,9 +212,7 @@
   "staff": {
     "eyebrow": "Espace personnel",
     "greeting": "Bonjour, {name}",
-    "lead": "Le tableau de bord des conseillers et de l'administration arrive dans une prochaine mise à jour.",
-    "status": "Tableau de bord",
-    "comingSoon": "Bientôt disponible",
+    "lead": "Votre compte n'a pas encore de pages du personnel. Demandez le bon rôle à un administrateur.",
     "advisor": {
       "title": "Rapports partagés avec vous",
       "lead": "Les étudiants qui ont partagé leur rapport avec vous apparaissent ici. Vous ne voyez que ce que chaque étudiant a choisi de partager.",
@@ -226,7 +224,51 @@
       "personalityHidden": "L’étudiant a partagé uniquement les scores : la section personnalité est masquée.",
       "back": "Retour à ma liste",
       "missing": "Ce rapport n’est pas partagé avec vous, ou le partage a été arrêté."
-    }
+    },
+    "forbidden": "Votre rôle ne donne pas accès à cette page.",
+    "links": {
+      "overview": {
+        "title": "Vue de la promotion",
+        "text": "Taux de complétion, affinités et demande attendue, sans noms."
+      },
+      "audit": {
+        "title": "Journal d'audit",
+        "text": "Qui a consulté ou partagé quoi, et quand."
+      }
+    },
+    "overview": {
+      "title": "Vue de la promotion",
+      "lead": "Comment la promotion avance dans le questionnaire. Aucun nom ni aucune réponse n'apparaît ici, et tout groupe de moins de 5 étudiants est masqué.",
+      "hidden": "moins de 5",
+      "started": "Commencés",
+      "finished": "Terminés",
+      "completion": "Complétion",
+      "medianTime": "Durée médiane",
+      "helpful": "Utilité du rapport",
+      "ratings": "{n} avis",
+      "programsTitle": "Affinité par filière",
+      "programsLead": "Premier choix indique combien d'étudiants ont chaque filière comme meilleure affinité. Part moyenne est le pourcentage moyen. La demande attendue additionne les parts de chaque étudiant : un profil 60/30/10 compte pour 0,6, 0,3 et 0,1. Rien n'est ajusté selon les places.",
+      "program": "Filière",
+      "topPick": "Premier choix",
+      "meanShare": "Part moyenne",
+      "demand": "Demande attendue",
+      "weeklyTitle": "Questionnaires commencés par semaine",
+      "weekOf": "Semaine du",
+      "empty": "Aucun étudiant n'a encore commencé le questionnaire.",
+      "privacy": "Seule la première passation de chaque étudiant est comptée. Les reprises sont exclues pour que personne ne compte deux fois."
+    },
+    "audit": {
+      "title": "Journal d'audit",
+      "lead": "Chaque consultation d'un rapport par le personnel, chaque partage et chaque consultation de ce journal. Les plus récents d'abord.",
+      "when": "Quand",
+      "who": "Qui",
+      "what": "Action",
+      "target": "Cible",
+      "student": "Étudiant (sans compte)",
+      "empty": "Rien n'a encore été enregistré.",
+      "older": "Entrées plus anciennes"
+    },
+    "backHome": "Retour à l'espace personnel"
   },
   "notFound": {
     "title": "Cette page n’existe pas",

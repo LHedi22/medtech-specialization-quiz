@@ -103,8 +103,10 @@ Goal: the 16-minute test is pleasant on a phone, survives bad connections and re
 ## Phase 5: Staff side (week 7)
 
 - [x] Advisor list and shared report view (only reports students shared; the contact consent covers one follow-up email, not advisor contact)
-- [ ] Dean overview, flows and demand pages from nightly views; groups under 5 hidden
-- [ ] Registrar choice CSV import, exports with 1-hour signed links, audit log viewer
+- [x] Dean overview at /staff/overview: completion, top pick, mean share, expected demand, weekly starts; groups under 5 hidden with secondary suppression. Computed live (small cohorts), not from nightly views
+- [x] Audit log viewer at /staff/audit (admins)
+- [ ] Flows (recommended vs chosen program) once the registrar import exists
+- [ ] Registrar choice CSV import, exports with 1-hour signed links
 
 ## Phase 6: Hardening and pilot (weeks 8-9)
 

@@ -6,7 +6,7 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { ProgramBadge } from "@/components/ui/program-badge";
 import { Link, redirect } from "@/i18n/navigation";
 import { listSharedWith } from "@/lib/advising";
-import { authorize } from "@/lib/authz";
+import { type Actor, authorize } from "@/lib/authz";
 import { getSession, toActor } from "@/lib/session";
 
 /** Top program and its share, from the stored result's shares. */
@@ -58,6 +58,41 @@ async function AdvisorList({ advisorId }: { advisorId: string }) {
   );
 }
 
+function StaffLinks({ actor }: { actor: Actor | null }) {
+  const links = [
+    { href: "/staff/overview", action: "stats:read", key: "overview" },
+    { href: "/staff/audit", action: "audit:read", key: "audit" },
+  ] as const;
+  const allowed = links.filter((l) => actor && authorize(actor, l.action));
+  return <StaffLinkList keys={allowed.map((l) => ({ href: l.href, key: l.key }))} />;
+}
+
+async function StaffLinkList({
+  keys,
+}: {
+  keys: { href: "/staff/overview" | "/staff/audit"; key: "overview" | "audit" }[];
+}) {
+  const t = await getTranslations("staff");
+  if (keys.length === 0) {
+    return <p className="max-w-xl leading-relaxed text-muted">{t("lead")}</p>;
+  }
+  return (
+    <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+      {keys.map(({ href, key }) => (
+        <li key={key}>
+          <Link
+            href={href}
+            className="flex min-h-12 flex-col gap-1 rounded-sm border border-line bg-white p-5 transition-colors hover:border-teal"
+          >
+            <span className="font-semibold text-navy">{t(`links.${key}.title`)}</span>
+            <span className="text-sm text-muted">{t(`links.${key}.text`)}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 async function Welcome() {
   const session = await getSession();
   const locale = await getLocale();
@@ -76,15 +111,7 @@ async function Welcome() {
           <AdvisorList advisorId={actor.id} />
         </>
       ) : (
-        <>
-          <p className="max-w-xl leading-relaxed text-muted">{t("lead")}</p>
-          <Card className="mt-4 flex items-center justify-between gap-4">
-            <span className="font-semibold text-navy">{t("status")}</span>
-            <span className="rounded-xs bg-mist px-3 py-1.5 text-xs font-bold tracking-wider text-navy uppercase">
-              {t("comingSoon")}
-            </span>
-          </Card>
-        </>
+        <StaffLinks actor={actor} />
       )}
     </>
   );
