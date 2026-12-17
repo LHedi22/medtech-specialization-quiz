@@ -1,8 +1,12 @@
 import { createHash } from "node:crypto";
 import draft from "../instruments/0.1.0-draft.json" with { type: "json" };
+import occupations from "../occupations/0.1.0-draft.json" with { type: "json" };
+import bank from "../report/0.1.0-draft.json" with { type: "json" };
+import { Occupations, ReportBank } from "./report-schema";
 import { Instrument } from "./schema";
 
 export * from "./schema";
+export * from "./report-schema";
 export { answerSchema, isValidAnswer } from "./answers";
 export { testPlan } from "./plan";
 export { runnerView, type RunnerItem, type RunnerPart, type RunnerView } from "./view";
@@ -37,3 +41,7 @@ export function publicItems(instrument: Instrument, locale: "en" | "fr") {
         : undefined,
   }));
 }
+
+/** Report sentences and the occupation list new reports are built from. */
+export const CURRENT_REPORT_BANK = ReportBank.parse(bank);
+export const CURRENT_OCCUPATIONS = Occupations.parse(occupations);

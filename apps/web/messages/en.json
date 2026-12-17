@@ -148,15 +148,26 @@
       "generic": "Something went wrong. Please try again."
     }
   },
-  "done": {
-    "eyebrow": "Your results",
-    "title": "Thank you, your answers are in",
-    "body": "Your full report will also be sent to {email}.",
-    "previewTitle": "Your fit with each program",
-    "closeCall": "Your top two programs are very close. Both are worth exploring.",
-    "previewNote": "Early version of the scoring. Your full report, with your personality profile and careers to explore, is on its way.",
+  "report": {
+    "eyebrow": "Your report",
+    "title": "Your engineering path",
+    "legend": "Each statement is marked:",
+    "legendResearch": "comes from a validated scale or study,",
+    "legendAdvice": "is a suggestion from the team.",
+    "sections": {
+      "fit": "Your fit at a glance",
+      "interests": "Your interest profile",
+      "personality": "Your personality",
+      "values": "What you value",
+      "why": "Why these scores",
+      "evidence": "Your hands-on evidence",
+      "paths": "Your three paths",
+      "vision": "Open your vision"
+    },
+    "sentTo": "A copy of this report will be sent to {email}.",
     "retake": "Take it again",
-    "retakeNote": "Answers change as you learn more. A new sitting starts from scratch and keeps this one."
+    "retakeNote": "Answers change as you learn more. A new sitting starts from scratch and keeps this one.",
+    "versions": "Questionnaire {instrument} · model {model} · report text {bank}"
   },
   "staff": {
     "eyebrow": "Staff space",

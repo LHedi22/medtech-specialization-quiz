@@ -6,6 +6,7 @@ import { and, eq, sql } from "drizzle-orm";
 import { authorize } from "@/lib/authz";
 import { getDb } from "@/lib/db";
 import { getAnswers, getParticipant, participantActor } from "@/lib/participant";
+import { getOrCreateResult } from "@/lib/results";
 import { SaveInput, type SaveResult, SubmitInput, type SubmitResult } from "@/lib/test-input";
 
 /** Saves a batch of answers. Answers are never logged. */
@@ -75,5 +76,7 @@ export async function submitTest(input: { activeMs: number }): Promise<SubmitRes
       activeMs: sql`greatest(${schema.attempt.activeMs}, ${parsed.data.activeMs})`,
     })
     .where(and(eq(schema.attempt.id, participant.id), eq(schema.attempt.status, "in_progress")));
+  // Score now, so the report opens instantly and stays fixed even if the model changes later.
+  await getOrCreateResult({ ...participant, status: "submitted" });
   return { ok: true };
 }

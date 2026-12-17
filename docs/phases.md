@@ -55,8 +55,8 @@ into a correct, explainable result.
 
 - [x] `packages/content`: item bank JSON + Zod schema, en and fr, tags hidden from students
       (`instruments/0.1.0-draft.json`, 119 items; wording still a draft, see below)
-- [ ] Report sentence bank with conditions and research/advice markers
-- [ ] O*NET occupation seed with RIASEC profiles, program and minor tags
+- [x] Report sentence bank with conditions and research/advice markers
+- [x] O*NET occupation seed with RIASEC profiles, program and minor tags (approximate profiles; check against O*NET)
 - [x] Engine steps 1-5 and 7 with model M0 (quality rules, scale scoring, features, prototype
       softmax, bootstrap intervals, special cases, minors, explanations)
 - [ ] Engine step 6 careers (needs the O*NET seed) and IPIP percentiles (needs published norms)
@@ -93,8 +93,8 @@ Goal: the 16-minute test is pleasant on a phone, survives bad connections and re
 
 ## Phase 4: Report and PDF (week 6)
 
-- [ ] Report builder: levels, sentence selection, slot filling, Zod-validated snapshot
-- [ ] Report page with the nine blocks, program colours, accessible SVG charts
+- [x] Report builder: levels, sentence selection, slot filling, Zod-validated snapshot
+- [x] Report page with the nine blocks, program colours, accessible SVG charts
 - [ ] PDF route with `@react-pdf/renderer`, embedded Montserrat, version footer
 - [ ] Share grants for advisors, helpfulness rating
 

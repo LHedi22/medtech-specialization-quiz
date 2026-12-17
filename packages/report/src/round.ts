@@ -5,7 +5,7 @@ export function roundShares<K extends string>(shares: Record<K, number>): Record
   let left = 100 - floors.reduce((a, b) => a + b, 0);
   const order = keys
     .map((k, i) => ({ i, rest: shares[k] - floors[i]! }))
-    .sort((a, b) => b.rest - a.rest);
+    .sort((a, b) => b.rest - a.rest || a.i - b.i);
   for (const { i } of order) {
     if (left <= 0) break;
     floors[i]! += 1;

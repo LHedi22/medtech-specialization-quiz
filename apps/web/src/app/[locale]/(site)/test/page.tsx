@@ -12,7 +12,7 @@ async function Test() {
   if (!participant || !authorize(participantActor(participant), "test:take")) {
     return redirect({ href: "/start", locale });
   }
-  if (participant.status !== "in_progress") return redirect({ href: "/test/done", locale });
+  if (participant.status !== "in_progress") return redirect({ href: "/report", locale });
   const instrument = instrumentByVersion(participant.instrumentVersionId);
   if (!instrument) return redirect({ href: "/start", locale });
 

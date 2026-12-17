@@ -1,0 +1,604 @@
+{
+  "version": "0.1.0-draft",
+  "status": "draft",
+  "notes": "Interest profiles are built from each role's O*NET Holland code (85/70/55 for the three letters, 25 for the rest). Replace with O*NET interest scores and MedTech alumni data before the pilot.",
+  "occupations": [
+    {
+      "id": "backend-dev",
+      "onet": "15-1252.00",
+      "code": "ICR",
+      "profile": {
+        "R": 55,
+        "I": 85,
+        "A": 25,
+        "S": 25,
+        "E": 25,
+        "C": 70
+      },
+      "programs": ["SE"],
+      "cross": false,
+      "title": {
+        "en": "Backend developer",
+        "fr": "Développeur backend"
+      }
+    },
+    {
+      "id": "frontend-dev",
+      "onet": "15-1254.00",
+      "code": "CIA",
+      "profile": {
+        "R": 25,
+        "I": 70,
+        "A": 55,
+        "S": 25,
+        "E": 25,
+        "C": 85
+      },
+      "programs": ["SE"],
+      "cross": false,
+      "title": {
+        "en": "Web and mobile developer",
+        "fr": "Développeur web et mobile"
+      }
+    },
+    {
+      "id": "ml-engineer",
+      "onet": "15-2051.00",
+      "code": "ICR",
+      "profile": {
+        "R": 55,
+        "I": 85,
+        "A": 25,
+        "S": 25,
+        "E": 25,
+        "C": 70
+      },
+      "programs": ["SE"],
+      "minor": "AI",
+      "cross": false,
+      "title": {
+        "en": "Machine learning engineer",
+        "fr": "Ingénieur en apprentissage automatique"
+      }
+    },
+    {
+      "id": "data-scientist",
+      "onet": "15-2051.00",
+      "code": "ICE",
+      "profile": {
+        "R": 25,
+        "I": 85,
+        "A": 25,
+        "S": 25,
+        "E": 55,
+        "C": 70
+      },
+      "programs": ["SE"],
+      "minor": "AI",
+      "cross": false,
+      "title": {
+        "en": "Data scientist",
+        "fr": "Data scientist"
+      }
+    },
+    {
+      "id": "qa-engineer",
+      "onet": "15-1253.00",
+      "code": "CIR",
+      "profile": {
+        "R": 55,
+        "I": 70,
+        "A": 25,
+        "S": 25,
+        "E": 25,
+        "C": 85
+      },
+      "programs": ["SE"],
+      "cross": false,
+      "title": {
+        "en": "QA automation engineer",
+        "fr": "Ingénieur en automatisation des tests"
+      }
+    },
+    {
+      "id": "security-analyst",
+      "onet": "15-1212.00",
+      "code": "CIR",
+      "profile": {
+        "R": 55,
+        "I": 70,
+        "A": 25,
+        "S": 25,
+        "E": 25,
+        "C": 85
+      },
+      "programs": ["SE"],
+      "minor": "Cyber",
+      "cross": false,
+      "title": {
+        "en": "Security analyst",
+        "fr": "Analyste en cybersécurité"
+      }
+    },
+    {
+      "id": "pentester",
+      "onet": "15-1299.04",
+      "code": "ICR",
+      "profile": {
+        "R": 55,
+        "I": 85,
+        "A": 25,
+        "S": 25,
+        "E": 25,
+        "C": 70
+      },
+      "programs": ["SE"],
+      "minor": "Cyber",
+      "cross": false,
+      "title": {
+        "en": "Penetration tester",
+        "fr": "Testeur d’intrusion"
+      }
+    },
+    {
+      "id": "ux-designer",
+      "onet": "15-1255.00",
+      "code": "AIC",
+      "profile": {
+        "R": 25,
+        "I": 70,
+        "A": 85,
+        "S": 25,
+        "E": 25,
+        "C": 55
+      },
+      "programs": ["SE"],
+      "cross": false,
+      "title": {
+        "en": "UX designer",
+        "fr": "Designer UX"
+      }
+    },
+    {
+      "id": "embedded-dev",
+      "onet": "17-2061.00",
+      "code": "IRC",
+      "profile": {
+        "R": 70,
+        "I": 85,
+        "A": 25,
+        "S": 25,
+        "E": 25,
+        "C": 55
+      },
+      "programs": ["CSE"],
+      "cross": false,
+      "title": {
+        "en": "Embedded software developer",
+        "fr": "Développeur de logiciels embarqués"
+      }
+    },
+    {
+      "id": "iot-engineer",
+      "onet": "17-2061.00",
+      "code": "RIC",
+      "profile": {
+        "R": 85,
+        "I": 70,
+        "A": 25,
+        "S": 25,
+        "E": 25,
+        "C": 55
+      },
+      "programs": ["CSE"],
+      "cross": false,
+      "title": {
+        "en": "IoT engineer",
+        "fr": "Ingénieur IoT"
+      }
+    },
+    {
+      "id": "hardware-engineer",
+      "onet": "17-2061.00",
+      "code": "RIC",
+      "profile": {
+        "R": 85,
+        "I": 70,
+        "A": 25,
+        "S": 25,
+        "E": 25,
+        "C": 55
+      },
+      "programs": ["CSE"],
+      "cross": false,
+      "title": {
+        "en": "Computer hardware engineer",
+        "fr": "Ingénieur en matériel informatique"
+      }
+    },
+    {
+      "id": "robotics-engineer",
+      "onet": "17-2199.08",
+      "code": "RIC",
+      "profile": {
+        "R": 85,
+        "I": 70,
+        "A": 25,
+        "S": 25,
+        "E": 25,
+        "C": 55
+      },
+      "programs": ["CSE"],
+      "minor": "Robotics",
+      "cross": false,
+      "title": {
+        "en": "Robotics engineer",
+        "fr": "Ingénieur en robotique"
+      }
+    },
+    {
+      "id": "network-engineer",
+      "onet": "15-1241.00",
+      "code": "ICR",
+      "profile": {
+        "R": 55,
+        "I": 85,
+        "A": 25,
+        "S": 25,
+        "E": 25,
+        "C": 70
+      },
+      "programs": ["CSE"],
+      "cross": false,
+      "title": {
+        "en": "Network architect",
+        "fr": "Architecte réseau"
+      }
+    },
+    {
+      "id": "cloud-engineer",
+      "onet": "15-1244.00",
+      "code": "CIR",
+      "profile": {
+        "R": 55,
+        "I": 70,
+        "A": 25,
+        "S": 25,
+        "E": 25,
+        "C": 85
+      },
+      "programs": ["CSE", "SE"],
+      "minor": "Cloud",
+      "cross": false,
+      "title": {
+        "en": "Cloud and DevOps engineer",
+        "fr": "Ingénieur cloud et DevOps"
+      }
+    },
+    {
+      "id": "automation-engineer",
+      "onet": "17-2199.00",
+      "code": "RIC",
+      "profile": {
+        "R": 85,
+        "I": 70,
+        "A": 25,
+        "S": 25,
+        "E": 25,
+        "C": 55
+      },
+      "programs": ["CSE"],
+      "minor": "Robotics",
+      "cross": false,
+      "title": {
+        "en": "Industrial automation engineer",
+        "fr": "Ingénieur en automatisme industriel"
+      }
+    },
+    {
+      "id": "solar-engineer",
+      "onet": "17-2199.11",
+      "code": "RIC",
+      "profile": {
+        "R": 85,
+        "I": 70,
+        "A": 25,
+        "S": 25,
+        "E": 25,
+        "C": 55
+      },
+      "programs": ["RE"],
+      "cross": false,
+      "title": {
+        "en": "Solar energy engineer",
+        "fr": "Ingénieur en énergie solaire"
+      }
+    },
+    {
+      "id": "wind-engineer",
+      "onet": "17-2199.10",
+      "code": "RIC",
+      "profile": {
+        "R": 85,
+        "I": 70,
+        "A": 25,
+        "S": 25,
+        "E": 25,
+        "C": 55
+      },
+      "programs": ["RE"],
+      "cross": false,
+      "title": {
+        "en": "Wind energy engineer",
+        "fr": "Ingénieur en énergie éolienne"
+      }
+    },
+    {
+      "id": "energy-auditor",
+      "onet": "13-1199.01",
+      "code": "CIR",
+      "profile": {
+        "R": 55,
+        "I": 70,
+        "A": 25,
+        "S": 25,
+        "E": 25,
+        "C": 85
+      },
+      "programs": ["RE"],
+      "cross": false,
+      "title": {
+        "en": "Energy auditor",
+        "fr": "Auditeur énergétique"
+      }
+    },
+    {
+      "id": "grid-engineer",
+      "onet": "17-2071.00",
+      "code": "RIC",
+      "profile": {
+        "R": 85,
+        "I": 70,
+        "A": 25,
+        "S": 25,
+        "E": 25,
+        "C": 55
+      },
+      "programs": ["RE"],
+      "cross": false,
+      "title": {
+        "en": "Power and smart-grid engineer",
+        "fr": "Ingénieur réseaux électriques intelligents"
+      }
+    },
+    {
+      "id": "storage-engineer",
+      "onet": "17-2199.00",
+      "code": "IRC",
+      "profile": {
+        "R": 70,
+        "I": 85,
+        "A": 25,
+        "S": 25,
+        "E": 25,
+        "C": 55
+      },
+      "programs": ["RE"],
+      "cross": false,
+      "title": {
+        "en": "Energy storage engineer",
+        "fr": "Ingénieur en stockage d’énergie"
+      }
+    },
+    {
+      "id": "energy-analyst",
+      "onet": "19-1099.00",
+      "code": "ICR",
+      "profile": {
+        "R": 55,
+        "I": 85,
+        "A": 25,
+        "S": 25,
+        "E": 25,
+        "C": 70
+      },
+      "programs": ["RE"],
+      "cross": false,
+      "title": {
+        "en": "Energy data analyst",
+        "fr": "Analyste de données énergétiques"
+      }
+    },
+    {
+      "id": "sustainability-consultant",
+      "onet": "13-1199.05",
+      "code": "ESC",
+      "profile": {
+        "R": 25,
+        "I": 25,
+        "A": 25,
+        "S": 70,
+        "E": 85,
+        "C": 55
+      },
+      "programs": ["RE"],
+      "cross": false,
+      "title": {
+        "en": "Sustainability consultant",
+        "fr": "Consultant en développement durable"
+      }
+    },
+    {
+      "id": "project-engineer-re",
+      "onet": "11-9041.00",
+      "code": "ERC",
+      "profile": {
+        "R": 70,
+        "I": 25,
+        "A": 25,
+        "S": 25,
+        "E": 85,
+        "C": 55
+      },
+      "programs": ["RE"],
+      "cross": false,
+      "title": {
+        "en": "Renewable project manager",
+        "fr": "Chef de projet énergies renouvelables"
+      }
+    },
+    {
+      "id": "climate-tech-dev",
+      "onet": "15-1252.00",
+      "code": "IRC",
+      "profile": {
+        "R": 70,
+        "I": 85,
+        "A": 25,
+        "S": 25,
+        "E": 25,
+        "C": 55
+      },
+      "programs": ["SE", "RE"],
+      "cross": true,
+      "title": {
+        "en": "Climate-tech software engineer",
+        "fr": "Ingénieur logiciel climat-tech"
+      }
+    },
+    {
+      "id": "ot-security",
+      "onet": "15-1212.00",
+      "code": "CIR",
+      "profile": {
+        "R": 55,
+        "I": 70,
+        "A": 25,
+        "S": 25,
+        "E": 25,
+        "C": 85
+      },
+      "programs": ["SE", "CSE", "RE"],
+      "minor": "Cyber",
+      "cross": true,
+      "title": {
+        "en": "Cybersecurity for power grids and factories",
+        "fr": "Cybersécurité des réseaux électriques et des usines"
+      }
+    },
+    {
+      "id": "product-manager",
+      "onet": "11-3021.00",
+      "code": "EIC",
+      "profile": {
+        "R": 25,
+        "I": 70,
+        "A": 25,
+        "S": 25,
+        "E": 85,
+        "C": 55
+      },
+      "programs": ["SE", "CSE"],
+      "cross": true,
+      "title": {
+        "en": "Technical product manager",
+        "fr": "Chef de produit technique"
+      }
+    },
+    {
+      "id": "researcher",
+      "onet": "19-1099.00",
+      "code": "IRA",
+      "profile": {
+        "R": 70,
+        "I": 85,
+        "A": 55,
+        "S": 25,
+        "E": 25,
+        "C": 25
+      },
+      "programs": ["SE", "CSE", "RE"],
+      "cross": true,
+      "title": {
+        "en": "Researcher or master’s in a specialised field",
+        "fr": "Chercheur ou master spécialisé"
+      }
+    },
+    {
+      "id": "founder",
+      "onet": "11-1011.00",
+      "code": "ECI",
+      "profile": {
+        "R": 25,
+        "I": 55,
+        "A": 25,
+        "S": 25,
+        "E": 85,
+        "C": 70
+      },
+      "programs": ["SE", "CSE", "RE"],
+      "cross": true,
+      "title": {
+        "en": "Startup founder",
+        "fr": "Fondateur de startup"
+      }
+    },
+    {
+      "id": "ev-engineer",
+      "onet": "17-2071.00",
+      "code": "RIC",
+      "profile": {
+        "R": 85,
+        "I": 70,
+        "A": 25,
+        "S": 25,
+        "E": 25,
+        "C": 55
+      },
+      "programs": ["CSE", "RE"],
+      "cross": true,
+      "title": {
+        "en": "Electric vehicle and charging engineer",
+        "fr": "Ingénieur véhicules électriques et recharge"
+      }
+    },
+    {
+      "id": "teacher-trainer",
+      "onet": "25-1032.00",
+      "code": "SIA",
+      "profile": {
+        "R": 25,
+        "I": 70,
+        "A": 55,
+        "S": 85,
+        "E": 25,
+        "C": 25
+      },
+      "programs": ["SE", "CSE", "RE"],
+      "cross": true,
+      "title": {
+        "en": "Engineering educator and trainer",
+        "fr": "Formateur et enseignant en ingénierie"
+      }
+    },
+    {
+      "id": "smart-building",
+      "onet": "17-2199.00",
+      "code": "RCI",
+      "profile": {
+        "R": 85,
+        "I": 55,
+        "A": 25,
+        "S": 25,
+        "E": 25,
+        "C": 70
+      },
+      "programs": ["CSE", "RE"],
+      "cross": true,
+      "title": {
+        "en": "Smart-building systems engineer",
+        "fr": "Ingénieur bâtiments intelligents"
+      }
+    }
+  ]
+}

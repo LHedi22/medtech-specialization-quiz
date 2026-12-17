@@ -56,17 +56,29 @@ test("back changes an answer, and progress survives a reload", async ({ page }) 
   await expect(page.locator("#question")).toHaveText(current ?? "");
 });
 
-test("a full sitting ends with program percentages", async ({ page }) => {
+test("a full sitting ends with the full report", async ({ page }) => {
   test.setTimeout(180_000);
   await start(page, "en");
   for (let i = 0; i < 140 && (await answerCurrent(page)); i++);
   await page.getByRole("button", { name: "See my results" }).click();
-  await expect(page).toHaveURL(/\/en\/test\/done$/);
-  await expect(page.getByText(/%$/)).toHaveCount(3);
+  await expect(page).toHaveURL(/\/en\/report$/);
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Your engineering path" }),
+  ).toBeVisible();
+  await expect(page.getByRole("img", { name: /% of your fit points to/ })).toHaveCount(3);
+  for (const name of [
+    "Your interest profile",
+    "Your personality",
+    "Your three paths",
+    "Open your vision",
+  ])
+    await expect(page.getByRole("heading", { name })).toBeVisible();
   await expectAccessible(page);
-  // The attempt is closed: going back to the test shows the results again.
+  // The attempt is closed: going back to the test, or the old results URL, shows the report.
   await page.goto("/en/test");
-  await expect(page).toHaveURL(/\/en\/test\/done$/);
+  await expect(page).toHaveURL(/\/en\/report$/);
+  await page.goto("/en/test/done");
+  await expect(page).toHaveURL(/\/en\/report$/);
   // A retake starts a fresh sitting without asking for the email again.
   await page.getByRole("button", { name: "Take it again" }).click();
   await expect(page).toHaveURL(/\/en\/test$/);
