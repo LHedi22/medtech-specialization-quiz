@@ -10,6 +10,8 @@ import { roundShares } from "./round";
 import { ReportSnapshot } from "./snapshot";
 
 type Level = "low" | "mid" | "high";
+/** Same as the model's thresholds.closeCallPoints, applied to the rounded shares shown. */
+const CLOSE_CALL_POINTS = 10;
 const RIASEC = ["R", "I", "A", "S", "E", "C"] as const;
 
 /** Provisional cut-offs on the 0-100 scale until local norms exist. */
@@ -81,13 +83,16 @@ export function buildReport({
   const label = (p: Program) =>
     shares[p] >= strong ? "strong" : shares[p] >= good ? "good" : "possible";
 
-  const lead = result.special.lowInterest
-    ? "lowInterest"
-    : result.special.flat
-      ? "flat"
-      : result.special.closeCall
-        ? "closeCall"
-        : "clear";
+  // The lead must agree with the numbers and labels the student sees, which are rounded:
+  // a 45% "Strong fit" is never called flat, and a 10-point displayed gap is never a close call.
+  const flat = result.special.flat && shares[top] < strong;
+  const closeCall = result.special.closeCall && shares[top] - shares[second] < CLOSE_CALL_POINTS;
+  // Low overall interest averages every program area, so a student who loves software but not
+  // hardware or energy can fall under it. Lead with it only when the top program's own area
+  // interest is low too.
+  const lowInterest =
+    result.special.lowInterest && levelOf(result.features[`area_${top}`]) === "low";
+  const lead = lowInterest ? "lowInterest" : flat ? "flat" : closeCall ? "closeCall" : "clear";
 
   const riasecScores = Object.fromEntries(RIASEC.map((k) => [k, result.features[k]])) as Record<
     (typeof RIASEC)[number],

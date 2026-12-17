@@ -133,3 +133,38 @@ describe("pearson", () => {
     expect(pearson([5, 5, 5], [1, 2, 3])).toBe(0);
   });
 });
+
+describe("the lead agrees with what the student sees", () => {
+  const base = () =>
+    score(instrument, { answers: randomAnswers(3), activeMs: 900_000, seed: 3 }, model);
+  const build = (r: ReturnType<typeof base>) =>
+    buildReport({ instrument, answers: randomAnswers(3), result: r, bank, occupations });
+
+  it("never calls a strong fit flat", () => {
+    const r = base();
+    const [top, second, third] = r.ranking as [Program, Program, Program];
+    r.shares = { [top]: 44.6, [second]: 30, [third]: 25.4 } as typeof r.shares;
+    r.special = { flat: true, closeCall: false, lowInterest: false };
+    const snap = build(r);
+    expect(snap.fit.labels[top]).toBe("strong");
+    expect(snap.fit.lead).not.toBe("flat");
+  });
+
+  it("never calls a 10-point displayed gap a close call", () => {
+    const r = base();
+    const [top, second, third] = r.ranking as [Program, Program, Program];
+    r.shares = { [top]: 43.4, [second]: 33.4, [third]: 23.2 } as typeof r.shares;
+    r.special = { flat: false, closeCall: true, lowInterest: false };
+    expect(build(r).fit.lead).not.toBe("closeCall");
+  });
+
+  it("does not lead with low interest when the top program's own area is liked", () => {
+    const r = base();
+    const top = r.ranking[0] as Program;
+    r.special = { flat: false, closeCall: false, lowInterest: true };
+    r.features[`area_${top}`] = 80;
+    expect(build(r).fit.lead).not.toBe("lowInterest");
+    r.features[`area_${top}`] = 20;
+    expect(build(r).fit.lead).toBe("lowInterest");
+  });
+});

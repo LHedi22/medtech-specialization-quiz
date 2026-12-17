@@ -7,6 +7,7 @@ import { ProgramBadge } from "@/components/ui/program-badge";
 import { Link, redirect } from "@/i18n/navigation";
 import { listSharedWith } from "@/lib/advising";
 import { type Actor, authorize } from "@/lib/authz";
+import { percent } from "@/lib/percent";
 import { getSession, toActor } from "@/lib/session";
 
 /** Top program and its share, from the stored result's shares. */
@@ -23,6 +24,7 @@ async function AdvisorList({ advisorId }: { advisorId: string }) {
   const t = await getTranslations("staff.advisor");
   const ts = await getTranslations("report.share");
   const format = await getFormatter();
+  const locale = await getLocale();
   const rows = await listSharedWith(advisorId);
   if (rows.length === 0) {
     return <Card className="mt-4 text-ink">{t("empty")}</Card>;
@@ -47,7 +49,9 @@ async function AdvisorList({ advisorId }: { advisorId: string }) {
               {top && (
                 <span className="flex items-center gap-2">
                   <ProgramBadge program={top.program} />
-                  <span className="font-bold text-navy tabular-nums">{top.share}%</span>
+                  <span className="font-bold text-navy tabular-nums">
+                    {percent(top.share, locale)}
+                  </span>
                 </span>
               )}
             </Link>

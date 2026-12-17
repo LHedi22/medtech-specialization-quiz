@@ -55,6 +55,11 @@ export function renderReport(
   return {
     locale,
     versions: snap.versions,
+    /** Typography: French puts a (narrow) no-break space before ":" and "%". */
+    colon: locale === "fr" ? "\u00a0: " : ": ",
+    percent: locale === "fr" ? "\u202f%" : "%",
+    /** Answered too fast or all the same way: the scores may not describe the student. */
+    lowQuality: snap.flags.some((f) => f === "too_fast" || f === "straight_lining"),
     markers: { research: t(bank.markers.research), advice: t(bank.markers.advice) },
     fit: {
       lead,
