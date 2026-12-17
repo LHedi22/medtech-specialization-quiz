@@ -1,6 +1,8 @@
+import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 import { securityHeaders } from "./src/lib/security-headers";
+import { sentryIngestOrigin } from "./src/lib/sentry-options";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
@@ -12,6 +14,7 @@ const nextConfig: NextConfig = {
     const headers = securityHeaders({
       isDev: process.env.NODE_ENV === "development",
       isPreview: process.env.VERCEL_ENV === "preview",
+      reportTo: sentryIngestOrigin,
     });
     return [{ source: "/:path*", headers }];
   },
@@ -27,4 +30,9 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withNextIntl(nextConfig);
+// Source maps upload only when SENTRY_AUTH_TOKEN is set; the build never fails on Sentry.
+export default withSentryConfig(withNextIntl(nextConfig), {
+  silent: true,
+  telemetry: false,
+  sourcemaps: { disable: !process.env.SENTRY_AUTH_TOKEN },
+});

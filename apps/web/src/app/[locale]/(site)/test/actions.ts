@@ -3,10 +3,12 @@
 import { instrumentByVersion, isValidAnswer } from "@quiz/content";
 import { schema } from "@quiz/db";
 import { and, eq, sql } from "drizzle-orm";
+import { after } from "next/server";
 import { authorize } from "@/lib/authz";
 import { getDb } from "@/lib/db";
 import { getAnswers, getParticipant, participantActor } from "@/lib/participant";
 import { allow, RULES } from "@/lib/rate-limit";
+import { emailReport } from "@/lib/report-email";
 import { getOrCreateResult } from "@/lib/results";
 import { SaveInput, type SaveResult, SubmitInput, type SubmitResult } from "@/lib/test-input";
 
@@ -71,15 +73,24 @@ export async function submitTest(input: { activeMs: number }): Promise<SubmitRes
   const missing = instrument.items.filter((i) => !(i.id in answers)).map((i) => i.id);
   if (missing.length > 0) return { ok: false, error: "incomplete", missing };
 
-  await getDb()
+  const closed = await getDb()
     .update(schema.attempt)
     .set({
       status: "submitted",
       submittedAt: new Date(),
       activeMs: sql`greatest(${schema.attempt.activeMs}, ${parsed.data.activeMs})`,
     })
-    .where(and(eq(schema.attempt.id, participant.id), eq(schema.attempt.status, "in_progress")));
+    .where(and(eq(schema.attempt.id, participant.id), eq(schema.attempt.status, "in_progress")))
+    .returning();
   // Score now, so the report opens instantly and stays fixed even if the model changes later.
   await getOrCreateResult({ ...participant, status: "submitted" });
+  // Email the report once, after the response is sent. A failed email never fails the submit.
+  if (closed.length > 0) {
+    after(() =>
+      emailReport({ ...participant, status: "submitted" }).catch(() => {
+        console.error("report email failed");
+      }),
+    );
+  }
   return { ok: true };
 }

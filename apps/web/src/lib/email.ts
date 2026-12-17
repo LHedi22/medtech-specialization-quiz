@@ -6,8 +6,8 @@ import { env } from "./env";
  * In local development without a key, the code is printed to the server console instead.
  */
 export async function sendSignInCode(email: string, code: string): Promise<void> {
-  if (!env.RESEND_API_KEY) {
-    if (process.env.NODE_ENV === "production") throw new Error("RESEND_API_KEY is not configured");
+  if (!canSendEmail()) {
+    if (process.env.NODE_ENV === "production") throw new Error("no email provider is configured");
     console.info(`[dev] sign-in code: ${code}`);
     return;
   }
@@ -19,7 +19,7 @@ export async function sendSignInCode(email: string, code: string): Promise<void>
 }
 
 /** True when real emails can go out. Jobs that only send email skip their run otherwise. */
-export const canSendEmail = () => Boolean(env.RESEND_API_KEY);
+export const canSendEmail = () => Boolean(env.RESEND_API_KEY || env.SMTP_URL);
 
 /** The one-year follow-up: one question, one link. Bilingual so the locale never blocks it. */
 export async function sendFollowup(email: string, link: string): Promise<void> {
@@ -38,16 +38,64 @@ export async function sendFollowup(email: string, link: string): Promise<void> {
   });
 }
 
-async function send(message: { to: string; subject: string; text: string }) {
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      from: env.EMAIL_FROM ?? "MedTech <no-reply@smu.tn>",
-      to: [message.to],
-      subject: message.subject,
-      text: message.text,
-    }),
+/** The student's report, as a PDF attachment. */
+export async function sendReport(
+  email: string,
+  content: { subject: string; text: string; attachment: { filename: string; content: Buffer } },
+): Promise<void> {
+  await send({
+    to: email,
+    subject: content.subject,
+    text: content.text,
+    attachments: [content.attachment],
   });
-  if (!res.ok) throw new Error(`email provider responded ${res.status}`);
+}
+
+type Message = {
+  to: string;
+  subject: string;
+  text: string;
+  attachments?: { filename: string; content: Buffer }[];
+};
+
+/** Sender: EMAIL_FROM, else the SMTP mailbox itself, as "MedTech Orientation (no reply)". */
+function sender(): string {
+  if (env.EMAIL_FROM) return env.EMAIL_FROM;
+  const user = env.SMTP_URL ? decodeURIComponent(new URL(env.SMTP_URL).username) : "";
+  if (user.includes("@")) return `"MedTech Orientation (no reply)" <${user}>`;
+  return "MedTech <no-reply@smu.tn>";
+}
+
+async function send(message: Message) {
+  if (env.RESEND_API_KEY) {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${env.RESEND_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: sender(),
+        to: [message.to],
+        subject: message.subject,
+        text: message.text,
+        attachments: message.attachments?.map((a) => ({
+          filename: a.filename,
+          content: a.content.toString("base64"),
+        })),
+      }),
+    });
+    if (!res.ok) throw new Error(`email provider responded ${res.status}`);
+    return;
+  }
+  if (!env.SMTP_URL) throw new Error("no email provider is configured");
+  const { createTransport } = await import("nodemailer");
+  await createTransport(env.SMTP_URL).sendMail({
+    from: sender(),
+    to: message.to,
+    subject: message.subject,
+    text: message.text,
+    attachments: message.attachments,
+    headers: { "Auto-Submitted": "auto-generated" },
+  });
 }

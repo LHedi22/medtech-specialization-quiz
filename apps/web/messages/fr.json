@@ -329,5 +329,12 @@
     "title": "Une erreur est survenue",
     "body": "Vos réponses sont en sécurité. Veuillez réessayer.",
     "retry": "Réessayer"
+  },
+  "reportEmail": {
+    "subject": "Votre rapport de spécialisation MedTech",
+    "hello": "Bonjour,",
+    "body": "Merci d'avoir répondu au questionnaire de spécialisation MedTech. Votre rapport complet est joint en PDF : votre affinité avec le génie logiciel, les systèmes informatiques et les énergies renouvelables, votre profil de personnalité et des métiers à explorer.",
+    "advice": "Voyez-le comme un point de départ. Parlez-en avec un conseiller, votre famille et des étudiants déjà dans chaque filière.",
+    "noReply": "Ce message a été envoyé automatiquement. Merci de ne pas y répondre."
   }
 }
