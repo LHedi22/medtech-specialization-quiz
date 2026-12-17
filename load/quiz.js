@@ -117,7 +117,11 @@ export function setup() {
       ids[m[2]] = m[1];
     }
   }
-  if (!ids.saveAnswers || !ids.submitTest) fail(`action ids not found: ${JSON.stringify(ids)}`);
+  if (!ids.saveAnswers || !ids.submitTest) {
+    console.error(`test page ${res.status} ${res.url}, ${scripts.length} scripts`);
+    console.error(String(res.body).slice(0, 1500));
+    fail(`action ids not found: ${JSON.stringify(ids)}`);
+  }
   return ids;
 }
 
