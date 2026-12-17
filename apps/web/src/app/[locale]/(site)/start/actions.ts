@@ -7,11 +7,12 @@ import { redirect } from "@/i18n/navigation";
 import { CONSENT_TEXT_VERSION } from "@/lib/consent";
 import { getDb } from "@/lib/db";
 import { newToken, setParticipantCookie } from "@/lib/participant";
+import { allow, clientIp, RULES } from "@/lib/rate-limit";
 import { StartInput, type StartState, startError } from "@/lib/start-input";
 
 /**
  * Starts an attempt for a student without an account. There is no actor to authorize yet:
- * this action is what creates the participant. Per-IP rate limits arrive with Upstash in phase 3.
+ * this action is what creates the participant, so it is rate limited per network and per email.
  */
 export async function startTest(_prev: StartState, form: FormData): Promise<StartState> {
   const parsed = StartInput.safeParse({
@@ -27,6 +28,12 @@ export async function startTest(_prev: StartState, form: FormData): Promise<Star
     return { error: startError(parsed.error), email };
   }
   const { email, locale, research, contact } = parsed.data;
+  if (
+    !(await allow(RULES.startPerIp, await clientIp())) ||
+    !(await allow(RULES.startPerEmail, email.toLowerCase()))
+  ) {
+    return { error: "busy", email };
+  }
   const { token, tokenHash } = newToken();
 
   const db = getDb();

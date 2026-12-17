@@ -22,7 +22,12 @@ export type SaveInput = z.infer<typeof SaveInput>;
 
 export const SubmitInput = z.object({ activeMs: z.number().int().min(0).max(MAX_ACTIVE_MS) });
 
-export type SaveResult = { ok: true } | { ok: false; error: "forbidden" | "invalid" | "closed" };
+export type SaveResult =
+  { ok: true } | { ok: false; error: "forbidden" | "invalid" | "closed" | "busy" };
 export type SubmitResult =
   | { ok: true }
-  | { ok: false; error: "forbidden" | "invalid" | "closed" | "incomplete"; missing?: string[] };
+  | {
+      ok: false;
+      error: "forbidden" | "invalid" | "closed" | "incomplete" | "busy";
+      missing?: string[];
+    };

@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { z } from "zod";
 import { authorize } from "@/lib/authz";
 import { getParticipant, participantActor } from "@/lib/participant";
+import { allow, RULES } from "@/lib/rate-limit";
 import { getReportView } from "@/lib/report-view";
 
 const Query = z.object({ locale: z.enum(["en", "fr"]).default("en") });
@@ -16,6 +17,9 @@ export async function GET(request: Request) {
   const participant = await getParticipant();
   if (!authorize(participantActor(participant), "result:read", { ownerId: participant?.id })) {
     return new Response("Not found", { status: 404 });
+  }
+  if (participant && !(await allow(RULES.pdf, participant.id))) {
+    return new Response("Too many requests", { status: 429, headers: { "Retry-After": "60" } });
   }
   // getReportView also refuses attempts that are still in progress.
   const view = participant ? await getReportView(participant, locale) : null;

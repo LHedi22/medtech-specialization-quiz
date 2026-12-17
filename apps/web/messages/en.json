@@ -125,7 +125,8 @@
     "errors": {
       "email": "Please enter a valid email address.",
       "consent": "Please tick the box to continue.",
-      "generic": "Something went wrong. Please try again."
+      "generic": "Something went wrong. Please try again.",
+      "busy": "Too many people are starting from this network right now. Please wait a minute and try again."
     }
   },
   "test": {

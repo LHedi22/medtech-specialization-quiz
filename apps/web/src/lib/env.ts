@@ -16,6 +16,11 @@ const schema = z.object({
   AUTH_GOOGLE_CLIENT_SECRET: z.string().optional(),
   RESEND_API_KEY: z.string().optional(),
   EMAIL_FROM: z.string().optional(),
+  // Rate limits. The Vercel Marketplace Upstash integration sets the KV_* names.
+  UPSTASH_REDIS_REST_URL: z.string().url().optional(),
+  UPSTASH_REDIS_REST_TOKEN: z.string().optional(),
+  KV_REST_API_URL: z.string().url().optional(),
+  KV_REST_API_TOKEN: z.string().optional(),
 });
 
 export const env = schema.parse(process.env);

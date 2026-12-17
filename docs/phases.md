@@ -108,7 +108,7 @@ Goal: the 16-minute test is pleasant on a phone, survives bad connections and re
 
 ## Phase 6: Hardening and pilot (weeks 8-9)
 
-- [ ] CSP with nonces, security headers, Upstash rate limits, role x route tests
+- [x] CSP (without nonces: they would drop the static shells cacheComponents relies on), security headers, rate limits (Upstash when connected, in-memory otherwise), role x route tests
 - [ ] k6 load test (150 students for 20 minutes), accessibility pass, Sentry EU and alerts
 - [ ] Retention and follow-up cron jobs
 - [ ] Think-aloud with 5 students, fixes, pilot banner on

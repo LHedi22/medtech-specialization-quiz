@@ -18,7 +18,7 @@ export const StartInput = z.object({
 });
 export type StartInput = z.infer<typeof StartInput>;
 
-export type StartState = { error?: "email" | "consent" | "generic"; email?: string };
+export type StartState = { error?: "email" | "consent" | "generic" | "busy"; email?: string };
 
 /** Maps the first validation problem to a message key the form can show. */
 export function startError(error: z.ZodError): NonNullable<StartState["error"]> {
