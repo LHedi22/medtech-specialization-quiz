@@ -80,6 +80,24 @@ test("a full sitting ends with the full report", async ({ page }) => {
   expect(pdf.headers()["content-type"]).toBe("application/pdf");
   expect((await pdf.body()).subarray(0, 5).toString()).toBe("%PDF-");
   await expect(page.getByRole("link", { name: "Download PDF" })).toBeVisible();
+  // Rating: one tap saves, and the choice shows as pressed.
+  await page.getByRole("button", { name: "4 out of 5" }).click();
+  await expect(page.getByRole("button", { name: "4 out of 5" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect(page.getByText("Thank you. You can change your answer at any time.")).toBeVisible();
+  // Sharing: CI creates the advisor "Amira Advisor"; locally it may not exist.
+  const advisor = page.getByLabel("Advisor", { exact: true });
+  if (await advisor.isVisible()) {
+    await advisor.selectOption({ label: "Amira Advisor" });
+    await page.getByRole("radio", { name: /Full report/ }).check();
+    await page.getByRole("button", { name: "Share my report" }).click();
+    await expect(page.getByText("Shared with")).toBeVisible();
+    await expectAccessible(page);
+    await page.getByRole("button", { name: "Stop sharing" }).click();
+    await expect(page.getByText("Shared with")).toHaveCount(0);
+  }
   // The attempt is closed: going back to the test, or the old results URL, shows the report.
   await page.goto("/en/test");
   await expect(page).toHaveURL(/\/en\/report$/);

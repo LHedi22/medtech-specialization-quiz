@@ -170,7 +170,29 @@
     "pdfFile": "medtech-report",
     "retake": "Take it again",
     "retakeNote": "Answers change as you learn more. A new sitting starts from scratch and keeps this one.",
-    "versions": "Questionnaire {instrument} · model {model} · report text {bank}"
+    "versions": "Questionnaire {instrument} · model {model} · report text {bank}",
+    "share": {
+      "title": "Share with an advisor",
+      "intro": "An advisor can help you read your results. Only the advisor you pick can see your report, and you can stop sharing at any time.",
+      "advisor": "Advisor",
+      "pick": "Choose an advisor",
+      "scope": "What they can see",
+      "scores": "Scores and paths",
+      "scoresHint": "Your program fit, interests, values and careers. Not your personality profile.",
+      "full": "Full report",
+      "fullHint": "Everything on this page, including your personality profile.",
+      "submit": "Share my report",
+      "none": "No advisors are set up yet. You can download the PDF and bring it to a meeting.",
+      "sharedWith": "Shared with",
+      "revoke": "Stop sharing"
+    },
+    "feedback": {
+      "title": "Was this report helpful?",
+      "rate": "{n} out of 5",
+      "low": "Not at all",
+      "high": "Very helpful",
+      "thanks": "Thank you. You can change your answer at any time."
+    }
   },
   "staff": {
     "eyebrow": "Staff space",
