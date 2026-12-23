@@ -24,7 +24,7 @@
     "@fontsource/montserrat": "^5.3.1",
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
-    "typescript": "^5.9.3",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   }
 }
