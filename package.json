@@ -28,7 +28,7 @@
     "load:test": "k6 run --no-usage-report load/quiz.js"
   },
   "devDependencies": {
-    "@types/node": "^22",
+    "@types/node": "^26",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tsx": "^4.23.16",
